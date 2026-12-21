@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- Power Repa · créé par Anas. Petit « chargeur » : il va chercher la page complète chez Google (Apps Script) à chaque ouverture.
+     Ce fichier ne change jamais : les mises à jour passent seulement par clasp push + deploy. -->
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Anas">
+<meta name="theme-color" content="#f5f5f7">
+<title>Power Repa</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('pr-theme2')||'light'}catch(e){}</script>
+<style>
+html,body{margin:0;height:100%;background:#000;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;box-sizing:border-box}
+h1{margin:0;font-size:30px;letter-spacing:-.02em}
+.sig{font-size:14px;font-weight:400;font-style:italic;opacity:.6;margin-left:4px}
+#m{margin:0;color:#98989d;font-size:15px}
+html[data-theme=light],html[data-theme=light] body{background:#f5f5f7;color:#1d1d1f}html[data-theme=light] #m{color:#6e6e73}html[data-theme=light] .dot{border-color:#ddd;border-top-color:#f5c518}
+.dot{width:26px;height:26px;border:3px solid #333;border-top-color:#ffd60a;border-radius:50%;animation:t .8s linear infinite}
+@keyframes t{to{transform:rotate(360deg)}}
+button{font:inherit;font-weight:600;background:#ffd60a;color:#1a1300;border:0;border-radius:12px;padding:12px 22px;cursor:pointer}
+</style></head>
+<body>
+<h1>Power Repa<span class="sig">by Anas</span></h1>
+<div class="dot" id="d"></div>
+<p id="m">Chargement…</p>
+<script>
+(function(){
+  var API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec",K="pr-page";
+  function show(h){
+    var t="<title>Power Repa</title>";
+    h=h.replace(t,t+"<script>window.PR_API="+JSON.stringify(API)+"<\/script>");
+    document.open();document.write(h);document.close();
+  }
+  function cache(){try{return localStorage.getItem(K)}catch(e){return null}}
+  function fail(){
+    var c=cache();if(c)return show(c);
+    document.getElementById("d").style.display="none";
+    document.getElementById("m").innerHTML="Pas de connexion pour le moment.<br><br><button onclick=\"location.reload()\">Réessayer</button>";
+  }
+  var done=false,timer=setTimeout(function(){if(!done){done=true;fail()}},15000);
+  fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:"appPage",args:[]})})
+    .then(function(r){return r.json()})
+    .then(function(x){
+      if(done)return;done=true;clearTimeout(timer);
+      if(!x||typeof x.ok!=="string"||x.ok.indexOf("by Anas")<0)return fail();
+      try{localStorage.setItem(K,x.ok)}catch(e){}
+      show(x.ok);
+    })
+    .catch(function(){if(!done){done=true;clearTimeout(timer);fail()}});
+})();
+</script>
+</body></html>
