@@ -776,6 +776,21 @@ const apiTag=x=>x.real?' · prix réel':' · estimé';
 const lcdList=r=>{const x=LCD[lcdK(r.model,r.fault)];if(!x)return '';if(x.loading)return '<p class="phnote">Prix LCD Phone en cours de lecture…</p>';if(x.err)return `<p class="phnote">⚠ LCD Phone : ${esc(x.err)}</p>`;
   if(!x.items.length)return x.none==='clé'?'':`<p class="phnote">LCD Phone : aucune pièce trouvée${x.none?' ('+esc(x.none)+')':''}.</p>`;
   return `<details class="lcdl"><summary>Voir les ${x.items.length} pièces LCD Phone (prix HT réels)</summary><ul>${x.items.map(i=>`<li><span>${esc(i.nom)}</span><b>${i.prix.toFixed(2)} € HT</b><small>${esc(i.qualite)} · ${i.stock==='in_stock'?`en stock (${i.qte})`:i.retour?'retour prévu le '+esc(String(i.retour).slice(0,10).split('-').reverse().join('/')):'rupture'}</small></li>`).join('')}</ul></details>`};
+/* Panier LCD Phone (v63) : ajoute la pièce choisie au vrai panier du compte LCD Phone de Rosny ; Younes valide et paie sur lcd-phone.com */
+const cartOk=()=>DEMO||(SHOPID==='rosny'&&(ME_POSTE==='gerant'||ME_POSTE==='commandes'));
+function cartItems(r){if(DEMO){const b=Math.round(price(r.model,r.fault)*0.6);return [{vid:'demo1',nom:r.fault+' '+short(r.model)+' (démo)',att:'Noir',qualite:'Éco',prix:b,stock:'in_stock'},{vid:'demo2',nom:r.fault+' '+short(r.model)+' OLED (démo)',att:'',qualite:'Performance',prix:b+25,stock:'out_of_stock'}]}
+  const x=LCD[lcdK(r.model,r.fault)];return x&&x.items?x.items.filter(i=>i.vid):[]}
+function cartHtml(r){if(!cartOk())return '';
+  if(r.lcdc)return `<p class="lcdok">✓ Dans le panier LCD Phone : <b>${esc(r.lcdc.nom)}</b><br><a href="${esc(r.lcdc.url||'https://lcd-phone.com/fr/panier?action=show')}" target="_blank" rel="noopener">Ouvrir le panier pour valider la commande →</a></p>`;
+  const it=cartItems(r),x=LCD[lcdK(r.model,r.fault)];if(!it.length)return x&&x.loading?'<p class="phnote">Pièces LCD Phone en cours de lecture…</p>':'';
+  const b=DEMO?it[0]:lcdBest(r.model,r.fault,r.q);
+  return `<div class="lcdcart"><select class="supsel" id="lcdv-${r.id}" aria-label="Pièce LCD Phone à mettre au panier">${it.map(i=>`<option value="${esc(i.vid)}" ${b&&b.vid===i.vid?'selected':''}>${esc(i.nom)}${i.att?' · '+esc(i.att):''} · ${i.prix.toFixed(2)} € HT · ${i.stock==='in_stock'?'en stock':'rupture'}</option>`).join('')}</select><button class="yel" data-lcdadd="${r.id}">🛒 Ajouter au panier LCD Phone</button></div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-lcdadd]');if(!b)return;e.preventDefault();const r=get(b.dataset.lcdadd);if(!r)return;const sel=$('lcdv-'+r.id);if(!sel)return;
+  const it=cartItems(r).find(i=>i.vid===sel.value);b.disabled=true;b.textContent='Ajout au panier…';
+  try{const x=DEMO?{ok:true,checkout:'https://lcd-phone.com/fr/panier?action=show'}:await call('lcdCart',TOKEN,r.id,sel.value);
+    r.lcdc={at:Date.now(),vid:sel.value,nom:it?it.nom+(it.att?' · '+it.att:''):sel.value,url:x.checkout};
+    stamp(r,`Ajouté au panier LCD Phone : ${r.lcdc.nom}${it?' ('+it.prix.toFixed(2)+' € HT)':''}`);save();render();setSync('✓ Pièce ajoutée au panier LCD Phone. Validez la commande sur lcd-phone.com.')}
+  catch(x){b.disabled=false;b.textContent='🛒 Ajouter au panier LCD Phone';setSync('⚠ '+String(x.message||x).replace(/^Error: /,''),true)}});
 const supTxt=x=>x.st==='rupture'?'pas dispo':x.d===0?"en stock · coursier, reçu aujourd'hui":`livré en ${x.d} j`;
 const short=m=>m.replace('Samsung Galaxy ','');
 
@@ -898,7 +913,7 @@ function renderParts(){
   $('plist').innerHTML=rows.length?rows.map(r=>{const rest=r.price-r.dep,b=best(r),sup=suppliers(r.model,r.fault,r.id);
     const pay=r.dep>0?`<span class="pay ok">Payé ${r.dep.toFixed(2)}€<br>Reste ${rest.toFixed(2)}€</span>`:'<span class="pay no">Non payé</span>';
     let acts='';
-    if(r.ps==='todo')acts=`<a class="lcdgo" href="${esc(window.PR_lcdUrl?PR_lcdUrl(r.model):'https://lcd-phone.com/fr/')}" target="_blank" rel="noopener">🛒 Voir chez LCD Phone · ${esc(short(r.model))}</a><select class="supsel" id="sup-${r.id}" aria-label="Fournisseur">${sup.map(x=>`<option value="${x.n}" ${x.st==='rupture'?'disabled':''} ${b&&b.n===x.n?'selected':''}>${x.n} · ${x.p} € HT${apiTag(x)} · ${supTxt(x)}</option>`).join('')}</select>
+    if(r.ps==='todo')acts=`${cartHtml(r)}<a class="lcdgo" href="${esc(window.PR_lcdUrl?PR_lcdUrl(r.model):'https://lcd-phone.com/fr/')}" target="_blank" rel="noopener">🛒 Voir chez LCD Phone · ${esc(short(r.model))}</a><select class="supsel" id="sup-${r.id}" aria-label="Fournisseur">${sup.map(x=>`<option value="${x.n}" ${x.st==='rupture'?'disabled':''} ${b&&b.n===x.n?'selected':''}>${x.n} · ${x.p} € HT${apiTag(x)} · ${supTxt(x)}</option>`).join('')}</select>
       <div class="acts" style="grid-template-columns:minmax(0,1fr) auto auto"><button class="yel" data-ord="${r.id}">Marquer comme commandé</button><button data-rec="${r.id}">Pièce reçue</button><button class="can" data-can="${r.id}">Annulé</button></div>`;
     if(r.ps==='ordered')acts=`<div class="acts"><button class="yel" data-rec="${r.id}">Marquer comme reçu</button><button class="can" data-can="${r.id}">Annulé</button></div>`;
     if(r.ps==='received'&&r.step<6)acts=`<div class="acts"><button class="yel" data-open="${r.id}">Ouvrir la réparation (${esc(STEPS[r.step])})</button><span></span></div>`;
@@ -1796,6 +1811,9 @@ html[data-theme=light] .postrow input,html[data-theme=light] .postrow select{bor
 .tuto h4{margin:14px 0 6px;font-size:15px}
 .tuto ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px;line-height:1.45;color:var(--pm)}
 .tuto ul b{color:var(--tx,inherit)}
+/* panier LCD Phone */
+.lcdcart{display:grid;gap:8px;margin:0 0 8px}.lcdcart select{width:100%}.lcdcart button{min-height:46px;font-weight:700}
+.lcdok{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:rgba(48,209,88,.14);color:var(--ok);font-size:14px;line-height:1.4}.lcdok a{color:var(--ok);font-weight:700}
 /* bouton LCD Phone */
 .lcdgo{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin:0 0 8px;padding:10px 14px;border-radius:12px;background:rgba(10,132,255,.16);color:#64aaff;font-weight:700;font-size:15px;text-decoration:none}.lcdgo:active{opacity:.7}
 /* recherche de modèles */
