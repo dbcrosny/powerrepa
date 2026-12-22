@@ -766,8 +766,24 @@ const price=(m,f,q)=>{const g=gPrice(m,f,q||firstQ(m,f));return g==null?price0(m
 const LCD={};const lcdK=(m,f)=>m+'|'+f;
 function lcdLoad(m,f){const k=lcdK(m,f);try{if(DEMO||!TOKEN||!m||!f||LCD[k])return}catch(e){return}LCD[k]={loading:1,items:[]};
   call('lcdPrices',TOKEN,m,f).then(x=>{LCD[k]=x;render();if($('dlg').open&&cur&&cur.model===m)openCard(cur.id)}).catch(e=>{LCD[k]={err:String(e.message||e).replace(/^Error: /,''),items:[]};if($('dlg').open&&cur)openCard(cur.id)})}
-const QRX={'Éco':/in-?cell|ltps|haut de gamme|oem|eco/i,'Performance':/oled/i,'Origine':/origin/i};
-function lcdBest(m,f,q){const x=LCD[lcdK(m,f)];if(!x||!x.items||!x.items.length)return null;let it=x.items;if(q&&QRX[q]){const g=it.filter(i=>QRX[q].test(i.qualite+' '+i.nom));if(g.length)it=g}return it.find(i=>i.stock==='in_stock')||it[0]}
+/* Qualités DBC → pièces LCD Phone (règles d’Anas, 22/12/2026), du meilleur choix au moins bon :
+   Éco = écran compatible LCD (JK, LTPS, In-Cell, COF…), jamais OLED · Performance = OLED (Soft OLED d’abord, toutes marques)
+   Origine = original reconditionné ou Service Pack (100 % d’origine), « origine/démonté » en dernier recours
+   Batterie = toujours une batterie « Performance », même si la fiche dit Éco (les Éco reviennent en SAV) :
+   la MOINS CHÈRE de celles marquées « aucun pop-up » (en stock d’abord). */
+const QTIERS={
+  eco:[/\bjk\b/,/ltps|in-?cell|incell|\bcof\b|\blcd\b|\brj\b|jcid/],
+  perf:[/soft[- ]?oled/,/oled/],
+  orig:[/original reconditionn|service[- ]?pack/,/origin/]};
+const BATT=[/aucune? pop[- ]?up|sans pop[- ]?up|no pop[- ]?up/,/eco[- ]?luxe|puce ti/,/./];
+const lnorm=i=>(i.nom+' '+(i.qualite||'')+' '+(i.att||'')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function lcdBest(m,f,q){const x=LCD[lcdK(m,f)];if(!x||!x.items||!x.items.length)return null;
+  let all=x.items.filter(i=>!/^\s*adhesif|sans bms|a souder/.test(lnorm(i)));if(!all.length)all=x.items;
+  let tiers=null;if(f==='Batterie')tiers=BATT;else if(f==='Écran'&&QTIERS[q||'eco'])tiers=QTIERS[q||'eco'];
+  const ok=i=>f!=='Écran'||q==='perf'||q==='orig'||!/oled/.test(lnorm(i));
+  if(tiers)for(const re of tiers){let g=all.filter(i=>re.test(lnorm(i))&&ok(i));if(!g.length)continue;if(f==='Batterie')g=g.slice().sort((a,b)=>a.prix-b.prix);return g.find(i=>i.stock==='in_stock')||g[0]}
+  return all.find(i=>i.stock==='in_stock')||all[0]}
+window.PR_lcdBest=(items,f,q)=>{const k=lcdK('__t',f);LCD[k]={items};const r=lcdBest('__t',f,q);delete LCD[k];return r};
 const suppliers=(m,f,id='')=>{const p=Math.round(price(m,f)*0.62);const out=[['LCD Phone',-8,1],['Utopya',6,2]].map(([n,dp,late])=>{const h=hsh(n+m+f+id)%10;const st=h<6?'stock':h<8?'delai':'rupture';return {n,p:p+dp,st,d:st==='stock'?0:late}});
   lcdLoad(m,f);const L=lcdBest(m,f,id?(get(id)||{}).q:null);
   if(L){const st=L.stock==='in_stock'?'stock':L.retour?'delai':'rupture';out[0]={n:'LCD Phone',p:Math.round(L.prix*100)/100,st,d:st==='stock'?0:L.retour?Math.max(1,Math.ceil((new Date(L.retour)-Date.now())/864e5)):1,real:1,nom:L.nom}}
