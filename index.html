@@ -126,7 +126,7 @@ header h1{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.05;font-weight:8
 @media(max-width:860px){header{position:static}}
 </style>
 <header>
-  <div class="hrow"><h1>Power Repa<span class="sig">by Anas</span></h1><span class="hme"><span class="chip"><span id="shopname">DBC Rosny 2</span><span class="dt"> · <span id="today"></span></span></span><span class="chip"><span id="whoami"></span><button id="b-out" class="lnk bout">⎋ Se déconnecter</button></span><button id="t-b2b" class="b2b" hidden title="Tout ce que Rosny fait pour les autres boutiques">🤝 Rosny B2B<span class="mbadge" id="m-badge2" hidden></span></button><button id="t-gear" class="gear" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span></div>
+  <div class="hrow"><h1 id="apph">Power Repa<span class="sig">by Anas</span><button type="button" id="appsw" class="appsw" aria-haspopup="menu" aria-expanded="false" aria-controls="appmenu" title="Autres applications Power"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h1><span class="hme"><span class="chip"><span id="shopname">DBC Rosny 2</span><span class="dt"> · <span id="today"></span></span></span><span class="chip"><span id="whoami"></span><button id="b-out" class="lnk bout">⎋ Se déconnecter</button></span><button id="t-b2b" class="b2b" hidden title="Tout ce que Rosny fait pour les autres boutiques">🤝 Rosny B2B<span class="mbadge" id="m-badge2" hidden></span></button><button id="t-gear" class="gear" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span></div>
   <div class="seg" id="who" aria-label="Voir l’écran de"></div>
   <div class="tabs"><button id="t-board" aria-pressed="true">Tableau</button><button id="t-parts" aria-pressed="false">Pièces</button><button id="t-micro" aria-pressed="false" hidden>Micro-soudure<span class="mbadge" id="m-badge" hidden></span></button><button id="t-set" aria-pressed="false">Réglages</button></div>
   <p class="sample"><span id="sync">Connexion…</span></p>
@@ -1966,6 +1966,39 @@ $('sc-ch').addEventListener('click',e=>{const b=e.target.closest('[data-imv]');i
 $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0]));
 })();
 </script>
+<div id="appmenu" class="appmenu" role="menu" hidden aria-label="Applications Power">
+  <div class="apphd">Applications</div>
+  <button type="button" role="menuitem" class="appit on" data-app="repa"><span class="appic">🔧</span><span><b>Power Repa</b><small>Suivi des réparations</small></span><span class="appst">✓</span></button>
+  <button type="button" role="menuitem" class="appit soon" data-app="count" aria-disabled="true"><span class="appic">📦</span><span><b>Power Count</b><small>Bientôt disponible</small></span><span class="appst" title="En préparation">⏳</span></button>
+  <button type="button" role="menuitem" class="appit soon" data-app="test" aria-disabled="true"><span class="appic">🧪</span><span><b>Power Test</b><small>Bientôt disponible</small></span><span class="appst" title="En préparation">⏳</span></button>
+  <button type="button" role="menuitem" class="appit soon" data-app="acc" aria-disabled="true"><span class="appic">🎧</span><span><b>Power Accessoire</b><small>Bientôt disponible</small></span><span class="appst" title="En préparation">⏳</span></button>
+</div>
+<style>/* menu des applications Power (23/12/2026, idée d’Anas « comme Uber / Uber Eats ») */
+.appsw{border:0!important;background:var(--fill)!important;color:var(--pt)!important;width:24px!important;height:24px!important;min-width:0!important;min-height:0!important;border-radius:50%!important;padding:0!important;margin:0 0 0 7px!important;display:inline-grid!important;place-items:center;cursor:pointer;vertical-align:middle;transition:transform .2s;box-shadow:none!important}.appsw svg{display:block}
+.appsw[aria-expanded="true"]{transform:rotate(180deg)}
+#apph{cursor:pointer}
+.appmenu{position:fixed;z-index:9999;min-width:250px;max-width:calc(100vw - 20px);background:var(--pc);color:var(--pt);border:1px solid var(--pl);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.28);padding:8px;animation:appin .16s ease-out}
+@keyframes appin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.apphd{font-size:12px;color:var(--pm);padding:4px 10px 6px;text-transform:uppercase;letter-spacing:.06em}
+.appit{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:inherit;text-align:left;padding:10px;border-radius:11px;cursor:pointer;font:inherit}
+.appit:hover{background:var(--fill)}
+.appit b{display:block;font-size:15px}.appit small{display:block;font-size:12px;color:var(--pm);margin-top:1px}
+.appit>span:nth-child(2){flex:1}
+.appic{width:34px;height:34px;border-radius:10px;background:var(--fill);display:grid;place-items:center;font-size:18px}
+.appit.on .appic{background:#ffd60a33}.appit.on .appst{color:var(--ok);font-weight:700}
+.appit.soon{opacity:.6;cursor:default}.appit.soon:hover{background:none}
+.appst{font-size:16px}
+</style>
+<script>/* menu des applications Power : seule Power Repa marche, les autres sont « bientôt » (sablier) */
+(function(){const b=document.getElementById('appsw'),m=document.getElementById('appmenu'),h=document.getElementById('apph');if(!b||!m)return;
+  const place=()=>{const r=h.getBoundingClientRect();m.style.top=Math.round(r.bottom+8)+'px';m.style.left=Math.max(10,Math.round(r.left))+'px'};
+  const open=on=>{m.hidden=!on;b.setAttribute('aria-expanded',on?'true':'false');if(on){place();(m.querySelector('.appit.on')||m).focus()}};
+  h.addEventListener('click',e=>{e.stopPropagation();open(m.hidden)});
+  m.addEventListener('click',e=>{e.stopPropagation();const it=e.target.closest('.appit');if(!it)return;if(it.classList.contains('soon')){const s=it.querySelector('small');s.textContent='⏳ En préparation, pas encore disponible';return}open(false)});
+  document.addEventListener('click',()=>{if(!m.hidden)open(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){open(false);b.focus()}});
+  addEventListener('resize',()=>{if(!m.hidden)place()});addEventListener('scroll',()=>{if(!m.hidden)place()},{passive:true});
+})();</script>
 <script>/* Power Repa — créé par Anas : remet la signature si elle a disparu */(function(){const A='by Anas';function k(){document.querySelectorAll('h1').forEach(h=>{if(/^Power Repa/.test(h.textContent)&&!h.querySelector('.sig')){const e=document.createElement('span');e.className='sig';e.textContent=A;h.appendChild(e)}})}k();setInterval(k,5000)})()</script>
 </body>
 </html>
