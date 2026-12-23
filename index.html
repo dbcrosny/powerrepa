@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Power Repa — créé par Anas. Cette mention doit rester. -->
+<!-- Atelio Repa — créé par Anas. Cette mention doit rester. -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223183941"</script>
+<title>Atelio Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223184502"</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('pr-theme2')||'light'}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,9 +104,9 @@ dialog{overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y pinch-zo
 </style>
 </head>
 <body>
-<div id="boot" aria-live="polite"><img alt="DBC" src="data:image/png;base64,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"><div class="bar"><i></i></div><p><b>Power Repa</b> <span class="sig">by Anas</span> · Connexion…</p></div>
+<div id="boot" aria-live="polite"><img alt="DBC" src="data:image/png;base64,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"><div class="bar"><i></i></div><p><b>Atelio Repa</b> <span class="sig">by Anas</span> · Connexion…</p></div>
 <div id="login" class="login"><div class="lcard">
-<div class="lhead"><h1>Power Repa<span class="sig">by Anas</span></h1><p>Suivi des réparations</p></div>
+<div class="lhead"><h1>Atelio Repa<span class="sig">by Anas</span></h1><p>Suivi des réparations</p></div>
 <form id="flog" class="lbox">
 <label class="lf"><span>Boutique</span><select id="lshop" aria-label="Boutique"></select></label>
 <label class="lf"><span id="lmsg">Chargement…</span><input id="lpin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••" required></label>
@@ -146,7 +146,7 @@ header h1{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.05;font-weight:8
 @media(max-width:860px){header{position:static}}
 </style>
 <header>
-  <div class="hrow"><h1 id="apph">Power Repa<span class="sig">by Anas</span><button type="button" id="appsw" class="appsw" aria-haspopup="menu" aria-expanded="false" aria-controls="appmenu" title="Autres applications Power"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h1><span class="hme"><span class="chip"><span id="shopname">DBC Rosny 2</span><span class="dt"> · <span id="today"></span></span></span><span class="chip"><span id="whoami"></span><button id="b-out" class="lnk bout">⎋ Se déconnecter</button></span><button id="t-b2b" class="b2b" hidden title="Tout ce que Rosny fait pour les autres boutiques">🤝 Rosny B2B<span class="mbadge" id="m-badge2" hidden></span></button><button id="t-gear" class="gear" aria-label="Menu" title="Menu" aria-haspopup="menu" aria-expanded="false" aria-controls="gmenu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></span></div>
+  <div class="hrow"><h1 id="apph">Atelio Repa<span class="sig">by Anas</span><button type="button" id="appsw" class="appsw" aria-haspopup="menu" aria-expanded="false" aria-controls="appmenu" title="Autres applications Atelio"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h1><span class="hme"><span class="chip"><span id="shopname">DBC Rosny 2</span><span class="dt"> · <span id="today"></span></span></span><span class="chip"><span id="whoami"></span><button id="b-out" class="lnk bout">⎋ Se déconnecter</button></span><button id="t-b2b" class="b2b" hidden title="Tout ce que Rosny fait pour les autres boutiques">🤝 Rosny B2B<span class="mbadge" id="m-badge2" hidden></span></button><button id="t-gear" class="gear" aria-label="Menu" title="Menu" aria-haspopup="menu" aria-expanded="false" aria-controls="gmenu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></span></div>
   <div class="seg" id="who" aria-label="Voir l’écran de"></div>
   <div class="tabs"><button id="t-board" aria-pressed="true">Tableau</button><button id="t-parts" aria-pressed="false">Pièces</button><button id="t-micro" aria-pressed="false" hidden>Micro-soudure<span class="mbadge" id="m-badge" hidden></span></button><button id="t-set" aria-pressed="false">Réglages</button></div>
   <p class="sample"><span id="sync">Connexion…</span></p>
@@ -284,7 +284,7 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
   <div id="m-presta"></div><div id="m-list"></div>
 </div></main>
 <main id="v-stock" style="display:none"><div class="in">
-  <div class="stseg" role="tablist" aria-label="Power Stock"><button type="button" role="tab" data-sttab="tel" aria-selected="true">📱 Téléphones</button><button type="button" role="tab" data-sttab="pcs" aria-selected="false">🧩 Pièces</button><button type="button" role="tab" data-sttab="cmd" aria-selected="false">🛒 Commandes</button><button type="button" role="tab" data-sttab="inv" aria-selected="false">📋 Inventaire</button></div>
+  <div class="stseg" role="tablist" aria-label="Atelio Stock"><button type="button" role="tab" data-sttab="tel" aria-selected="true">📱 Téléphones</button><button type="button" role="tab" data-sttab="pcs" aria-selected="false">🧩 Pièces</button><button type="button" role="tab" data-sttab="cmd" aria-selected="false">🛒 Commandes</button><button type="button" role="tab" data-sttab="inv" aria-selected="false">📋 Inventaire</button></div>
   <div id="st-tel">
   <section class="stbox"><h3>Scanner le téléphone réparé</h3>
     <div class="codebox"><span class="scrow"><input id="st-imei" inputmode="numeric" autocomplete="off" placeholder="IMEI (15 chiffres)" aria-label="IMEI du téléphone"><button type="button" class="scanb" data-scan="st-imei" aria-label="Scanner l’IMEI avec la caméra">📷 Scanner</button></span></div>
@@ -308,13 +308,13 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
       <div class="stsl"><span>PowerCount<small>prix d’achat des téléphones (lecture seule)</small></span><b id="sts-pc">…</b></div>
       <label>Lien « Mon accès IA » de PowerCount<input type="password" id="sts-pcurl" placeholder="https://…" autocomplete="off"></label><button type="button" id="sts-pcsave">Enregistrer le lien</button>
       <div class="stsl" style="margin-top:12px"><span>LCD Phone<small>prix des pièces, scan des boîtes, commandes reçues</small></span><b id="sts-lcd">…</b></div>
-      <p class="stnote">La clé LCD Phone se règle dans Power Repa › Réglages (gérant). Pour entrer les commandes reçues, elle doit avoir le droit « orders:read ».</p></section>
+      <p class="stnote">La clé LCD Phone se règle dans Atelio Repa › Réglages (gérant). Pour entrer les commandes reçues, elle doit avoir le droit « orders:read ».</p></section>
     <section class="stbox"><h3>📋 Inventaire</h3><p class="stnote" style="margin:0 0 10px">Un comptage commencé reste gardé sur ce téléphone jusqu’à ce qu’il soit validé ou abandonné.</p><button type="button" class="stdel" id="sts-invclr">Effacer le comptage en cours sur ce téléphone</button></section>
-    <p class="credit" style="text-align:center;color:var(--pm);font-size:12px">Power Stock · créé par Anas</p>
+    <p class="credit" style="text-align:center;color:var(--pm);font-size:12px">Atelio Stock · créé par Anas</p>
   </div>
 </div></main>
 <main id="v-pstock" style="display:none"><div class="in">
-  <div class="mtop"><div><h2>🧩 Stock de pièces</h2><p>Prenez la facture en photo, ou mettez une capture d’écran / un PDF : Power Repa trouve chaque pièce, sa quantité et son prix d’achat. Vous vérifiez, puis vous enregistrez.</p></div></div>
+  <div class="mtop"><div><h2>🧩 Stock de pièces</h2><p>Prenez la facture en photo, ou mettez une capture d’écran / un PDF : Atelio Repa trouve chaque pièce, sa quantité et son prix d’achat. Vous vérifiez, puis vous enregistrez.</p></div></div>
   <div id="pst-host"></div>
 </div></main>
 <main id="v-stats" style="display:none"><div class="in">
@@ -396,9 +396,9 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
         <li><b>En câble</b> : branchez la DYMO à l'ordinateur et allumez-la.</li>
         <li><b>En Wi-Fi</b> : la DYMO doit être sur <b>le même Wi-Fi</b> que l'ordinateur. Ouvrez DYMO Connect → « Ajouter une imprimante réseau » → choisissez-la. À faire une seule fois.</li>
       </ul>
-      <h4>3. La relier à Power Repa</h4>
+      <h4>3. La relier à Atelio Repa</h4>
       <ul>
-        <li>Sur cet ordinateur, ouvrez Power Repa → ⚙ Réglages (ici).</li>
+        <li>Sur cet ordinateur, ouvrez Atelio Repa → ⚙ Réglages (ici).</li>
         <li>Touchez <b>« Rechercher la DYMO »</b>, choisissez la vôtre dans « Imprimante ». C'est retenu.</li>
         <li>Choisissez le format de vos étiquettes et mettez « Imprimer automatiquement à l'enregistrement » sur <b>Oui</b>.</li>
         <li>Touchez <b>« Imprimer une étiquette test »</b> : une étiquette doit sortir.</li>
@@ -406,14 +406,14 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
       <h4>4. Imprimer automatiquement depuis les téléphones</h4>
       <ul>
         <li>Sur cet ordinateur, cochez <b>« Cet ordinateur imprime les étiquettes envoyées par les téléphones »</b>.</li>
-        <li>Laissez-le <b>allumé, branché sur le secteur</b>, avec Power Repa ouvert (l'onglet peut rester derrière les autres fenêtres). Désactivez la mise en veille de l'ordinateur.</li>
+        <li>Laissez-le <b>allumé, branché sur le secteur</b>, avec Atelio Repa ouvert (l'onglet peut rester derrière les autres fenêtres). Désactivez la mise en veille de l'ordinateur.</li>
         <li>Sur un téléphone, touchez « Imprimer » sur une fiche : l'étiquette sort sur la DYMO en quelques secondes, et le téléphone affiche « ✓ Imprimée par l'ordinateur de la boutique ».</li>
       </ul>
       <h4>Si ça ne marche pas</h4>
       <ul>
         <li><b>« DYMO Connect non détecté »</b> : ouvrez l'application DYMO Connect une fois, puis touchez « Rechercher la DYMO ». Si ça ne suffit pas, redémarrez l'ordinateur.</li>
         <li><b>« Aucune DYMO trouvée »</b> : vérifiez qu'elle est allumée, que le rouleau est bien mis, et (en Wi-Fi) qu'elle est sur le même Wi-Fi et ajoutée dans DYMO Connect.</li>
-        <li><b>Le téléphone dit que l'ordinateur est éteint</b> : sur l'ordinateur, Power Repa doit être ouvert et la case ci-dessus cochée. Rechargez la page si besoin.</li>
+        <li><b>Le téléphone dit que l'ordinateur est éteint</b> : sur l'ordinateur, Atelio Repa doit être ouvert et la case ci-dessus cochée. Rechargez la page si besoin.</li>
         <li><b>Étiquette coupée ou décalée</b> : le « Format des étiquettes » ne correspond pas au rouleau mis dans la DYMO.</li>
       </ul>
       </div>
@@ -434,7 +434,7 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
     <div class="ka"><button id="lcd-check">Enregistrer et tester</button></div>
     <ol class="steps2">
       <li>Sert à lire vos prix pro (HT) et à ajouter les pièces dans votre panier. Rien n’est jamais commandé ni payé : vous validez sur lcd-phone.com.</li>
-      <li>Sur lcd-phone.com, la 1re fois : déconnectez-vous puis reconnectez-vous pour voir le panier rempli par Power Repa.</li>
+      <li>Sur lcd-phone.com, la 1re fois : déconnectez-vous puis reconnectez-vous pour voir le panier rempli par Atelio Repa.</li>
       <li>Prix et stock relus toutes les 20 minutes environ.</li>
       <li>Pause du service chaque nuit de 23h45 à 1h : le dernier prix connu reste affiché.</li>
     </ol>
@@ -443,7 +443,7 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
     <h2 id="sup-t">Fournisseurs de pièces</h2>
     <div id="sup-list"></div>
   </section>
-<p class="credit">Power Repa · créé par Anas</p>
+<p class="credit">Atelio Repa · créé par Anas</p>
 </div></main>
 <button class="yel newc" id="b-new">+ Nouvelle réparation</button>
 
@@ -1012,7 +1012,7 @@ function search(q){q=nrm(q).trim();if(!q)return [];const dg=q.replace(/[\s.#-]/g
 function renderSearch(){const q=$('q').value,box=$('qres');if(!q.trim()){box.hidden=true;return}const rows=search(q);box.hidden=false;const hist=phoneHist(q);
   box.innerHTML=hist+(rows.length||hist?'':'<p>Aucune fiche trouvée.</p>')+(rows.length&&!hist?'':'')+(!rows.length?'':rows.map(r=>`<button type="button" data-qopen="${r.id}"><span class="qi">#${r.id}</span><span class="qn">${esc(r.name)} · ${esc(short(r.model))}</span><span class="qs" style="color:${r.step>=6?'var(--pm)':color(r)}">${r.step>=6?'Rendue':esc(dueTxt(r))}</span><span class="qd">${esc(r.tel||'')}${r.imei?' · IMEI '+esc(r.imei):''} · ${esc(STEPS[r.step]||'')}</span></button>`).join(''))}
 /* v83 (demande d’Anas) : IMEI scanné ou tapé → historique du téléphone : chaque réparation faite ici (pièce, qualité, pièce exacte,
-   fournisseur, prix d’achat, réparateur, date) et les pièces posées dans Power Stock. Sert à savoir si le client est allé ailleurs
+   fournisseur, prix d’achat, réparateur, date) et les pièces posées dans Atelio Stock. Sert à savoir si le client est allé ailleurs
    et à qui renvoyer la pièce. */
 const fourOf=r=>r.four||(r.part&&r.part.n)||(r.lcdc||r.lcdPick?'LCD Phone':'');
 const fourPart=x=>x.four||(x.src==='lcd'?'LCD Phone':'');
@@ -1034,7 +1034,7 @@ function phoneHist(q){const dg=String(q).replace(/[\s.#-]/g,'');if(!/^\d{8,17}$/
   if(!F.length&&!P.length)return dg.length>=14?'<div class="qhist"><h4>📱 Historique de ce téléphone</h4><p class="qhn">Aucune réparation ni pièce notée chez nous pour cet IMEI.</p></div>':'';
   const d=qhD,L=qhL;
   const fx=F.map(qhFiche).join('');
-  const px=P.map(p=>`<div class="qhc"><div class="qht"><b>Téléphone du stock · ${esc(short(p.model||''))}</b><small>Power Stock</small></div>
+  const px=P.map(p=>`<div class="qhc"><div class="qht"><b>Téléphone du stock · ${esc(short(p.model||''))}</b><small>Atelio Stock</small></div>
       ${(p.parts||[]).map(x=>L(esc(x.f||'Pièce'),esc(x.nom||'')+(x.ref||x.code?' <span class="stref">Réf. '+esc(x.ref||x.code)+'</span>':'')+'<small> · '+(x.q&&QTXT[x.q]?QTXT[x.q]+' · ':'')+(fourPart(x)||'fournisseur pas noté')+' · '+eur(x.prix)+' HT · '+d(x.at)+(x.by?' · '+esc(x.by):'')+'</small>')).join('')||'<p class="qhn">Aucune pièce posée.</p>'}</div>`).join('');
   return `<div class="qhist"><h4>📱 Historique de ce téléphone</h4><p class="qhn">Si la pièce dans le téléphone n’est pas celle-ci, il a été réparé ailleurs.</p>${fx}${px}</div>`+(F.length?'<p class="qhsep">Toutes les fiches</p>':'')}
 function renderBoard(){
@@ -1050,7 +1050,7 @@ function renderBoard(){
 }
 const PT=[['todo','À commander'],['ordered','Commandé'],['received','Reçu']];
 const best=r=>{const ok=suppliers(r.model,r.fault,r.id).filter(x=>x.st!=='rupture').sort((a,b)=>a.d-b.d||a.p-b.p);return ok[0]||null};
-/* v87 (Anas) : la page Pièces montre aussi les pièces commandées pour le stock (Power Stock, p.cmd) ; la même page est dans Power Stock (onglet Commandes) */
+/* v87 (Anas) : la page Pièces montre aussi les pièces commandées pour le stock (Atelio Stock, p.cmd) ; la même page est dans Atelio Stock (onglet Commandes) */
 function stockCmds(){if(typeof STK==='undefined')return [];
   if(!STK.loaded&&!STK.loading&&(TOKEN||DEMO)){try{stDemoFill()}catch(e){}STK.loading=true;stApi('stockList').then(x=>{STK.items=x.items||[];STK.loaded=true}).catch(()=>{}).finally(()=>{STK.loading=false;renderParts()})}
   const L=[];(STK.items||[]).forEach(p=>(p.cmd||[]).forEach(c=>L.push({p,c})));return L.sort((a,b)=>a.c.at-b.c.at)}
@@ -1065,12 +1065,12 @@ function lcdCvDraw(x){const b=$('lcdcv');if(!b)return;if(!cartRosny()){b.innerHT
     <a class="lcdgo" href="${esc(x.checkout)}" target="_blank" rel="noopener">Ouvrir le panier sur lcd-phone.com</a></div>`}
 function renderStockCmds(show){const box=$('pstk');if(!box)return;const L=stockCmds();
   if(!show){box.innerHTML='';return}
-  box.innerHTML=`<h3 class="psh">📦 Pour le stock <small>(Power Stock · ${L.length})</small></h3>`+(L.length?L.map(({p,c})=>`<article class="card pstkc">
+  box.innerHTML=`<h3 class="psh">📦 Pour le stock <small>(Atelio Stock · ${L.length})</small></h3>`+(L.length?L.map(({p,c})=>`<article class="card pstkc">
       <div class="ch"><span><span class="stkt">STOCK</span>${esc(short(p.model||''))} · IMEI ···${esc(String(p.imei).slice(-4))}</span><span class="badge">Dans le panier</span></div>
       <div class="lbl">PIÈCE</div>
       <div class="prod"><b>${esc(c.nom)}</b><span>${c.ref?'<span class="stref">Réf. '+esc(c.ref)+'</span> ':''}LCD Phone · ${c.prix!=null?eur(c.prix)+' HT · ':''}ajoutée au panier le ${stDate(c.at)}${c.by?' par '+esc(c.by):''}</span></div>
-      <p class="stnote" style="margin:6px 0">À valider et payer sur lcd-phone.com. Quand elle arrive : « Reçue : la poser » dans Power Stock.</p>
-      <div class="acts"><button class="yel" data-pstopen="${esc(p.imei)}">📱 Ouvrir le téléphone dans Power Stock</button><span></span></div></article>`).join(''):'<p class="empty">Aucune pièce en commande pour le stock.</p>')
+      <p class="stnote" style="margin:6px 0">À valider et payer sur lcd-phone.com. Quand elle arrive : « Reçue : la poser » dans Atelio Stock.</p>
+      <div class="acts"><button class="yel" data-pstopen="${esc(p.imei)}">📱 Ouvrir le téléphone dans Atelio Stock</button><span></span></div></article>`).join(''):'<p class="empty">Aucune pièce en commande pour le stock.</p>')
     +'<h3 class="psh">🔧 Pour les réparations</h3>'}
 function renderParts(){
   if($('lcdcv')&&!$('lcdcv').innerHTML)lcdCvDraw(null);
@@ -1105,7 +1105,7 @@ function render(){try{mailWarn()}catch(e){}try{if($("home")&&!$("home").hidden)h
   renderWho();if(S.me===BUYER)S.view='parts';$('t-board').style.display=S.me===BUYER?'none':'';$('b-new').style.display=S.me===BUYER?'none':'';$('p-who').textContent=S.me===BUYER?'Commandes'+(ME_NAME?' · '+ME_NAME:'')+' · toutes les réparations':'Tableau pièces';
   $('t-board').setAttribute('aria-pressed',S.view==='board');$('t-parts').setAttribute('aria-pressed',S.view==='parts');$('t-set').setAttribute('aria-pressed',S.view==='set');$('t-gear').setAttribute('aria-pressed',S.view==='set'||S.view==='stats'||S.view==='pstock'||(S.view==='stock'&&(STK.tab==='set'||STK.tab==='stats')));$('v-set').style.display=S.view==='set'?'block':'none';$('v-stats').style.display=S.view==='stats'?'block':'none';$('v-pstock').style.display=S.view==='pstock'?'block':'none';document.body.classList.toggle('v-pstock',S.view==='pstock');if(S.view==='pstock'){$('b-new').style.display='none';pstInit()}document.body.classList.toggle('v-stats',S.view==='stats');if(S.view==='stats'){$('b-new').style.display='none';stsDraw()}$('t-set').style.display=S.me==='all'?'':'none';$('t-gear').style.display=S.me==='all'?'':'none';
   if(S.view==='micro'&&(!microOk()||S.me===BUYER))S.view='board';const b2b=microOk()&&(DEMO||SHOPID==='rosny');$('t-micro').hidden=!microOk()||S.me===BUYER;$('t-micro').firstChild.nodeValue=b2b?(matchMedia('(max-width:700px)').matches?'Rosny B2B':'🤝 Rosny B2B'):'Prestataire';$('t-b2b').hidden=true;/* v52 (choix d’Anas) : Rosny B2B est un onglet à côté de Pièces */$('t-b2b').setAttribute('aria-pressed',S.view==='micro');$('t-micro').setAttribute('aria-pressed',S.view==='micro');$('v-micro').style.display=S.view==='micro'?'block':'none';if(S.view==='micro')$('b-new').style.display='none';
-  if(S.view!=='stock')partsHome();$('v-board').style.display=S.view==='board'?'block':'none';$('v-parts').style.display=S.view==='parts'?'block':'none';$('v-stock').style.display=S.view==='stock'?'block':'none';{const st=S.view==='stock',h=$('apph');document.body.classList.toggle('app-stock',st);if(h&&h.firstChild&&h.firstChild.nodeType===3)h.firstChild.nodeValue=st?'Power Stock':'Power Repa';try{document.title=(st?'Power Stock':'Power Repa')+(typeof SHOP!=='undefined'&&SHOP?' · '+SHOP:'')}catch(e){}}if(S.view==='stock')stInit();if(S.view==='stock')$('b-new').style.display='none';document.querySelectorAll('#appmenu .appit[data-app="repa"],#appmenu .appit[data-app="stock"]').forEach(x=>{const on=x.dataset.app===(S.view==='stock'?'stock':'repa');x.classList.toggle('on',on);x.querySelector('.appst').textContent=on?'✓':''});
+  if(S.view!=='stock')partsHome();$('v-board').style.display=S.view==='board'?'block':'none';$('v-parts').style.display=S.view==='parts'?'block':'none';$('v-stock').style.display=S.view==='stock'?'block':'none';{const st=S.view==='stock',h=$('apph');document.body.classList.toggle('app-stock',st);if(h&&h.firstChild&&h.firstChild.nodeType===3)h.firstChild.nodeValue=st?'Atelio Stock':'Atelio Repa';try{document.title=(st?'Atelio Stock':'Atelio Repa')+(typeof SHOP!=='undefined'&&SHOP?' · '+SHOP:'')}catch(e){}}if(S.view==='stock')stInit();if(S.view==='stock')$('b-new').style.display='none';document.querySelectorAll('#appmenu .appit[data-app="repa"],#appmenu .appit[data-app="stock"]').forEach(x=>{const on=x.dataset.app===(S.view==='stock'?'stock':'repa');x.classList.toggle('on',on);x.querySelector('.appst').textContent=on?'✓':''});
   renderFirst();renderTeam();renderRank();renderBoard();renderParts();renderMicro();
 }
 
@@ -1419,11 +1419,11 @@ async function dyPrintCard(r){
   return dyRelay(r)}
 async function dyRelayStat(){const p=$('dy-relay');if(!p)return;
   $('dy-station').checked=dyStation();$('dy-stwrap').hidden=PHONE;['dy-printer','dy-size','dy-auto'].forEach(i=>{const l=$(i)&&$(i).closest('label');if(l)l.hidden=PHONE});$('dy-check').hidden=PHONE;
-  if(DEMO){p.textContent=PHONE?'Sur téléphone, les étiquettes partent vers l’ordinateur d’impression de la boutique. (Démo)':dyStation()?'✓ Cet ordinateur imprime les étiquettes des téléphones. Laissez-le allumé avec Power Repa ouvert.':'';if(PHONE){$('dy-stat').textContent='Impression par l’ordinateur de la boutique';$('dy-dot').classList.add('on')}return}
+  if(DEMO){p.textContent=PHONE?'Sur téléphone, les étiquettes partent vers l’ordinateur d’impression de la boutique. (Démo)':dyStation()?'✓ Cet ordinateur imprime les étiquettes des téléphones. Laissez-le allumé avec Atelio Repa ouvert.':'';if(PHONE){$('dy-stat').textContent='Impression par l’ordinateur de la boutique';$('dy-dot').classList.add('on')}return}
   try{const st=await call('printStatus',TOKEN);
     if(PHONE){$('dy-stat').textContent=st.on?'✓ Ordinateur d’impression allumé ('+st.name+')':'⚠ Aucun ordinateur d’impression allumé';$('dy-dot').classList.toggle('on',!!st.on);
-      p.textContent=st.on?'Touchez « Imprimer » : l’étiquette sort sur la DYMO de la boutique.':'Sur l’ordinateur de la boutique : ouvrez Power Repa, ⚙ → cochez « Cet ordinateur imprime les étiquettes envoyées par les téléphones », et laissez-le allumé.'}
-    else p.textContent=dyStation()?'✓ Cet ordinateur imprime les étiquettes des téléphones. Laissez-le allumé, branché, avec Power Repa ouvert.':st.on?'Un autre ordinateur imprime déjà pour les téléphones ('+st.name+').':''}catch(e){}}
+      p.textContent=st.on?'Touchez « Imprimer » : l’étiquette sort sur la DYMO de la boutique.':'Sur l’ordinateur de la boutique : ouvrez Atelio Repa, ⚙ → cochez « Cet ordinateur imprime les étiquettes envoyées par les téléphones », et laissez-le allumé.'}
+    else p.textContent=dyStation()?'✓ Cet ordinateur imprime les étiquettes des téléphones. Laissez-le allumé, branché, avec Atelio Repa ouvert.':st.on?'Un autre ordinateur imprime déjà pour les téléphones ('+st.name+').':''}catch(e){}}
 document.addEventListener('change',e=>{if(e.target.id==='dy-station'){try{localStorage.setItem('pr-dymo-station',e.target.checked?'1':'0')}catch(x){}if(e.target.checked)dySearch().catch(()=>{});dyRelayStat()}});
 /* Poste d'impression : toutes les 5 s, vient chercher les étiquettes envoyées par les téléphones et les imprime. */
 let dyBusy=false;
@@ -1481,22 +1481,22 @@ function openCard(id){
 function setTheme(t){try{localStorage.setItem('pr-theme2',t)}catch(e){}document.documentElement.dataset.theme=t;document.querySelectorAll('.thm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.theme===t))}
 setTheme(document.documentElement.dataset.theme||'light');
 const refresh=()=>{save();render();if($('dlg').open&&cur)openCard(cur.id)};window.PR_view=(v)=>{const to=v==='stock';if(to===(S.view==='stock'))return;appFx(to?'stock':'repa',()=>{S.view=v;refresh();scrollTo(0,0)})};
-/* v72 (idée d’Anas) : Power Stock est une autre application ; on y passe avec une petite animation */
-/* v95 (Anas) : page d'accueil Power, avant Power Repa et Power Stock. S'affiche à chaque ouverture de l'appli (pas après un simple rechargement
+/* v72 (idée d’Anas) : Atelio Stock est une autre application ; on y passe avec une petite animation */
+/* v95 (Anas) : page d'accueil Atelio, avant Atelio Repa et Atelio Stock. S'affiche à chaque ouverture de l'appli (pas après un simple rechargement
    automatique dans le même onglet : sessionStorage « pr-home »). Retour : menu de la petite flèche → 🏠 Accueil. */
 const HOMEAPPS=[{id:'repa',ic:'🔧',n:'Repa',d:'Suivi des réparations',c:'repa'},{id:'stock',ic:'📱',n:'Stock',d:'Pièces posées · stock de pièces · inventaire',c:'stock'},
   {id:'count',ic:'📦',n:'Count',d:'Bientôt disponible',soon:1},{id:'test',ic:'🧪',n:'Test',d:'Bientôt disponible',soon:1},{id:'acc',ic:'🎧',n:'Accessoire',d:'Bientôt disponible',soon:1}];
 function homeDraw(){const g=$('hm-grid');if(!g)return;const h=new Date().getHours(),nm=(typeof ME_NAME!=='undefined'&&ME_NAME)||'';
   $('hm-hello').textContent=(h<5||h>=18?'Bonsoir':'Bonjour')+(nm?' '+nm:'')+' 👋';$('hm-shop').textContent=(typeof SHOP!=='undefined'&&SHOP?SHOP:'')+(DEMO?' · démo':'');$('hm-out').hidden=!!DEMO;
   const op=(S.items||[]).filter(r=>r.step<5),enc=op.length,lt=op.filter(lateOf).length;
-  g.innerHTML=HOMEAPPS.map(a=>`<button type="button" class="hm-app ${a.c||''} ${a.soon?'soon':''}" data-home="${a.id}" ${a.soon?'aria-disabled="true"':''}><span class="hm-ic">${a.ic}</span><span class="hm-t">Power <b>${a.n}</b></span><small>${a.id==='repa'&&enc?enc+' en cours'+(lt?' · <b class="hm-late">'+lt+' en retard</b>':''):esc(a.d)}</small>${a.soon?'<span class="hm-soon">⏳ Bientôt</span>':'<span class="hm-go" aria-hidden="true">›</span>'}</button>`).join('')}
-function homeShow(){homeDraw();$('home').hidden=false;document.body.classList.add('at-home');scrollTo(0,0);try{document.title='Power'+(SHOP?' · '+SHOP:'')}catch(e){}}
+  g.innerHTML=HOMEAPPS.map(a=>`<button type="button" class="hm-app ${a.c||''} ${a.soon?'soon':''}" data-home="${a.id}" ${a.soon?'aria-disabled="true"':''}><span class="hm-ic">${a.ic}</span><span class="hm-t">Atelio <b>${a.n}</b></span><small>${a.id==='repa'&&enc?enc+' en cours'+(lt?' · <b class="hm-late">'+lt+' en retard</b>':''):esc(a.d)}</small>${a.soon?'<span class="hm-soon">⏳ Bientôt</span>':'<span class="hm-go" aria-hidden="true">›</span>'}</button>`).join('')}
+function homeShow(){homeDraw();$('home').hidden=false;document.body.classList.add('at-home');scrollTo(0,0);try{document.title='Atelio'+(SHOP?' · '+SHOP:'')}catch(e){}}
 function homeGo(id){try{sessionStorage.setItem('pr-home','1')}catch(e){}const go=()=>{$('home').hidden=true;document.body.classList.remove('at-home');S.view=id==='stock'?'stock':(S.view==='stock'||S.view==='home'?'board':S.view);refresh();scrollTo(0,0)};appFx(id==='stock'?'stock':'repa',go)}
 function homeFirst(){let done=null;try{done=sessionStorage.getItem('pr-home')}catch(e){}if(!done)homeShow()}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-home]');if(!a)return;if(a.classList.contains('soon')){const s=a.querySelector('small');s.textContent='⏳ En préparation, pas encore disponible';return}homeGo(a.dataset.home)});
 function appFx(to,mid){const fx=$('appfx');if(!fx||matchMedia('(prefers-reduced-motion: reduce)').matches){mid();return}
-  fx.className='appfx '+to;fx.innerHTML='<div class="afx-in"><div class="afx-ic">'+(to==='stock'?'📱':'🔧')+'</div><div class="afx-t">Power <b>'+(to==='stock'?'Stock':'Repa')+'</b></div><div class="afx-s">by Anas</div></div>';
-  fx.hidden=false;void fx.offsetWidth;fx.classList.add('go');setTimeout(mid,520);setTimeout(()=>fx.classList.add('out'),1150);setTimeout(()=>{fx.hidden=true;fx.className='appfx';fx.innerHTML=''},1600)}/* v69 : menu des applis → Power Stock */
+  fx.className='appfx '+to;fx.innerHTML='<div class="afx-in"><div class="afx-ic">'+(to==='stock'?'📱':'🔧')+'</div><div class="afx-t">Atelio <b>'+(to==='stock'?'Stock':'Repa')+'</b></div><div class="afx-s">by Anas</div></div>';
+  fx.hidden=false;void fx.offsetWidth;fx.classList.add('go');setTimeout(mid,520);setTimeout(()=>fx.classList.add('out'),1150);setTimeout(()=>{fx.hidden=true;fx.className='appfx';fx.innerHTML=''},1600)}/* v69 : menu des applis → Atelio Stock */
 
 document.addEventListener('click',e=>{
   document.querySelectorAll('details.more[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.mm button'))d.open=false});
@@ -1514,7 +1514,7 @@ document.addEventListener('click',e=>{
   if(b.id==='lcd-check'){if(DEMO){$('lcd-stat').textContent='Démo : rien n’est enregistré.';return}$('lcd-stat').textContent='Test…';const k=$('lcd-key').value.trim();
     const lsh=TEAMSHOP||SHOPID;(k?call('setLcdKey',TOKEN,k,lsh):call('lcdTest',TOKEN,lsh)).then(x=>{$('lcd-key').value='';$('lcd-stat').textContent=x.set?`✓ Connecté · compte ${x.compte}`:'Pas encore de clé';if(lsh===SHOPID){SHOPX.lcd=!!x.set;mailWarn()}for(const q in LCD)delete LCD[q];if(k)setSync('✓ Clé LCD-Phone enregistrée');render()}).catch(e=>{$('lcd-stat').textContent='⚠ '+String(e.message||e).replace(/^Error: /,'')});return}
   if(b.id==='dy-check'){dySearch();return}
-  if(b.id==='dy-test'){$('dy-stat').textContent='Impression de l’étiquette test…';dyPrintCard({id:'TEST',sav:false,name:'Étiquette test',tel:'01 23 45 67 89',model:'iPhone 15',sym:'Test Power Repa',hist:['aujourd’hui'],due:new Date().toISOString().slice(0,10),price:0}).then(m=>{$('dy-stat').textContent=m}).catch(e=>{$('dy-stat').textContent='⚠ '+(e.message||e)});return}
+  if(b.id==='dy-test'){$('dy-stat').textContent='Impression de l’étiquette test…';dyPrintCard({id:'TEST',sav:false,name:'Étiquette test',tel:'01 23 45 67 89',model:'iPhone 15',sym:'Test Atelio Repa',hist:['aujourd’hui'],due:new Date().toISOString().slice(0,10),price:0}).then(m=>{$('dy-stat').textContent=m}).catch(e=>{$('dy-stat').textContent='⚠ '+(e.message||e)});return}
   if(b.id==='b-new'){$('fm').reset();$('l-symo').hidden=true;$('n-imei').closest('label').hidden=false;lastPc='';$('pc-res').textContent='';pend=[];$('n-phs').innerHTML='';$('n-tech').value=suggest($('n-sym').value);syncPart();syncQ();route();quote();return $('dnew').showModal()}
   if(b.id==='n-close')return $('dnew').close();
   if(b.id==='d-close')return $('dlg').close();
@@ -1723,11 +1723,11 @@ function stsDraw(){const box=$('sts-body');if(!box)return;if(DEMO&&!stsDemo){sts
    <section class="stbox"><h3>🏆 Réparations clients par réparateur</h3>${bars(who)}</section>
    <section class="stbox"><h3>📱 Modèles les plus réparés</h3>${bars(mod)}</section>
    <section class="stbox"><h3>🔧 Pannes les plus fréquentes</h3>${bars(pan)}</section>
-   <p class="stnote">Calculé avec les fiches Power Repa de la boutique, le jour où la réparation est terminée. Perte = prix d’achat HT des pièces posées en SAV (pièce choisie chez LCD Phone, ou prix tapé ici).</p>`}
+   <p class="stnote">Calculé avec les fiches Atelio Repa de la boutique, le jour où la réparation est terminée. Perte = prix d’achat HT des pièces posées en SAV (pièce choisie chez LCD Phone, ou prix tapé ici).</p>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-stscok]');if(!b)return;const id=+b.dataset.stscok,i=document.querySelector(`[data-stscost="${id}"]`),v=parseFloat(String(i&&i.value||'').replace(',','.'));
   if(!(v>=0)){i&&i.focus();return}const r=S.items.find(x=>x.id===id);if(!r)return;r.cost=Math.round(v*100)/100;stamp(r,'Prix d’achat des pièces : '+String(r.cost).replace('.',',')+' € HT');save();setSync('✓ Prix de la pièce noté : '+eur(r.cost));stsDraw()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.stscost){e.preventDefault();const b=document.querySelector(`[data-stscok="${e.target.dataset.stscost}"]`);b&&b.click()}});
-/* ===== Power Stock (v70, demande d’Anas le 23/12/2026) =====
+/* ===== Atelio Stock (v70, demande d’Anas le 23/12/2026) =====
    Le réparateur scanne l’IMEI d’un téléphone du stock, prend en photo la pièce qu’il a posée, choisit la pièce
    (liste LCD Phone avec les vrais prix HT chez Rosny, sinon prix tapé) : le prix s’ajoute au prix d’achat.
    Prix d’achat lu dans PowerCount (lecture seule) ou tapé à la main au premier ajout. */
@@ -1776,7 +1776,7 @@ function stCard(){const p=STK.cur,box=$('st-cur');if(!box)return;
       ${(p.parts||[]).map(x=>`<div class="stl"><span>${stIc(x.f)} ${esc(x.nom)} ${x.ref||x.mpn||x.code?'<span class="stref">'+[x.ref||x.code?'Réf. '+esc(x.ref||x.code):'',x.mpn&&x.mpn!==x.ref?'N° pièce '+esc(x.mpn):''].filter(Boolean).join(' · ')+'</span>':''}<small>${x.q&&QTXT[x.q]&&!String(x.nom).includes(QTXT[x.q])?'· '+QTXT[x.q]+' ':''}· ${fourPart(x)?'<b class="stfour">'+esc(fourPart(x))+'</b>':'fournisseur pas noté'} · ${stDate(x.at)}${x.by?' · '+esc(x.by):''}${x.photo?` · <a href="${esc(x.photo.startsWith('blob:')?x.photo:purl(x.photo))}" target="_blank" rel="noopener">📷 photo</a>`:''}</small>${stCanDel(x)?` <button type="button" class="lnk stdel" data-stdel="${esc(x.id)}" title="Retirer cette pièce (erreur)">✕</button>`:''}</span><span>+ ${eur(x.prix)}</span></div>`).join('')}
       ${(p.cmd||[]).length?`<div class="stcmdbox"><b>🛒 En commande (${p.cmd.length})</b>${p.cmd.map(c=>`<div class="stl stcmd"><span>${stIc(c.f)} ${esc(c.nom)} ${c.ref?'<span class="stref">Réf. '+esc(c.ref)+'</span>':''}<small>Dans le panier LCD Phone · ${stDate(c.at)}${c.by?' · '+esc(c.by):''}</small><span class="stcmdb"><button type="button" class="yel" data-stcin="${esc(c.id)}">✓ Reçue : la poser</button><button type="button" class="lnk" data-stcdel="${esc(c.id)}">Retirer</button></span></span><span>${eur(c.prix)}</span></div>`).join('')}</div>`:''}
       ${(p.parts||[]).length?`<div class="stl sttot"><span>Pièces posées (${p.parts.length})</span><span>${eur(p.cout)}</span></div><button type="button" class="stgo stdone" id="st-done">✓ Terminé : valider ce téléphone</button>`:'<p class="stnote">Aucune pièce posée pour l’instant.</p>'}</div>
-      ${(()=>{const F=repaOf(p.imei);return F.length?`<div class="qhist stqh"><h4>🔧 Réparé dans Power Repa (${F.length})</h4><p class="qhn">Si la pièce dans le téléphone n’est pas celle-ci, il a été réparé ailleurs.</p>${F.map(qhFiche).join('')}</div>`:''})()}
+      ${(()=>{const F=repaOf(p.imei);return F.length?`<div class="qhist stqh"><h4>🔧 Réparé dans Atelio Repa (${F.length})</h4><p class="qhn">Si la pièce dans le téléphone n’est pas celle-ci, il a été réparé ailleurs.</p>${F.map(qhFiche).join('')}</div>`:''})()}
       <h3 class="sth">➕ Ajouter une pièce posée</h3>
       <div class="stmodes"><button type="button" class="${STK.mode==='scan'?'yel':''}" data-stmode="scan">🏷️ Scanner la boîte</button><button type="button" class="${STK.mode==='man'?'yel':''}" data-stmode="man">✍️ À la main</button><button type="button" class="${STK.mode==='cmd'?'yel':''}" data-stmode="cmd">🛒 Commander</button></div>
       <div class="stadd" id="st-scan" ${STK.mode==='scan'?'':'hidden'}>
@@ -1927,7 +1927,7 @@ document.addEventListener('click',async e=>{const t=e.target;
     try{const np=await stApi('stockDelPart',STK.cur.imei,d.dataset.stdel);STK.cur=np;stKeep(np);stCard();setSync('✓ Pièce retirée');stDraw()}catch(x){setSync('⚠ '+String(x.message||x).replace(/^Error: /,''),true)}return}
   if(t.closest('#st-fix')){$('st-fixbox').innerHTML=`<div class="stfix"><input id="st-fixv" inputmode="decimal" value="${STK.cur.achat==null?'':STK.cur.achat}"><button type="button" class="yel" id="st-fixok">Enregistrer</button></div>`;return}
   if(t.closest('#st-fixok')){try{const np=await stApi('stockSetAchat',STK.cur.imei,String($('st-fixv').value).replace(',','.'));STK.cur=np;stKeep(np);stCard();setSync('✓ Prix d’achat corrigé');stDraw()}catch(x){setSync('⚠ '+String(x.message||x).replace(/^Error: /,''),true)}}});
-/* ===== Power Stock · pièces détachées et inventaire (v73, demande d’Anas le 23/12/2026) =====
+/* ===== Atelio Stock · pièces détachées et inventaire (v73, demande d’Anas le 23/12/2026) =====
    Onglet Pièces : stock de pièces de la boutique, rempli par une facture (photo ou PDF lue par Google, lignes à corriger),
    une commande LCD Phone reçue (Rosny), le scan d’une boîte ou à la main. Une pièce posée sur un téléphone sort du stock.
    Onglet Inventaire : on compte (− / +), on scanne les boîtes (+1 à chaque scan) ou on prend une photo de l’étagère
@@ -1947,7 +1947,7 @@ const spApi=async(fn,...a)=>{if(!DEMO)return call(fn,TOKEN,...a);const D=spDemo(
       if(!x){x={id:'pd'+Date.now()+out.length,ref:l.ref||'',nom:l.nom||l.ref,four:l.four||'',prix:null,qte:0,h:[]};D.push(x)}if(l.prix!=null&&l.prix!=='')x.prix=+l.prix;x.qte+=q;x.h.push({at:Date.now(),by:ME_NAME||'Démo',t:a[1]+' : + '+q});out.push(cp(x))}
     if(!out.length)throw new Error('Aucune ligne valable (il faut un nom et une quantité).');return {items:out}}
   if(fn==='partsSet'){const x=D.find(p=>p.id===a[0]);if(a[1].del){D.splice(D.indexOf(x),1);return {deleted:a[0]}}if(a[1].prix!=null)x.prix=+String(a[1].prix).replace(',','.');if(a[1].qte!=null){x.h.push({at:Date.now(),by:'Démo',t:'Quantité corrigée : '+x.qte+' → '+a[1].qte});x.qte=+a[1].qte}if(a[1].nom)x.nom=a[1].nom;if(a[1].encmd0)delete x.encmd;if(a[1].seuil!==undefined){if(a[1].seuil===''){delete x.seuil;delete x.reqte}else{if(isNaN(+a[1].seuil))throw new Error('Seuil invalide.');x.seuil=Math.max(0,Math.round(+a[1].seuil));x.reqte=Math.max(1,Math.round(+a[1].reqte||1))}}
-    if(x.seuil!=null&&!x.encmd&&x.qte<=x.seuil&&(x.ref||x.vid)){x.encmd=x.reqte||1;x.h.push({at:Date.now(),by:'Power Repa',t:'🛒 Recommandée automatiquement (panier LCD Phone) : + '+x.encmd+' · il en reste '+x.qte+' (seuil : '+x.seuil+') · démo : rien n’est envoyé'})}return cp(x)}
+    if(x.seuil!=null&&!x.encmd&&x.qte<=x.seuil&&(x.ref||x.vid)){x.encmd=x.reqte||1;x.h.push({at:Date.now(),by:'Atelio Repa',t:'🛒 Recommandée automatiquement (panier LCD Phone) : + '+x.encmd+' · il en reste '+x.qte+' (seuil : '+x.seuil+') · démo : rien n’est envoyé'})}return cp(x)}
   if(fn==='partsInventory'){const ec=[];for(const x of D){const has=a[0][x.id]!=null;if(!has&&!a[1])continue;const q=has?+a[0][x.id]:0;if(q!==x.qte)ec.push({nom:x.nom,avant:x.qte,apres:q,prix:x.prix});x.qte=q}
     const val=Math.round(ec.reduce((s,e)=>s+(e.apres-e.avant)*(e.prix||0),0)*100)/100;SP.dinv=[{at:Date.now(),by:ME_NAME||'Démo',n:Object.keys(a[0]).length,ecarts:ec.length,val}].concat(SP.dinv||[]);return {ok:true,ecarts:ec,sum:{ecarts:ec.length,val}}}
   if(fn==='partsInvList')return {items:SP.dinv||[]};
@@ -1968,7 +1968,7 @@ document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('#sts-out')){$('b-out').click();return}
   const iv=t.closest('#sts-invclr');if(iv){if(iv.dataset.sure!=='1'){iv.dataset.sure='1';iv.textContent='Effacer vraiment le comptage ?';return}SP.inv=null;invSave();iv.hidden=true;setSync('✓ Comptage effacé');return}
   if(t.closest('#sts-pcsave')){if(DEMO){setSync('Démo : rien n’est enregistré.');return}if(!$('sts-pcurl').value.trim()){$('sts-pcurl').focus();return}try{const x=await call('setPcUrl',TOKEN,$('sts-pcurl').value);$('sts-pcurl').value='';$('sts-pc').textContent=x.set?'✓ Branché':'Pas encore de lien';setSync('✓ Lien PowerCount enregistré')}catch(err){setSync('⚠ '+spErr(err),true)}}});
-/* v78 (demande d’Anas) : Stats de Power Stock = réparations faites sur les téléphones du stock (« SAV stock »).
+/* v78 (demande d’Anas) : Stats de Atelio Stock = réparations faites sur les téléphones du stock (« SAV stock »).
    Calculé dans la page avec la liste des téléphones (stockList) : une pièce compte à sa date de pose (x.at). Le prix d’achat des téléphones n’est pas touché. */
 let STKS='month';
 function stStats(){const box=$('st-stats');if(!box)return;if(!STK.loaded){box.innerHTML='<section class="stbox"><p class="stnote">Chargement…</p></section>';if(!STK.loading)stLoad();return}
@@ -1994,8 +1994,8 @@ function stStats(){const box=$('st-stats');if(!box)return;if(!STK.loaded){box.in
     <section class="stbox"><h3>🕘 Dernières pièces posées</h3>${last.length?last.map(o=>`<button type="button" class="strow" data-stopen="${esc(o.p.imei)}"><span><b>${stIc(o.x.f)} ${esc(o.x.nom)}</b><small>${esc(short(o.p.model))} · ···${esc(String(o.p.imei).slice(-4))} · ${stDate(o.x.at)}${o.x.by?' · '+esc(o.x.by):''}</small></span><span class="strv"><b>${eur(o.x.prix)}</b></span></button>`).join(''):'<p class="stnote">Rien sur cette période.</p>'}</section>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-stks]');if(b){STKS=b.dataset.stks;stStats();return}
   const o=e.target.closest('#st-stats [data-stopen]');if(o){e.stopImmediatePropagation();stTab('tel');stOpen(o.dataset.stopen)}},true);
-/* v80 (demande d’Anas) : le stock de pièces est aussi dans Power Repa (menu 3 barres → 🧩 Stock de pièces). On y déplace le panneau
-   « Pièces » de Power Stock (#st-pcs) : mêmes données, même lecture de facture (invoiceRead, Google). Il revient dans Power Stock à l’ouverture d’un onglet. */
+/* v80 (demande d’Anas) : le stock de pièces est aussi dans Atelio Repa (menu 3 barres → 🧩 Stock de pièces). On y déplace le panneau
+   « Pièces » de Atelio Stock (#st-pcs) : mêmes données, même lecture de facture (invoiceRead, Google). Il revient dans Atelio Stock à l’ouverture d’un onglet. */
 function pstInit(){if(!TOKEN&&!DEMO)return;const n=$('st-pcs'),h=$('pst-host');if(n&&h&&n.parentNode!==h)h.appendChild(n);if(n)n.hidden=false;
   if(SP.tok!==TOKEN){SP.tok=TOKEN;SP.items=[];SP.loaded=false;SP.add=null}if(!SP.loaded&&!SP.loading)spLoad();else spDraw()}
 // capture d’écran collée (Cmd+V / Ctrl+V) = facture
@@ -2282,7 +2282,7 @@ async function showLogin(){$('login').hidden=false;$('lerr').hidden=true;$('lpin
 let bootT=0;function bootOn(now){const b=$('boot');if(!b)return;if(now){b.style.transition='none';b.classList.add('on');b.offsetWidth;b.style.transition=''}b.classList.add('on');clearTimeout(bootT);bootT=setTimeout(bootOff,20000)}
 function bootOff(){const b=$('boot');if(b)b.classList.remove('on');clearTimeout(bootT)}
 function enter(tok,me){SHOPMAIL=(me.shop&&me.shop.mail)||'';SHOPX={tva:(me.shop&&me.shop.tva)||'',siren:(me.shop&&me.shop.siren)||'',lcd:!!(me.shop&&(me.shop.lcd||me.shop.id==='rosny')),sups:(me.shop&&me.shop.sups)||[]};PRESTA=(me.shop&&me.shop.presta)||[];ME_POSTE=me.poste||'';MPOLE={pres:false,items:[],loaded:false};TOKEN=tok;TEAMSHOP=null;ROLE=me.role;ME_NAME=me.nom;SHOPID=me.shop.id;SUP=!!me.sup;SHOP=me.shop.nom;try{localStorage.setItem('atelier-tok',JSON.stringify({tok}));localStorage.setItem('pr-shop',SHOPID)}catch(e){}
-  setTeam(me.team,me.postes);fillTechs();$('shopname').textContent=SHOP;document.title=(S.view==='stock'?'Power Stock · ':'Power Repa · ')+SHOP;
+  setTeam(me.team,me.postes);fillTechs();$('shopname').textContent=SHOP;document.title=(S.view==='stock'?'Atelio Stock · ':'Atelio Repa · ')+SHOP;
   for(const k of Object.keys(last))delete last[k];S.items=S.items.filter(()=>false);
   const kd=(posteOf(me.poste)||{}).kind;S.me=me.poste==='gerant'?'all':kd==='commandes'?BUYER:posteOf(me.poste)?techN(me.poste):'Atelier';if(kd==='commandes')S.view='parts';else if(me.poste!=='gerant'&&S.view==='set')S.view='board';
   $('whoami').textContent=me.nom+' · '+posteTxt(me.poste);$('login').hidden=true;render();homeFirst();Promise.resolve(pull()).finally(bootOff);if(me.poste==='gerant')loadPins()}
@@ -2454,7 +2454,7 @@ html[data-theme=light] .jump button[aria-pressed=true]{background:#1c1c1e!import
 .k .ka>button:first-child{flex:1 1 100%!important}
 .k .ka a.call,.k details.more>summary{min-height:34px!important}
 
-/* v48 : en-tête téléphone épuré (choix d’Anas) — ligne 1 : « Power Repa by Anas » · 🤝 · ⚙ ; ligne 2 en petit : « Anas · Gérant » … « Se déconnecter ». Grille fixe : rien ne peut se chevaucher. */
+/* v48 : en-tête téléphone épuré (choix d’Anas) — ligne 1 : « Atelio Repa by Anas » · 🤝 · ⚙ ; ligne 2 en petit : « Anas · Gérant » … « Se déconnecter ». Grille fixe : rien ne peut se chevaucher. */
 @media(max-width:700px){
   header .hrow{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"t g" "u b"!important;align-items:center!important;column-gap:8px!important;row-gap:2px!important;flex-direction:initial!important;width:100%!important}
   header .hrow h1{grid-area:t;min-width:0;margin:0!important;font-size:21px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2627,24 +2627,24 @@ $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0
 </script>
 <div id="appfx" class="appfx" hidden aria-hidden="true"></div>
 <div id="gmenu" class="appmenu gmenu" role="menu" hidden aria-label="Menu"><button type="button" role="menuitem" class="appit" data-gm="stats">📊 Stats</button><button type="button" role="menuitem" class="appit" data-gm="pstock">🧩 Stock de pièces</button><button type="button" role="menuitem" class="appit" data-gm="set">⚙️ Réglages</button></div>
-<div id="home" hidden role="main" aria-label="Accueil Power">
+<div id="home" hidden role="main" aria-label="Accueil Atelio">
   <div class="hm-in">
-    <div class="hm-top"><div class="hm-brand">Power<span class="sig">by Anas</span></div><button type="button" class="hm-out" id="hm-out">⎋ Se déconnecter</button></div>
+    <div class="hm-top"><div class="hm-brand">Atelio<span class="sig">by Anas</span></div><button type="button" class="hm-out" id="hm-out">⎋ Se déconnecter</button></div>
     <div class="hm-hi"><h2 id="hm-hello">Bonjour</h2><p id="hm-shop"></p></div>
     <div class="hm-grid" id="hm-grid"></div>
-    <p class="hm-foot">Power · créé par Anas</p>
+    <p class="hm-foot">Atelio · créé par Anas</p>
   </div>
 </div>
-<div id="appmenu" class="appmenu" role="menu" hidden aria-label="Applications Power">
+<div id="appmenu" class="appmenu" role="menu" hidden aria-label="Applications Atelio">
   <button type="button" role="menuitem" class="appit" data-app="home"><span class="appic">🏠</span><span><b>Accueil</b><small>Toutes les applications</small></span><span class="appst"></span></button>
   <div class="apphd">Applications</div>
-  <button type="button" role="menuitem" class="appit on" data-app="repa"><span class="appic">🔧</span><span><b>Power Repa</b><small>Suivi des réparations</small></span><span class="appst">✓</span></button>
-  <button type="button" role="menuitem" class="appit" data-app="stock"><span class="appic">📱</span><span><b>Power Stock</b><small>Pièces posées sur le stock · inventaire</small></span><span class="appst"></span></button>
-  <button type="button" role="menuitem" class="appit soon" data-app="count" aria-disabled="true"><span class="appic">📦</span><span><b>Power Count</b><small>Bientôt disponible</small></span><span class="appst" title="En préparation">⏳</span></button>
-  <button type="button" role="menuitem" class="appit soon" data-app="test" aria-disabled="true"><span class="appic">🧪</span><span><b>Power Test</b><small>Bientôt disponible</small></span><span class="appst" title="En préparation">⏳</span></button>
-  <button type="button" role="menuitem" class="appit soon" data-app="acc" aria-disabled="true"><span class="appic">🎧</span><span><b>Power Accessoire</b><small>Bientôt disponible</small></span><span class="appst" title="En préparation">⏳</span></button>
+  <button type="button" role="menuitem" class="appit on" data-app="repa"><span class="appic">🔧</span><span><b>Atelio Repa</b><small>Suivi des réparations</small></span><span class="appst">✓</span></button>
+  <button type="button" role="menuitem" class="appit" data-app="stock"><span class="appic">📱</span><span><b>Atelio Stock</b><small>Pièces posées sur le stock · inventaire</small></span><span class="appst"></span></button>
+  <button type="button" role="menuitem" class="appit soon" data-app="count" aria-disabled="true"><span class="appic">📦</span><span><b>Atelio Count</b><small>Bientôt disponible</small></span><span class="appst" title="En préparation">⏳</span></button>
+  <button type="button" role="menuitem" class="appit soon" data-app="test" aria-disabled="true"><span class="appic">🧪</span><span><b>Atelio Test</b><small>Bientôt disponible</small></span><span class="appst" title="En préparation">⏳</span></button>
+  <button type="button" role="menuitem" class="appit soon" data-app="acc" aria-disabled="true"><span class="appic">🎧</span><span><b>Atelio Accessoire</b><small>Bientôt disponible</small></span><span class="appst" title="En préparation">⏳</span></button>
 </div>
-<style>/* menu des applications Power (23/12/2026, idée d’Anas « comme Uber / Uber Eats ») */
+<style>/* menu des applications Atelio (23/12/2026, idée d’Anas « comme Uber / Uber Eats ») */
 .appsw{border:0!important;background:var(--fill)!important;color:var(--pt)!important;width:24px!important;height:24px!important;min-width:0!important;min-height:0!important;border-radius:50%!important;padding:0!important;margin:0 0 0 7px!important;display:inline-grid!important;place-items:center;cursor:pointer;vertical-align:middle;transition:transform .2s;box-shadow:none!important}.appsw svg{display:block}
 .appsw[aria-expanded="true"]{transform:rotate(180deg)}
 #apph{cursor:pointer}
@@ -2659,7 +2659,7 @@ $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0
 .appit.on .appic{background:#ffd60a33}.appit.on .appst{color:var(--ok);font-weight:700}
 .appit.soon{opacity:.6;cursor:default}.appit.soon:hover{background:none}
 .appst{font-size:16px}
-/* v72 : Power Stock = une autre application (couleur bleu électrique, plus d’onglets Power Repa) */
+/* v72 : Atelio Stock = une autre application (couleur bleu électrique, plus d’onglets Atelio Repa) */
 body.app-stock{--py:#3ee0ff}
 body.app-stock #t-gear{display:flex!important}body.app-stock #gmenu [data-gm=pstock]{display:none}
 body.app-stock header .tabs,body.app-stock #who,body.app-stock #b-new,body.app-stock #mailwarn{display:none!important}
@@ -2678,7 +2678,7 @@ body.app-stock main#v-stock{padding-bottom:40px}
 @keyframes afxscan{to{top:86%}}@keyframes afxspin{from{transform:rotate(-25deg) scale(.8)}to{transform:none}}
 .afx-t{font-size:32px;font-weight:300;letter-spacing:-.01em}.afx-t b{font-weight:800;color:var(--afx)}
 .afx-s{font-size:13px;opacity:.55;margin-top:6px;letter-spacing:.04em}
-/* v69 Power Stock (23/12/2026, demande d’Anas) : premier écran, en construction */
+/* v69 Atelio Stock (23/12/2026, demande d’Anas) : premier écran, en construction */
 .stsoon{font-size:12px;font-weight:600;vertical-align:middle;background:#ffd60a33;color:var(--pt);border-radius:999px;padding:3px 9px;margin-left:6px}
 .stk3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 12px}.stk3>div{background:var(--pc);border:1px solid var(--pl);border-radius:14px;padding:12px;text-align:center}.stk3 b{display:block;font-size:22px}.stk3 small{color:var(--pm);font-size:12px}
 .stbtn{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}.stbtn button{flex:1;min-width:200px}.stbtn button[disabled]{opacity:.55;cursor:default}
@@ -2694,7 +2694,7 @@ body.app-stock main#v-stock{padding-bottom:40px}
 #st-q2{width:100%;margin:0 0 10px}.strow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--pl);padding:10px 2px;color:inherit;font:inherit;cursor:pointer;border-radius:0}
 .strow small{display:block;color:var(--pm);font-size:12px}.strv{text-align:right;white-space:nowrap}.strv b{display:block}
 @media(max-width:700px){.stk3 b{font-size:18px}.stbtn button{min-width:0;flex:1 1 100%}}
-/* v73 : onglets Power Stock, stock de pièces, inventaire */
+/* v73 : onglets Atelio Stock, stock de pièces, inventaire */
 .lcdcvb{width:100%;margin:0 0 10px;background:var(--fill2,#2c2c2e);font-weight:600}.lcdcvbox{border:1px solid var(--pl);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:var(--pc)}.lcdcvh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.lcdcvbox .lcdgo{display:block;text-align:center;margin-top:8px}
 .psh{margin:14px 4px 8px;font-size:16px}.psh small{color:var(--pm);font-weight:500}.stkt{display:inline-block;background:var(--py);color:#000;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:800;margin-right:6px}#st-cmd-v .in{padding:0;max-width:none}
 .stseg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--fill);border-radius:14px;padding:4px;margin:0 0 14px}
@@ -2733,12 +2733,12 @@ body.v-stats #who,body.v-pstock #who{display:none!important}.gmenu{position:fixe
 .invlast{font-size:13px;color:var(--pm);border-top:1px solid var(--pl);padding:8px 0}
 @media(max-width:700px){.spways{grid-template-columns:1fr 1fr}}
 </style>
-<script>/* menu des applications Power : seule Power Repa marche, les autres sont « bientôt » (sablier) */
+<script>/* menu des applications Atelio : seule Atelio Repa marche, les autres sont « bientôt » (sablier) */
 (function(){const b=document.getElementById('appsw'),m=document.getElementById('appmenu'),h=document.getElementById('apph');if(!b||!m)return;
   const place=()=>{const r=h.getBoundingClientRect();m.style.top=Math.round(r.bottom+8)+'px';m.style.left=Math.max(10,Math.round(r.left))+'px'};
   const open=on=>{m.hidden=!on;b.setAttribute('aria-expanded',on?'true':'false');if(on){place();(m.querySelector('.appit.on')||m).focus()}};
   h.addEventListener('click',e=>{e.stopPropagation();open(m.hidden)});
-  m.addEventListener('click',e=>{e.stopPropagation();const it=e.target.closest('.appit');if(!it)return;if(it.classList.contains('soon')){const s=it.querySelector('small');s.textContent='⏳ En préparation, pas encore disponible';return}open(false);/* v69 Power Stock */try{if(it.dataset.app==='home'){homeShow()}else if(it.dataset.app==='stock'){window.PR_view('stock');scrollTo(0,0)}else if(it.dataset.app==='repa'){window.PR_view('board')}}catch(er){}});
+  m.addEventListener('click',e=>{e.stopPropagation();const it=e.target.closest('.appit');if(!it)return;if(it.classList.contains('soon')){const s=it.querySelector('small');s.textContent='⏳ En préparation, pas encore disponible';return}open(false);/* v69 Atelio Stock */try{if(it.dataset.app==='home'){homeShow()}else if(it.dataset.app==='stock'){window.PR_view('stock');scrollTo(0,0)}else if(it.dataset.app==='repa'){window.PR_view('board')}}catch(er){}});
   document.addEventListener('click',()=>{if(!m.hidden)open(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){open(false);b.focus()}});
   addEventListener('resize',()=>{if(!m.hidden)place()});addEventListener('scroll',()=>{if(!m.hidden)place()},{passive:true});
@@ -2746,7 +2746,7 @@ body.v-stats #who,body.v-pstock #who{display:none!important}.gmenu{position:fixe
 <script>/* v77 (demande d’Anas) : mise à jour automatique. La page GitHub porte un numéro de version (window.PR_BUILD, ajouté par
    outils/construire-github.js). Toutes les 2 min et au retour sur l’appli, on relit la page sur GitHub (sans cache) ; si le numéro a changé,
    on recharge, mais seulement quand personne n’est en train de saisir (aucune fenêtre ouverte, aucun champ actif, rien en cours d’envoi,
-   pas de facture / pièce en cours dans Power Stock). Sinon, un bandeau « Nouvelle version » propose de recharger. Sans PR_BUILD : rien. */
+   pas de facture / pièce en cours dans Atelio Stock). Sinon, un bandeau « Nouvelle version » propose de recharger. Sans PR_BUILD : rien. */
 (function(){const B=window.PR_BUILD;if(!B)return;let nw=null,last=0;
   function safe(){if(document.querySelector('dialog[open]'))return false;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return false;
     try{if(pendSave.size)return false;if(SP.add||SP.busy||STK.busy||STK.photo||STK.code)return false}catch(e){}return true}
@@ -2759,6 +2759,6 @@ body.v-stats #who,body.v-pstock #who{display:none!important}.gmenu{position:fixe
   setInterval(()=>{if(nw&&safe())go()},15000);
   window.PR_checkUpdate=()=>check(true);})();
 </script>
-<script>/* Power Repa — créé par Anas : remet la signature si elle a disparu */(function(){const A='by Anas';function k(){document.querySelectorAll('h1').forEach(h=>{if(/^Power (Repa|Stock)/.test(h.textContent)&&!h.querySelector('.sig')){const e=document.createElement('span');e.className='sig';e.textContent=A;h.appendChild(e)}})}k();setInterval(k,5000)})()</script>
+<script>/* Atelio Repa — créé par Anas : remet la signature si elle a disparu */(function(){const A='by Anas';function k(){document.querySelectorAll('h1').forEach(h=>{if(/^Atelio (Repa|Stock)/.test(h.textContent)&&!h.querySelector('.sig')){const e=document.createElement('span');e.className='sig';e.textContent=A;h.appendChild(e)}})}k();setInterval(k,5000)})()</script>
 </body>
 </html>
