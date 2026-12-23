@@ -274,6 +274,17 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
     <section class="stbox"><h3>Pièces en stock</h3><input type="search" id="sp-q" placeholder="🔍 Pièce, référence, fournisseur" aria-label="Rechercher une pièce"><div id="sp-list"></div></section>
   </div>
   <div id="st-inv" hidden></div>
+  <div id="st-set" hidden>
+    <section class="stbox"><h3>👤 Mon compte</h3><div id="sts-me" class="stsl"></div><button type="button" class="stgo" id="sts-out">⎋ Se déconnecter</button></section>
+    <section class="stbox"><h3>🎨 Apparence</h3><div class="thm" role="group" aria-label="Mode d’affichage"><button type="button" data-theme="dark">🌙 Mode sombre</button><button type="button" data-theme="light">☀️ Mode clair</button></div></section>
+    <section class="stbox" id="sts-mgr"><h3>🔗 Connexions</h3>
+      <div class="stsl"><span>PowerCount<small>prix d’achat des téléphones (lecture seule)</small></span><b id="sts-pc">…</b></div>
+      <label>Lien « Mon accès IA » de PowerCount<input type="password" id="sts-pcurl" placeholder="https://…" autocomplete="off"></label><button type="button" id="sts-pcsave">Enregistrer le lien</button>
+      <div class="stsl" style="margin-top:12px"><span>LCD Phone<small>prix des pièces, scan des boîtes, commandes reçues</small></span><b id="sts-lcd">…</b></div>
+      <p class="stnote">La clé LCD Phone se règle dans Power Repa › Réglages (gérant). Pour entrer les commandes reçues, elle doit avoir le droit « orders:read ».</p></section>
+    <section class="stbox"><h3>📋 Inventaire</h3><p class="stnote" style="margin:0 0 10px">Un comptage commencé reste gardé sur ce téléphone jusqu’à ce qu’il soit validé ou abandonné.</p><button type="button" class="stdel" id="sts-invclr">Effacer le comptage en cours sur ce téléphone</button></section>
+    <p class="credit" style="text-align:center;color:var(--pm);font-size:12px">Power Stock · créé par Anas</p>
+  </div>
 </div></main>
 <main id="v-stats" style="display:none"><div class="in">
   <div class="mtop"><div><h2>📊 Stats</h2><p id="sts-sub">Réparations de la boutique</p></div></div>
@@ -1005,7 +1016,7 @@ function renderParts(){
 function render(){try{mailWarn()}catch(e){}
   if((S.view==='set'||S.view==='stats')&&S.me!=='all')S.view='board';
   renderWho();if(S.me===BUYER)S.view='parts';$('t-board').style.display=S.me===BUYER?'none':'';$('b-new').style.display=S.me===BUYER?'none':'';$('p-who').textContent=S.me===BUYER?'Commandes'+(ME_NAME?' · '+ME_NAME:'')+' · toutes les réparations':'Tableau pièces';
-  $('t-board').setAttribute('aria-pressed',S.view==='board');$('t-parts').setAttribute('aria-pressed',S.view==='parts');$('t-set').setAttribute('aria-pressed',S.view==='set');$('t-gear').setAttribute('aria-pressed',S.view==='set'||S.view==='stats');$('v-set').style.display=S.view==='set'?'block':'none';$('v-stats').style.display=S.view==='stats'?'block':'none';document.body.classList.toggle('v-stats',S.view==='stats');if(S.view==='stats'){$('b-new').style.display='none';stsDraw()}$('t-set').style.display=S.me==='all'?'':'none';$('t-gear').style.display=S.me==='all'?'':'none';
+  $('t-board').setAttribute('aria-pressed',S.view==='board');$('t-parts').setAttribute('aria-pressed',S.view==='parts');$('t-set').setAttribute('aria-pressed',S.view==='set');$('t-gear').setAttribute('aria-pressed',S.view==='set'||S.view==='stats'||(S.view==='stock'&&STK.tab==='set'));$('v-set').style.display=S.view==='set'?'block':'none';$('v-stats').style.display=S.view==='stats'?'block':'none';document.body.classList.toggle('v-stats',S.view==='stats');if(S.view==='stats'){$('b-new').style.display='none';stsDraw()}$('t-set').style.display=S.me==='all'?'':'none';$('t-gear').style.display=S.me==='all'?'':'none';
   if(S.view==='micro'&&(!microOk()||S.me===BUYER))S.view='board';const b2b=microOk()&&(DEMO||SHOPID==='rosny');$('t-micro').hidden=!microOk()||S.me===BUYER;$('t-micro').firstChild.nodeValue=b2b?(matchMedia('(max-width:700px)').matches?'Rosny B2B':'🤝 Rosny B2B'):'Prestataire';$('t-b2b').hidden=true;/* v52 (choix d’Anas) : Rosny B2B est un onglet à côté de Pièces */$('t-b2b').setAttribute('aria-pressed',S.view==='micro');$('t-micro').setAttribute('aria-pressed',S.view==='micro');$('v-micro').style.display=S.view==='micro'?'block':'none';if(S.view==='micro')$('b-new').style.display='none';
   $('v-board').style.display=S.view==='board'?'block':'none';$('v-parts').style.display=S.view==='parts'?'block':'none';$('v-stock').style.display=S.view==='stock'?'block':'none';{const st=S.view==='stock',h=$('apph');document.body.classList.toggle('app-stock',st);if(h&&h.firstChild&&h.firstChild.nodeType===3)h.firstChild.nodeValue=st?'Power Stock':'Power Repa';try{document.title=(st?'Power Stock':'Power Repa')+(typeof SHOP!=='undefined'&&SHOP?' · '+SHOP:'')}catch(e){}}if(S.view==='stock')stInit();if(S.view==='stock')$('b-new').style.display='none';document.querySelectorAll('#appmenu .appit[data-app="repa"],#appmenu .appit[data-app="stock"]').forEach(x=>{const on=x.dataset.app===(S.view==='stock'?'stock':'repa');x.classList.toggle('on',on);x.querySelector('.appst').textContent=on?'✓':''});
   renderFirst();renderTeam();renderRank();renderBoard();renderParts();renderMicro();
@@ -1555,8 +1566,8 @@ function save(){
    (« Terminé, prévenir le client », sinon date de la fiche prête). Chiffre = prix des réparations clients terminées (SAV et annulées à 0). */
 let STS='month',stsDemo=0;
 function gmToggle(open){const m=$('gmenu'),b=$('t-gear');if(!m||!b)return;const o=open==null?m.hidden:open;if(o){const r=b.getBoundingClientRect();m.style.top=Math.round(r.bottom+8)+'px';m.style.right=Math.max(8,Math.round(innerWidth-r.right))+'px';m.style.left='auto';
-  m.querySelectorAll('[data-gm]').forEach(x=>{const on=x.dataset.gm===S.view;x.classList.toggle('on',on)})}m.hidden=!o;b.setAttribute('aria-expanded',String(o))}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-gm]');if(g){gmToggle(false);S.view=g.dataset.gm;refresh();scrollTo(0,0);return}
+  m.querySelectorAll('[data-gm]').forEach(x=>{const on=S.view==='stock'?x.dataset.gm==='set'&&STK.tab==='set':x.dataset.gm===S.view;x.classList.toggle('on',on)})}m.hidden=!o;b.setAttribute('aria-expanded',String(o))}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-gm]');if(g&&S.view==='stock'){gmToggle(false);stTab('set');scrollTo(0,0);return}if(g){gmToggle(false);S.view=g.dataset.gm;refresh();scrollTo(0,0);return}
   const m=$('gmenu');if(m&&!m.hidden&&!e.target.closest('#gmenu')&&!e.target.closest('#t-gear'))gmToggle(false);
   const p=e.target.closest('[data-sts]');if(p){STS=p.dataset.sts;stsDraw()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('gmenu')&&!$('gmenu').hidden)gmToggle(false)});
@@ -1784,8 +1795,18 @@ const spApi=async(fn,...a)=>{if(!DEMO)return call(fn,TOKEN,...a);const D=spDemo(
   if(fn==='lcdOrderIn'){return spApi('partsAdd',[{ref:'LCD-IP13-INC',nom:'Ecran iPhone 13 In-Cell RJ',four:'LCD Phone',qte:2,prix:27.5},{ref:'BAT-IP14',nom:'Batterie iPhone 14 aucun pop-up',four:'LCD Phone',qte:3,prix:16.4}],'Commande LCD Phone C-1290')}
   if(fn==='invoiceRead')return {four:'Utopya',texte:'',lignes:[{ref:'UT-4471',nom:'Vitre arrière iPhone 12 Noir',qte:5,prix:8.5},{ref:'UT-5102',nom:'Ecran iPad 9 Vitre tactile',qte:2,prix:11.9},{ref:'',nom:'Nappe Face ID iPhone X',qte:1,prix:9}]};
   if(fn==='lcdCode')return stDemoCode(a[0])};
-function stTab(t){STK.tab=t;['tel','pcs','inv'].forEach(k=>{const v=$('st-'+k);if(v)v.hidden=k!==t});document.querySelectorAll('[data-sttab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sttab===t)));
+function stTab(t){STK.tab=t;if(t==='set')stSetDraw();['tel','pcs','inv','set'].forEach(k=>{const v=$('st-'+k);if(v)v.hidden=k!==t});document.querySelectorAll('[data-sttab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sttab===t)));
   if(t!=='tel'){if(!SP.loaded&&!SP.loading)spLoad();else spDraw()}if(t==='inv')invDraw()}
+function stSetDraw(){const mgr=ME_POSTE==='gerant'||DEMO;$('sts-me').innerHTML=`<span>${esc(ME_NAME||'Démo')}<small>${esc(ROLE||'')} · ${esc(SHOP||'')}</small></span><b></b>`;
+  setTheme(document.documentElement.dataset.theme||'light');$('sts-mgr').hidden=!mgr;
+  const iv=$('sts-invclr');iv.hidden=!invGet();iv.dataset.sure='';iv.textContent='Effacer le comptage en cours sur ce téléphone';
+  if(!mgr)return;if(DEMO){$('sts-pc').textContent='Démo';$('sts-lcd').textContent='Démo';return}
+  call('pcStatus',TOKEN).then(x=>{$('sts-pc').textContent=x.set?'✓ Branché':'Pas encore de lien'}).catch(()=>{$('sts-pc').textContent='?'});
+  call('lcdStatus',TOKEN).then(x=>{$('sts-lcd').textContent=x.set?'✓ Clé enregistrée':'Pas de clé'}).catch(()=>{$('sts-lcd').textContent='?'})}
+document.addEventListener('click',async e=>{const t=e.target;
+  if(t.closest('#sts-out')){$('b-out').click();return}
+  const iv=t.closest('#sts-invclr');if(iv){if(iv.dataset.sure!=='1'){iv.dataset.sure='1';iv.textContent='Effacer vraiment le comptage ?';return}SP.inv=null;invSave();iv.hidden=true;setSync('✓ Comptage effacé');return}
+  if(t.closest('#sts-pcsave')){if(DEMO){setSync('Démo : rien n’est enregistré.');return}if(!$('sts-pcurl').value.trim()){$('sts-pcurl').focus();return}try{const x=await call('setPcUrl',TOKEN,$('sts-pcurl').value);$('sts-pcurl').value='';$('sts-pc').textContent=x.set?'✓ Branché':'Pas encore de lien';setSync('✓ Lien PowerCount enregistré')}catch(err){setSync('⚠ '+spErr(err),true)}}});
 function spLoad(){SP.loading=true;spDraw();spApi('partsList').then(x=>{SP.items=x.items||[];SP.loaded=true}).catch(e=>{SP.err=spErr(e);if(String(e).includes('SESSION'))relog()}).finally(()=>{SP.loading=false;spDraw();if(STK.tab==='inv')invDraw()})}
 function spKeep(list){for(const x of list){const i=SP.items.findIndex(p=>p.id===x.id);if(i>=0)SP.items[i]=x;else SP.items.push(x)}SP.items.sort((a,b)=>String(a.nom).localeCompare(String(b.nom),'fr'))}
 function spFind(code){const c=spN(code);return c?SP.items.find(p=>spN(p.ref)===c||spN(p.ean)===c):null}
@@ -2390,7 +2411,8 @@ $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0
 .appst{font-size:16px}
 /* v72 : Power Stock = une autre application (couleur bleu électrique, plus d’onglets Power Repa) */
 body.app-stock{--py:#3ee0ff}
-body.app-stock header .tabs,body.app-stock #who,body.app-stock #t-gear,body.app-stock #b-new,body.app-stock #mailwarn{display:none!important}
+body.app-stock #t-gear{display:flex!important}body.app-stock #gmenu [data-gm=stats]{display:none}
+body.app-stock header .tabs,body.app-stock #who,body.app-stock #b-new,body.app-stock #mailwarn{display:none!important}
 body.app-stock header{box-shadow:inset 0 3px 0 #3ee0ff}
 body.app-stock #apph .appsw{background:#3ee0ff22!important;color:#3ee0ff!important}
 body.app-stock main#v-stock{padding-bottom:40px}
@@ -2452,6 +2474,7 @@ body.v-stats #who{display:none!important}.gmenu{position:fixed;min-width:190px}.
 .stsk .perte b{color:var(--bad)}.stsk .marge b{color:var(--ok)}.stsn{float:right;background:var(--fill);border-radius:10px;padding:2px 10px;font-size:15px}.stsl b.ok{color:var(--ok)}.stsmiss{display:grid;grid-template-columns:1fr 80px 54px;gap:8px;align-items:center;border-top:1px solid var(--pl);padding:8px 0}.stsmiss small{display:block;color:var(--pm);font-size:12px}.stsmiss input{min-width:0}.stsl{display:flex;justify-content:space-between;border-top:1px solid var(--pl);padding:9px 0;font-size:15px}.stsl:first-of-type{border-top:0}.stsl b.bad{color:var(--bad)}
 .stsb{display:grid;grid-template-columns:minmax(90px,38%) 1fr 34px;gap:10px;align-items:center;padding:6px 0;font-size:14px}.stsb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stsb i{height:10px;border-radius:6px;background:var(--py)}.stsb b{text-align:right}
 @media(max-width:700px){.stsk{grid-template-columns:1fr 1fr}.stsk b{font-size:22px}.sts4 button{font-size:12px;padding:9px 2px}}
+.stsl small{display:block;color:var(--pm);font-size:12px;font-weight:400}#st-set .thm{display:grid;grid-template-columns:1fr 1fr;gap:8px}#st-set label{display:grid;gap:4px;margin:8px 0}
 .invlast{font-size:13px;color:var(--pm);border-top:1px solid var(--pl);padding:8px 0}
 @media(max-width:700px){.spways{grid-template-columns:1fr 1fr}}
 </style>
