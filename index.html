@@ -994,7 +994,7 @@ function render(){try{mailWarn()}catch(e){}
   renderWho();if(S.me===BUYER)S.view='parts';$('t-board').style.display=S.me===BUYER?'none':'';$('b-new').style.display=S.me===BUYER?'none':'';$('p-who').textContent=S.me===BUYER?'Commandes'+(ME_NAME?' · '+ME_NAME:'')+' · toutes les réparations':'Tableau pièces';
   $('t-board').setAttribute('aria-pressed',S.view==='board');$('t-parts').setAttribute('aria-pressed',S.view==='parts');$('t-set').setAttribute('aria-pressed',S.view==='set');$('t-gear').setAttribute('aria-pressed',S.view==='set');$('v-set').style.display=S.view==='set'?'block':'none';$('t-set').style.display=S.me==='all'?'':'none';$('t-gear').style.display=S.me==='all'?'':'none';
   if(S.view==='micro'&&(!microOk()||S.me===BUYER))S.view='board';const b2b=microOk()&&(DEMO||SHOPID==='rosny');$('t-micro').hidden=!microOk()||S.me===BUYER;$('t-micro').firstChild.nodeValue=b2b?(matchMedia('(max-width:700px)').matches?'Rosny B2B':'🤝 Rosny B2B'):'Prestataire';$('t-b2b').hidden=true;/* v52 (choix d’Anas) : Rosny B2B est un onglet à côté de Pièces */$('t-b2b').setAttribute('aria-pressed',S.view==='micro');$('t-micro').setAttribute('aria-pressed',S.view==='micro');$('v-micro').style.display=S.view==='micro'?'block':'none';if(S.view==='micro')$('b-new').style.display='none';
-  $('v-board').style.display=S.view==='board'?'block':'none';$('v-parts').style.display=S.view==='parts'?'block':'none';$('v-stock').style.display=S.view==='stock'?'block':'none';if(S.view==='stock')stInit();if(S.view==='stock')$('b-new').style.display='none';document.querySelectorAll('#appmenu .appit[data-app="repa"],#appmenu .appit[data-app="stock"]').forEach(x=>{const on=x.dataset.app===(S.view==='stock'?'stock':'repa');x.classList.toggle('on',on);x.querySelector('.appst').textContent=on?'✓':''});
+  $('v-board').style.display=S.view==='board'?'block':'none';$('v-parts').style.display=S.view==='parts'?'block':'none';$('v-stock').style.display=S.view==='stock'?'block':'none';{const st=S.view==='stock',h=$('apph');document.body.classList.toggle('app-stock',st);if(h&&h.firstChild&&h.firstChild.nodeType===3)h.firstChild.nodeValue=st?'Power Stock':'Power Repa';try{document.title=(st?'Power Stock':'Power Repa')+(typeof SHOP!=='undefined'&&SHOP?' · '+SHOP:'')}catch(e){}}if(S.view==='stock')stInit();if(S.view==='stock')$('b-new').style.display='none';document.querySelectorAll('#appmenu .appit[data-app="repa"],#appmenu .appit[data-app="stock"]').forEach(x=>{const on=x.dataset.app===(S.view==='stock'?'stock':'repa');x.classList.toggle('on',on);x.querySelector('.appst').textContent=on?'✓':''});
   renderFirst();renderTeam();renderRank();renderBoard();renderParts();renderMicro();
 }
 
@@ -1350,7 +1350,11 @@ function openCard(id){
 }
 function setTheme(t){try{localStorage.setItem('pr-theme2',t)}catch(e){}document.documentElement.dataset.theme=t;document.querySelectorAll('.thm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.theme===t))}
 setTheme(document.documentElement.dataset.theme||'light');
-const refresh=()=>{save();render();if($('dlg').open&&cur)openCard(cur.id)};window.PR_view=(v)=>{if(v==='stock'||S.view==='stock'){S.view=v;refresh()}};/* v69 : menu des applis → Power Stock */
+const refresh=()=>{save();render();if($('dlg').open&&cur)openCard(cur.id)};window.PR_view=(v)=>{const to=v==='stock';if(to===(S.view==='stock'))return;appFx(to?'stock':'repa',()=>{S.view=v;refresh();scrollTo(0,0)})};
+/* v72 (idée d’Anas) : Power Stock est une autre application ; on y passe avec une petite animation */
+function appFx(to,mid){const fx=$('appfx');if(!fx||matchMedia('(prefers-reduced-motion: reduce)').matches){mid();return}
+  fx.className='appfx '+to;fx.innerHTML='<div class="afx-in"><div class="afx-ic">'+(to==='stock'?'📱':'🔧')+'</div><div class="afx-t">Power <b>'+(to==='stock'?'Stock':'Repa')+'</b></div><div class="afx-s">by Anas</div></div>';
+  fx.hidden=false;void fx.offsetWidth;fx.classList.add('go');setTimeout(mid,520);setTimeout(()=>fx.classList.add('out'),1150);setTimeout(()=>{fx.hidden=true;fx.className='appfx';fx.innerHTML=''},1600)}/* v69 : menu des applis → Power Stock */
 
 document.addEventListener('click',e=>{
   document.querySelectorAll('details.more[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.mm button'))d.open=false});
@@ -1791,7 +1795,7 @@ async function showLogin(){$('login').hidden=false;$('lerr').hidden=true;$('lpin
 let bootT=0;function bootOn(now){const b=$('boot');if(!b)return;if(now){b.style.transition='none';b.classList.add('on');b.offsetWidth;b.style.transition=''}b.classList.add('on');clearTimeout(bootT);bootT=setTimeout(bootOff,20000)}
 function bootOff(){const b=$('boot');if(b)b.classList.remove('on');clearTimeout(bootT)}
 function enter(tok,me){SHOPMAIL=(me.shop&&me.shop.mail)||'';PRESTA=(me.shop&&me.shop.presta)||[];ME_POSTE=me.poste||'';MPOLE={pres:false,items:[],loaded:false};TOKEN=tok;TEAMSHOP=null;ROLE=me.role;ME_NAME=me.nom;SHOPID=me.shop.id;SUP=!!me.sup;SHOP=me.shop.nom;try{localStorage.setItem('atelier-tok',JSON.stringify({tok}));localStorage.setItem('pr-shop',SHOPID)}catch(e){}
-  setTeam(me.team,me.postes);fillTechs();$('shopname').textContent=SHOP;document.title='Power Repa · '+SHOP;
+  setTeam(me.team,me.postes);fillTechs();$('shopname').textContent=SHOP;document.title=(S.view==='stock'?'Power Stock · ':'Power Repa · ')+SHOP;
   for(const k of Object.keys(last))delete last[k];S.items=S.items.filter(()=>false);
   const kd=(posteOf(me.poste)||{}).kind;S.me=me.poste==='gerant'?'all':kd==='commandes'?BUYER:posteOf(me.poste)?techN(me.poste):'Atelier';if(kd==='commandes')S.view='parts';else if(me.poste!=='gerant'&&S.view==='set')S.view='board';
   $('whoami').textContent=me.nom+' · '+posteTxt(me.poste);$('login').hidden=true;render();Promise.resolve(pull()).finally(bootOff);if(me.poste==='gerant')loadPins()}
@@ -2120,6 +2124,7 @@ $('sc-ch').addEventListener('click',e=>{const b=e.target.closest('[data-imv]');i
 $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0]));
 })();
 </script>
+<div id="appfx" class="appfx" hidden aria-hidden="true"></div>
 <div id="appmenu" class="appmenu" role="menu" hidden aria-label="Applications Power">
   <div class="apphd">Applications</div>
   <button type="button" role="menuitem" class="appit on" data-app="repa"><span class="appic">🔧</span><span><b>Power Repa</b><small>Suivi des réparations</small></span><span class="appst">✓</span></button>
@@ -2143,6 +2148,24 @@ $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0
 .appit.on .appic{background:#ffd60a33}.appit.on .appst{color:var(--ok);font-weight:700}
 .appit.soon{opacity:.6;cursor:default}.appit.soon:hover{background:none}
 .appst{font-size:16px}
+/* v72 : Power Stock = une autre application (couleur bleu électrique, plus d’onglets Power Repa) */
+body.app-stock{--py:#3ee0ff}
+body.app-stock header .tabs,body.app-stock #who,body.app-stock #t-gear,body.app-stock #b-new,body.app-stock #mailwarn{display:none!important}
+body.app-stock header{box-shadow:inset 0 3px 0 #3ee0ff}
+body.app-stock #apph .appsw{background:#3ee0ff22!important;color:#3ee0ff!important}
+body.app-stock main#v-stock{padding-bottom:40px}
+.appfx{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;color:#fff;clip-path:circle(0 at 80px 40px);transition:clip-path .6s cubic-bezier(.7,0,.2,1),opacity .45s ease}
+.appfx.stock{--afx:#3ee0ff;background:radial-gradient(circle at 50% 45%,#0b4152 0,#03161d 55%,#000 100%)}
+.appfx.repa{--afx:#ffd60a;background:radial-gradient(circle at 50% 45%,#4d3f06 0,#171200 55%,#000 100%)}
+.appfx.go{clip-path:circle(150% at 80px 40px)}.appfx.out{opacity:0}
+.afx-in{text-align:center;opacity:0;transform:translateY(18px) scale(.9);transition:opacity .45s ease .28s,transform .55s cubic-bezier(.2,.9,.2,1.2) .28s}
+.appfx.go .afx-in{opacity:1;transform:none}
+.afx-ic{position:relative;overflow:hidden;width:92px;height:92px;margin:0 auto 16px;border-radius:26px;display:grid;place-items:center;font-size:48px;background:rgba(255,255,255,.07);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 0 70px var(--afx)}
+.appfx.stock .afx-ic::after{content:'';position:absolute;left:8%;right:8%;top:12%;height:2px;border-radius:2px;background:var(--afx);box-shadow:0 0 14px var(--afx);animation:afxscan .9s ease-in-out infinite alternate}
+.appfx.repa .afx-ic{animation:afxspin .9s cubic-bezier(.3,1.4,.5,1)}
+@keyframes afxscan{to{top:86%}}@keyframes afxspin{from{transform:rotate(-25deg) scale(.8)}to{transform:none}}
+.afx-t{font-size:32px;font-weight:300;letter-spacing:-.01em}.afx-t b{font-weight:800;color:var(--afx)}
+.afx-s{font-size:13px;opacity:.55;margin-top:6px;letter-spacing:.04em}
 /* v69 Power Stock (23/12/2026, demande d’Anas) : premier écran, en construction */
 .stsoon{font-size:12px;font-weight:600;vertical-align:middle;background:#ffd60a33;color:var(--pt);border-radius:999px;padding:3px 9px;margin-left:6px}
 .stk3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 12px}.stk3>div{background:var(--pc);border:1px solid var(--pl);border-radius:14px;padding:12px;text-align:center}.stk3 b{display:block;font-size:22px}.stk3 small{color:var(--pm);font-size:12px}
@@ -2152,7 +2175,7 @@ $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0
 .stcard{border:1px solid var(--pl);border-radius:12px;padding:12px;display:grid;gap:7px;max-width:460px}.sthd small{display:block;color:var(--pm);font-size:12px}
 .stl{display:flex;justify-content:space-between;gap:10px;font-size:14px}.stl>span:last-child{white-space:nowrap}.sttot{border-top:1px solid var(--pl);padding-top:7px;font-weight:700;font-size:15px}
 .stnote{color:var(--pm);font-size:12px;margin:8px 0 0}.sttodo{margin:0;padding-left:4px;list-style:none;display:grid;gap:8px;font-size:14px}
-.sth{margin:16px 0 8px;font-size:16px}.stmodes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.stpick{display:grid;gap:3px;text-align:left;width:100%;background:var(--fill);border:2px solid transparent;border-radius:12px;padding:10px 12px;color:inherit;font:inherit;cursor:pointer}.stpick.on{border-color:#ffd60a}.stpick small{color:var(--pm);font-size:12px}.stpaid{color:var(--ok);font-weight:700;font-size:14px}.stadd{display:grid;gap:10px}.stadd label,.stbox label{display:grid;gap:4px;font-size:14px}
+.sth{margin:16px 0 8px;font-size:16px}.stmodes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.stpick{display:grid;gap:3px;text-align:left;width:100%;background:var(--fill);border:2px solid transparent;border-radius:12px;padding:10px 12px;color:inherit;font:inherit;cursor:pointer}.stpick.on{border-color:var(--py)}.stpick small{color:var(--pm);font-size:12px}.stpaid{color:var(--ok);font-weight:700;font-size:14px}.stadd{display:grid;gap:10px}.stadd label,.stbox label{display:grid;gap:4px;font-size:14px}
 .stsrc{display:inline-block;margin-top:4px;font-size:12px;color:var(--ok)}.stl small{color:var(--pm);font-size:12px}.stl small a{color:inherit}
 .stdel{color:var(--bad)!important;font-size:13px}.sterr{color:var(--bad);font-size:14px;margin:0}.stgo{width:100%;margin-top:10px}
 .stph{background:var(--fill);border-radius:12px;padding:12px}.stfix{display:flex;gap:8px;margin:4px 0}.stfix input{flex:1}
@@ -2170,6 +2193,6 @@ $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){open(false);b.focus()}});
   addEventListener('resize',()=>{if(!m.hidden)place()});addEventListener('scroll',()=>{if(!m.hidden)place()},{passive:true});
 })();</script>
-<script>/* Power Repa — créé par Anas : remet la signature si elle a disparu */(function(){const A='by Anas';function k(){document.querySelectorAll('h1').forEach(h=>{if(/^Power Repa/.test(h.textContent)&&!h.querySelector('.sig')){const e=document.createElement('span');e.className='sig';e.textContent=A;h.appendChild(e)}})}k();setInterval(k,5000)})()</script>
+<script>/* Power Repa — créé par Anas : remet la signature si elle a disparu */(function(){const A='by Anas';function k(){document.querySelectorAll('h1').forEach(h=>{if(/^Power (Repa|Stock)/.test(h.textContent)&&!h.querySelector('.sig')){const e=document.createElement('span');e.className='sig';e.textContent=A;h.appendChild(e)}})}k();setInterval(k,5000)})()</script>
 </body>
 </html>
