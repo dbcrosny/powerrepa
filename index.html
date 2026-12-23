@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261224001853"</script>
+<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261224003402"</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2264%22%20fill%3D%22%230b0b0d%22%2F%3E%3Cg%20transform%3D%22translate(28%2028)%20scale(.78)%22%20fill%3D%22%23ffd60a%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M118%2044%20A84%2084%200%201%200%20174%20190%20L174%20212%20L222%20212%20L222%2044%20L174%2044%20L174%2066%20A84%2084%200%200%200%20118%2044%20Z%20M118%2086%20A42%2042%200%201%201%20118%20170%20A42%2042%200%201%201%20118%2086%20Z%22%2F%3E%3Crect%20x%3D%2291%22%20y%3D%22119%22%20width%3D%2254%22%20height%3D%2218%22%20rx%3D%229%22%20transform%3D%22rotate(-45%20118%20128)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('pr-theme2')||'light'}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
@@ -112,7 +112,7 @@ dialog{overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y pinch-zo
 <body>
 <div id="boot" aria-live="polite"><div class="blogo"><svg class="bsym" viewBox="0 0 256 256" aria-hidden="true"><path fill="#ffd60a" fill-rule="evenodd" d="M118 44 A84 84 0 1 0 174 190 L174 212 L222 212 L222 44 L174 44 L174 66 A84 84 0 0 0 118 44 Z M118 86 A42 42 0 1 1 118 170 A42 42 0 1 1 118 86 Z"/><rect class="bvis" fill="#ffd60a" x="91" y="119" width="54" height="18" rx="9"/></svg><svg class="bnom" viewBox="-10 -24 850 246" role="img" aria-label="Atélio"><g fill="#fff"><path fill-rule="evenodd" d="M86 44 A84 84 0 1 0 142 190 L142 212 L190 212 L190 44 L142 44 L142 66 A84 84 0 0 0 86 44 Z M86 86 A42 42 0 1 1 86 170 A42 42 0 1 1 86 86 Z"/><rect x="59" y="119" width="54" height="18" rx="9" transform="rotate(-45 86 128)"/><path d="M236 8 H284 V44 H310 V84 H284 V212 H236 V84 H210 V44 H236 Z"/><path d="M462.2 196.8 A84 84 0 1 1 493.9 154 L453.9 141 A42 42 0 1 0 438.1 162.4 Z"/><rect x="368" y="104" width="90" height="36"/><path d="M428 -8 H462 L430 30 H402 Z"/><rect x="518" y="0" width="48" height="212"/><rect x="594" y="44" width="48" height="168"/><circle cx="618" cy="8" r="22"/><path fill-rule="evenodd" d="M746 44 A84 84 0 1 1 746 212 A84 84 0 1 1 746 44 Z M746 86 A42 42 0 1 0 746 170 A42 42 0 1 0 746 86 Z"/></g></svg></div><div class="bar"><i></i></div><p><span class="sig">by Anas</span> · Connexion…</p></div>
 <div id="login" class="login"><div class="lcard">
-<div class="lhead"><h1>Atélio<span class="sig">by Anas</span></h1><p>Suivi des réparations</p></div>
+<div class="lhead"><div class="lmark" aria-hidden="true"><svg viewBox="0 0 256 256"><path fill="#ffd60a" fill-rule="evenodd" d="M118 44 A84 84 0 1 0 174 190 L174 212 L222 212 L222 44 L174 44 L174 66 A84 84 0 0 0 118 44 Z M118 86 A42 42 0 1 1 118 170 A42 42 0 1 1 118 86 Z"/><g class="vis"><rect fill="#ffd60a" x="91" y="119" width="54" height="18" rx="9" transform="rotate(-45 118 128)"/></g></svg></div><h1>Atélio<span class="sig">by Anas</span></h1><p>Suivi des réparations</p></div>
 <form id="flog" class="lbox">
 <label class="lf"><span>Boutique</span><select id="lshop" aria-label="Boutique"></select></label>
 <label class="lf"><span id="lmsg">Chargement…</span><input id="lpin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••" required></label>
@@ -1019,7 +1019,7 @@ function card(r,top){
   return `<article class="k${top?' top':''}${r.sav?' issav':' iscli'}" draggable="true" data-id="${r.id}" style="--c:${color(r)}">
     <button class="rcp" data-open="${r.id}" aria-label="Voir le récap de la fiche #${r.id}" title="Récap de la fiche">!</button>
     
-    <div class="kh"><span>${r.sav?(r.savr?'<span class="sav savr">SAV RÉPA</span>':'<span class="sav">SAV</span>'):'<span class="cli">RÉPARATION CLIENT</span>'}#${r.id}${S.me==='all'?' · '+esc(postName(r.tech)):''}</span><span class="due">${esc(dueTxt(r))}</span></div>
+    <div class="kh"><span>${r.sav?(r.savr?'<span class="sav savr">SAV répa</span>':'<span class="sav">SAV</span>'):'<span class="cli">Client</span>'}#${r.id}${S.me==='all'?' · '+esc(postName(r.tech)):''}</span><span class="due">${esc(dueTxt(r))}</span></div>
     <b>${esc(short(r.model))} · ${esc(what(r))}</b>
     ${r.away?'<span class="away">📱 Téléphone pas encore déposé</span>':''}${r.ext&&r.step<6?`<span class="away" style="background:rgba(191,90,242,.16);color:#d29bff">🔧 Chez ${esc(r.ext.who)} depuis le ${esc(mts(r.ext.at))}</span>`:''}${r.off&&!r.imei&&r.step<6?'<span class="away" style="background:rgba(255,159,10,.16);color:#ffb340">🔌 Ne s’allumait pas · IMEI à noter</span>':''}
     <span class="sub">${esc(r.name)} · ${r.sav?`garantie, ${r.savr?'réparé':'acheté'} le ${esc(fmt(r.buy))}`:esc(pTxt(r))}</span>
@@ -1513,7 +1513,7 @@ const HOMEAPPS=[{id:'repa',ic:'🔧',n:'Repa Client',d:'Suivi des réparations',
 function homeDraw(){const g=$('hm-grid');if(!g)return;const h=new Date().getHours(),nm=(typeof ME_NAME!=='undefined'&&ME_NAME)||'';
   $('hm-hello').textContent=(h<5||h>=18?'Bonsoir':'Bonjour')+(nm?' '+nm:'')+' 👋';$('hm-shop').textContent=(typeof SHOP!=='undefined'&&SHOP?SHOP:'')+(DEMO?' · démo':'');
   const op=(S.items||[]).filter(r=>r.step<5),enc=op.length,lt=op.filter(lateOf).length;
-  g.innerHTML=HOMEAPPS.map(a=>(a.sup&&!testOk()?Object.assign({},a,{soon:1,d:'Bientôt disponible'}):a)).map(a=>`<button type="button" class="hm-app ${a.c||''} ${a.soon?'soon':''}" data-home="${a.id}" ${a.soon?'aria-disabled="true"':''}><span class="hm-ic">${a.ic}</span><span class="hm-t">Atélio <b>${a.n}</b></span><small>${a.id==='repa'&&enc?enc+' en cours'+(lt?' · <b class="hm-late">'+lt+' en retard</b>':''):esc(a.d)}</small>${a.soon?'<span class="hm-soon">⏳ Bientôt</span>':'<span class="hm-go" aria-hidden="true">›</span>'}</button>`).join('')}
+  const AP=HOMEAPPS.map(a=>(a.sup&&!testOk()?Object.assign({},a,{soon:1,d:'Bientôt disponible'}):a)),T=a=>`<button type="button" class="hm-app ${a.c||''} ${a.soon?'soon':''}" data-home="${a.id}" ${a.soon?'aria-disabled="true"':''}><span class="hm-ic">${a.ic}</span><span class="hm-t">Atélio <b>${a.n}</b></span><small>${a.id==='repa'&&enc?enc+' en cours'+(lt?' · <b class="hm-late">'+lt+' en retard</b>':''):esc(a.d)}</small>${a.soon?'<span class="hm-soon">⏳ Bientôt</span>':'<span class="hm-go" aria-hidden="true">›</span>'}</button>`;const on=AP.filter(a=>!a.soon),so=AP.filter(a=>a.soon);g.innerHTML=on.map(T).join('')+(so.length?'<p class="hm-lbl">Bientôt</p>'+so.map(T).join(''):'')}
 function homeShow(){homeDraw();$('home').hidden=false;document.body.classList.add('at-home');scrollTo(0,0);try{document.title='Atélio'+(SHOP?' · '+SHOP:'')}catch(e){}}
 /* v97 (Anas) : menu 3 barres de l'accueil = réglages administratifs. Les blocs viennent des Réglages d'Atélio Repa Client
    (déplacés dans l'accueil le temps de les voir, puis remis à leur place : mêmes boutons, mêmes enregistrements). */
@@ -2853,5 +2853,129 @@ body.v-stats #who,body.v-pstock #who{display:none!important}.gmenu{position:fixe
   window.PR_checkUpdate=()=>check(true);})();
 </script>
 <script>/* Atélio Repa Client — créé par Anas : remet la signature si elle a disparu */(function(){const A='by Anas';function k(){document.querySelectorAll('h1').forEach(h=>{if(/^Atélio/.test(h.textContent)&&!h.querySelector('.sig')){const e=document.createElement('span');e.className='sig';e.textContent=A;h.appendChild(e)}})}k();setInterval(k,5000)})()</script>
+<style id="design-v109">
+/* ===== Atélio · design v109 (24/12/2026, demande d’Anas : « épuré, logique, intuitif, ludique, inspiré d’Apple ») =====
+   Couche d’apparence seulement : rien ne change dans le fonctionnement. Pour revenir en arrière : supprimer ce bloc. */
+:root{--r-card:18px;--hair:rgba(255,255,255,.07);--glass:rgba(18,18,20,.72);--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.2,.9,.25,1.25)}
+html:not([data-theme=light]) body{background:#000}
+body{font-feature-settings:"ss01","cv11";text-rendering:optimizeLegibility}
+::selection{background:color-mix(in srgb,var(--py) 40%,transparent)}
+
+/* ---------- Boutons : plus doux, appui « ressort » ---------- */
+button,.call{transition:transform .18s var(--spring),filter .15s,background-color .2s,opacity .15s}
+button:active,.call:active{transform:scale(.97);opacity:.85}
+.yel{box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 6px 18px -8px color-mix(in srgb,var(--py) 70%,transparent)}
+
+/* ---------- Champs : tous pareils, arrondis, sans contour bizarre ---------- */
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select,textarea{border:1px solid transparent;background-color:var(--fill2);color:var(--pt);border-radius:12px;box-shadow:none;transition:background-color .2s,box-shadow .2s}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):focus,select:focus,textarea:focus{background-color:var(--fill);box-shadow:0 0 0 3px color-mix(in srgb,var(--py) 28%,transparent);outline:none}
+
+/* ---------- Connexion ---------- */
+.login{background:radial-gradient(60% 45% at 50% 0%,rgba(255,214,10,.14),transparent 70%),radial-gradient(50% 40% at 85% 100%,rgba(62,224,255,.08),transparent 70%),#000!important}
+.lcard{background:rgba(28,28,30,.62)!important;-webkit-backdrop-filter:saturate(160%) blur(24px);backdrop-filter:saturate(160%) blur(24px);border:1px solid var(--hair)!important;border-radius:28px!important;padding:36px 28px 28px!important;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)!important;animation:v9in .6s var(--ease) both}
+.lhead .lmark{width:76px;height:76px;margin:0 auto 14px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#2a2a2e,#141416);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 40px -10px rgba(255,214,10,.45)}
+.lhead .lmark svg{width:46px;height:46px}
+.lhead .lmark .vis{transform-origin:118px 128px;animation:v9vis 3.2s var(--ease) infinite}
+.lhead h1{font-size:34px!important;font-weight:700!important;letter-spacing:-.035em}
+.lhead h1::before{display:none!important}
+.lhead p{font-size:15px!important;margin-top:6px!important}
+.lf>span{font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:none!important;color:var(--pm)}
+#lpin{font-size:28px!important;letter-spacing:.5em!important;text-align:center!important;padding:16px!important;border-radius:16px!important}
+#flog .yel,#freg .yel{min-height:52px;font-size:17px;border-radius:16px!important}
+.lghost{border-radius:16px!important;min-height:48px}
+.lsep span{font-size:12px}
+@keyframes v9in{from{opacity:0;transform:translateY(16px) scale(.98)}}
+@keyframes v9vis{0%,70%{transform:rotate(0)}85%{transform:rotate(90deg)}100%{transform:rotate(90deg)}}
+
+/* ---------- En-tête (ordinateur / tablette) ---------- */
+header{border-bottom:1px solid var(--hair)!important}
+@media(min-width:701px){header{background:var(--glass)!important;-webkit-backdrop-filter:saturate(180%) blur(22px)!important;backdrop-filter:saturate(180%) blur(22px)!important}}
+#apph{letter-spacing:-.03em}
+@media(min-width:701px){
+ header h1#apph{font-size:24px!important}
+ .tabs button{border-radius:9px!important;font-size:14px!important}
+ .tabs button[aria-pressed=true]{background:var(--pc)!important;color:var(--pt)!important;box-shadow:0 1px 3px rgba(0,0,0,.35),0 0 0 .5px rgba(255,255,255,.06)}
+ #who button{font-size:13px!important}
+}
+.sample{color:var(--pm)!important}
+.sample:has(#sync:empty){display:none}
+
+/* ---------- Tableau : recherche, chiffres, colonnes ---------- */
+#q{border-radius:14px!important;min-height:44px}
+.colh{font-size:13px!important;font-weight:600!important;text-transform:uppercase;letter-spacing:.06em;color:var(--pm)!important;padding:0 6px 12px!important}
+.colh span{font-size:12px!important;min-width:24px;text-align:center}
+
+/* ---------- Cartes des fiches : neutres, l’urgence en couleur ---------- */
+.k{background:#1c1c1e!important;border:1px solid var(--hair)!important;border-radius:var(--r-card)!important;box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 8px 24px -16px rgba(0,0,0,.9)!important;animation:v9pop .35s var(--ease) both;transition:transform .2s var(--ease),box-shadow .2s,border-color .2s}
+@media(hover:hover){.k:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.13)!important;box-shadow:0 14px 34px -18px rgba(0,0,0,1)!important}}
+.k::before{width:3px!important;top:14px!important;bottom:14px!important;border-radius:0 3px 3px 0}
+.k.top{border-color:color-mix(in srgb,var(--py) 35%,transparent)!important}
+.k>b{font-size:16px!important;font-weight:650;letter-spacing:-.015em}
+.k .sub{font-size:13px}
+.k .kh{font-size:12px;align-items:center}
+.cli,.sav{font-size:10.5px!important;font-weight:700!important;letter-spacing:.01em!important;border-radius:999px!important;padding:2px 8px!important;text-transform:none}
+.cli{background:rgba(191,90,242,.16)!important;color:#d6a8ff!important}
+.k .rcp{background:transparent!important;border:1px solid var(--hair)!important;font-size:12px!important;color:var(--pm)!important}
+.k .rcp:hover{background:var(--fill)!important;color:var(--pt)!important}
+.k .ka>button:first-child{border-radius:12px!important;min-height:42px}
+.k .why,.k .pt,.k .away{border-radius:10px}
+@keyframes v9pop{from{opacity:0;transform:translateY(6px)}}
+
+/* cartes étroites : le texte passe à la ligne au lieu de dépasser */
+.k,.k>*{min-width:0}.k .why,.k .pt,.k .away{width:auto!important;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.35;padding:4px 9px!important}
+.k>b{overflow-wrap:anywhere}
+.k .ka{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:flex-start}
+.k .ka>a.call{flex:1 1 0!important;min-width:0;justify-content:center;white-space:nowrap;padding:0 10px!important;border-radius:10px!important;font-size:13px!important}
+.k .ka>details.more{flex:0 0 auto!important}.k .ka>details.more[open]{flex:1 1 100%!important}
+.k .ka>details.more>summary{border-radius:10px!important;padding:0 12px!important;font-size:13px!important;display:flex;align-items:center}
+.col .empty{border:1.5px dashed rgba(255,255,255,.08);border-radius:var(--r-card);padding:26px 12px!important;color:#636366!important;font-size:13px}
+html[data-theme=light] .col .empty{border-color:rgba(0,0,0,.1)}
+/* la connexion reste toujours jaune, même après Atélio Repa Stock */
+.login{--py:#ffd60a}
+
+/* ---------- Fenêtres (récap, nouvelle réparation…) ---------- */
+dialog,.modal>div,.sheet{border-radius:24px!important}
+dialog::backdrop{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+dialog[open]{animation:v9sheet .32s var(--ease) both}
+@keyframes v9sheet{from{opacity:0;transform:translateY(24px) scale(.985)}}
+
+/* ---------- Blocs (Réglages, Pièces, Stock…) ---------- */
+.card,.stbox,section.set,.box{border-radius:var(--r-card)!important;border:1px solid var(--hair)!important}
+html:not([data-theme=light]) .card,html:not([data-theme=light]) .stbox{background:#1c1c1e!important}
+
+/* ---------- Atélio Repa Stock ---------- */
+.stseg{background:var(--fill2)!important;border-radius:12px!important;padding:3px!important;gap:2px!important}
+.stseg button{border-radius:10px!important;font-weight:600!important;transition:background-color .2s,color .2s}
+.stseg button[aria-selected=true]{background:#3a3a3c!important;color:var(--pt)!important;box-shadow:0 2px 8px rgba(0,0,0,.35)!important}
+.stbox h3{font-size:17px;letter-spacing:-.02em}
+.stgo{min-height:50px;border-radius:14px!important;font-size:16px}
+.scanb{border-radius:12px!important}
+
+/* ---------- Accueil ---------- */
+#home{background:radial-gradient(70% 50% at 15% 0%,rgba(255,214,10,.10),transparent 70%),radial-gradient(60% 45% at 100% 100%,rgba(62,224,255,.08),transparent 70%),#000!important}
+.hm-app{border:1px solid var(--hair)!important;background:linear-gradient(180deg,#1f1f22,#18181a)!important;transition:transform .25s var(--spring),border-color .2s,box-shadow .25s!important;animation:v9pop .45s var(--ease) both}
+.hm-app:nth-child(2){animation-delay:.05s}.hm-app:nth-child(3){animation-delay:.1s}.hm-app:nth-child(4){animation-delay:.15s}.hm-app:nth-child(5){animation-delay:.2s}
+@media(hover:hover){.hm-app:not(.soon):hover{transform:translateY(-4px);border-color:rgba(255,255,255,.16)!important;box-shadow:0 22px 50px -24px rgba(0,0,0,1)}}
+.hm-ic{box-shadow:0 8px 20px -8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+.hm-t{letter-spacing:-.02em}
+
+/* accueil : les applis prêtes en grand, « Bientôt » en petit dessous */
+.hm-lbl{grid-column:1/-1;margin:10px 4px -4px;font-size:13px;font-weight:600;color:var(--pm);text-transform:uppercase;letter-spacing:.06em}
+.hm-app.soon{min-height:0!important;display:flex!important;align-items:center;gap:12px;padding:12px 14px!important;opacity:.55;animation:none}
+.hm-app.soon .hm-ic{width:36px!important;height:36px!important;font-size:18px!important;border-radius:10px!important;flex:none}
+.hm-app.soon .hm-t{font-size:15px!important;margin:0!important;white-space:nowrap}.hm-app.soon small{display:none}
+.hm-app.soon .hm-soon{position:static!important;margin-left:auto}
+@media(max-width:700px){.hm-grid{grid-template-columns:1fr!important}.hm-app,.hm-app.repa,.hm-app.stock{grid-column:auto!important}.hm-app:not(.soon){min-height:0!important;padding-right:40px!important;grid-template-columns:52px 1fr;column-gap:14px;align-items:center;padding:16px!important}.hm-app:not(.soon) .hm-ic{grid-row:1/3}.hm-app:not(.soon) .hm-t{margin:0!important}.hm-app:not(.soon) small{grid-column:2}.hm-go{top:50%!important;transform:translateY(-50%)}}
+
+/* ---------- Mode clair : on garde les couleurs claires ---------- */
+html[data-theme=light] .k,html[data-theme=light] .hm-app{background:#fff!important;border-color:rgba(0,0,0,.06)!important;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px -16px rgba(0,0,0,.18)!important}
+html[data-theme=light] header{background:rgba(249,249,251,.8)!important;border-bottom-color:rgba(0,0,0,.08)!important}
+html[data-theme=light] .login,html[data-theme=light] #home{background:radial-gradient(60% 45% at 50% 0%,rgba(255,204,0,.22),transparent 70%),#f2f2f7!important}
+html[data-theme=light] .lcard{background:rgba(255,255,255,.78)!important;border-color:rgba(0,0,0,.06)!important;box-shadow:0 30px 80px -30px rgba(0,0,0,.25)!important}
+html[data-theme=light] .stseg button[aria-selected=true]{background:#fff!important}
+html[data-theme=light] .cli{background:rgba(175,82,222,.12)!important;color:#8e3fd0!important}html[data-theme=light] .k .why{color:#c4141c!important;background:rgba(255,59,48,.1)!important}
+
+@media (prefers-reduced-motion:reduce){.k,.hm-app,.lcard,dialog[open],.lhead .lmark .vis{animation:none!important}.k:hover,.hm-app:hover{transform:none!important}}
+</style>
 </body>
 </html>
