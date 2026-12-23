@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223151434"</script>
+<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223152304"</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('pr-theme2')||'light'}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -180,7 +180,7 @@ main{padding:24px max(3vw,16px) 100px}
 #qres button{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:10px;min-height:0;color:var(--pt)}
 #qres button:hover,#qres button:focus{background:var(--fill2,#2c2c2e)}
 #qres .srch{}.srch{position:relative}.srch #q{padding-right:48px}.qscan{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;min-height:0;padding:0;border:0;border-radius:10px;background:var(--fill2,#2c2c2e);font-size:18px;display:flex;align-items:center;justify-content:center}
-.qhist{padding:8px 6px 4px}.qhist h4{margin:2px 4px 4px;font-size:15px}.qhn{margin:0 4px 8px;color:var(--pm);font-size:12.5px}.qhc{background:var(--pc,#1c1c1e);border:1px solid var(--pl);border-radius:12px;padding:10px 12px;margin:0 0 8px}.qht{display:grid;margin-bottom:4px}.qht small{color:var(--pm);font-size:12px}.qhl{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:3px 0;font-size:13.5px}.qhl span{color:var(--pm)}.qhl b{font-weight:600}.qhl small{color:var(--pm);font-weight:400}.qhl i{color:var(--warn,#ff9f0a);font-style:normal}#qres .qho{display:block;width:100%;text-align:center;margin-top:6px;background:var(--fill2,#2c2c2e);font-weight:600;padding:9px}.qhsep{margin:6px 8px 2px;color:var(--pm);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.qhist{padding:8px 6px 4px}.stqh{margin-top:12px;padding:0}.stqh .qhc{background:transparent}.stqh .qho{display:block;width:100%;text-align:center;margin-top:6px;font-weight:600;padding:9px}.stfour{font-weight:600;color:var(--pt)}.qhist h4{margin:2px 4px 4px;font-size:15px}.qhn{margin:0 4px 8px;color:var(--pm);font-size:12.5px}.qhc{background:var(--pc,#1c1c1e);border:1px solid var(--pl);border-radius:12px;padding:10px 12px;margin:0 0 8px}.qht{display:grid;margin-bottom:4px}.qht small{color:var(--pm);font-size:12px}.qhl{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:3px 0;font-size:13.5px}.qhl span{color:var(--pm)}.qhl b{font-weight:600}.qhl small{color:var(--pm);font-weight:400}.qhl i{color:var(--warn,#ff9f0a);font-style:normal}#qres .qho{display:block;width:100%;text-align:center;margin-top:6px;background:var(--fill2,#2c2c2e);font-weight:600;padding:9px}.qhsep{margin:6px 8px 2px;color:var(--pm);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
 #qres .qi{color:var(--pm);font-size:13px;grid-row:span 2}#qres .qn{font-weight:600}#qres .qs{font-size:12px;color:var(--pm);text-align:right;grid-row:span 2;align-self:center}#qres .qd{font-size:13px;color:var(--pm)}
 #qres p{margin:10px;color:var(--pm);font-size:14px}
 .credit{text-align:center;color:var(--pm);font-size:12px;font-style:italic;margin:26px 0 6px}
@@ -984,23 +984,27 @@ function renderSearch(){const q=$('q').value,box=$('qres');if(!q.trim()){box.hid
    fournisseur, prix d’achat, réparateur, date) et les pièces posées dans Power Stock. Sert à savoir si le client est allé ailleurs
    et à qui renvoyer la pièce. */
 const fourOf=r=>r.four||(r.part&&r.part.n)||(r.lcdc||r.lcdPick?'LCD Phone':'');
+const fourPart=x=>x.four||(x.src==='lcd'?'LCD Phone':'');
+const qhD=t=>t?new Date(t).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
+const qhAgo=t=>{const n=Math.floor((Date.now()-t)/864e5);return n<1?'aujourd’hui':n===1?'hier':'il y a '+n+' jours'};
+const qhL=(k,v)=>v?`<div class="qhl"><span>${k}</span><b>${v}</b></div>`:'';
+function qhFiche(r){const c=stsCost(r),f=fourOf(r),fin=r.fin&&r.fin.at;
+  return `<div class="qhc"><div class="qht"><b>#${r.id} · ${esc(short(r.model||''))}</b><small>${r.sav?(r.savr?'SAV répa':'SAV vente'):'Réparation client'} · ${esc(r.name||'')}</small></div>
+    ${qhL('Réparation',esc(what(r)||r.sym||''))}${qhL('Qualité',r.q&&r.fault&&hasQ(r.fault)?esc(QTXT[r.q]||''):'')}
+    ${qhL('Pièce posée',r.lcdPick&&r.lcdPick.nom?esc(r.lcdPick.nom):'')}${qhL('Fournisseur',f?esc(f):'<i>pas noté</i>')}
+    ${qhL('Prix d’achat',c!=null?eur(c)+' HT':'')}${qhL('Réparé par',r.fin&&r.fin.by?esc(r.fin.by):'')}
+    ${qhL(fin?'Terminée le':'État',fin?qhD(fin)+' <small>('+qhAgo(fin)+')</small>':esc(r.cancel?'Annulée':STEPS[r.step]||''))}
+    <button type="button" class="qho" data-qopen="${r.id}">Ouvrir la fiche #${r.id}</button></div>`}
+const repaOf=imei=>S.items.filter(r=>r.imei&&String(r.imei).replace(/\D/g,'')===String(imei)).sort((a,b)=>((b.fin&&b.fin.at)||b.id)-((a.fin&&a.fin.at)||a.id));
 function phoneHist(q){const dg=String(q).replace(/[\s.#-]/g,'');if(!/^\d{8,17}$/.test(dg))return '';
   const F=S.items.filter(r=>r.imei&&String(r.imei).includes(dg)).sort((a,b)=>((b.fin&&b.fin.at)||b.id)-((a.fin&&a.fin.at)||a.id));
   if(typeof STK!=='undefined'&&!STK.loaded&&!STK.loading&&(TOKEN||DEMO)&&dg.length>=14){try{stDemoFill()}catch(e){}STK.loading=true;stApi('stockList').then(x=>{STK.items=x.items||[];STK.loaded=true}).catch(()=>{}).finally(()=>{STK.loading=false;if($('q').value)renderSearch()})}
   const P=(typeof STK!=='undefined'&&STK.items||[]).filter(p=>String(p.imei).includes(dg));
   if(!F.length&&!P.length)return dg.length>=14?'<div class="qhist"><h4>📱 Historique de ce téléphone</h4><p class="qhn">Aucune réparation ni pièce notée chez nous pour cet IMEI.</p></div>':'';
-  const d=t=>t?new Date(t).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
-  const ago=t=>{const n=Math.floor((Date.now()-t)/864e5);return n<1?'aujourd’hui':n===1?'hier':'il y a '+n+' jours'};
-  const L=(k,v)=>v?`<div class="qhl"><span>${k}</span><b>${v}</b></div>`:'';
-  const fx=F.map(r=>{const c=stsCost(r),f=fourOf(r),fin=r.fin&&r.fin.at;
-    return `<div class="qhc"><div class="qht"><b>#${r.id} · ${esc(short(r.model||''))}</b><small>${r.sav?(r.savr?'SAV répa':'SAV vente'):'Réparation client'} · ${esc(r.name||'')}</small></div>
-      ${L('Réparation',esc(what(r)||r.sym||''))}${L('Qualité',r.q&&r.fault&&hasQ(r.fault)?esc(QTXT[r.q]||''):'')}
-      ${L('Pièce posée',r.lcdPick&&r.lcdPick.nom?esc(r.lcdPick.nom):'')}${L('Fournisseur',f?esc(f):'<i>pas noté</i>')}
-      ${L('Prix d’achat',c!=null?eur(c)+' HT':'')}${L('Réparé par',r.fin&&r.fin.by?esc(r.fin.by):'')}
-      ${L(fin?'Terminée le':'État',fin?d(fin)+' <small>('+ago(fin)+')</small>':esc(r.cancel?'Annulée':STEPS[r.step]||''))}
-      <button type="button" class="qho" data-qopen="${r.id}">Ouvrir la fiche #${r.id}</button></div>`}).join('');
+  const d=qhD,L=qhL;
+  const fx=F.map(qhFiche).join('');
   const px=P.map(p=>`<div class="qhc"><div class="qht"><b>Téléphone du stock · ${esc(short(p.model||''))}</b><small>Power Stock</small></div>
-      ${(p.parts||[]).map(x=>L(esc(x.f||'Pièce'),esc(x.nom||'')+'<small> · '+(x.src==='lcd'?'LCD Phone':'fournisseur pas noté')+' · '+eur(x.prix)+' HT · '+d(x.at)+(x.by?' · '+esc(x.by):'')+'</small>')).join('')||'<p class="qhn">Aucune pièce posée.</p>'}</div>`).join('');
+      ${(p.parts||[]).map(x=>L(esc(x.f||'Pièce'),esc(x.nom||'')+'<small> · '+(x.q&&QTXT[x.q]?QTXT[x.q]+' · ':'')+(fourPart(x)||'fournisseur pas noté')+' · '+eur(x.prix)+' HT · '+d(x.at)+(x.by?' · '+esc(x.by):'')+'</small>')).join('')||'<p class="qhn">Aucune pièce posée.</p>'}</div>`).join('');
   return `<div class="qhist"><h4>📱 Historique de ce téléphone</h4><p class="qhn">Si la pièce dans le téléphone n’est pas celle-ci, il a été réparé ailleurs.</p>${fx}${px}</div>`+(F.length?'<p class="qhsep">Toutes les fiches</p>':'')}
 function renderBoard(){
   const sc=scope();
@@ -1430,7 +1434,7 @@ function appFx(to,mid){const fx=$('appfx');if(!fx||matchMedia('(prefers-reduced-
 
 document.addEventListener('click',e=>{
   document.querySelectorAll('details.more[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.mm button'))d.open=false});
-  {const qo=e.target.closest('[data-qopen]');if(qo){$('qres').hidden=true;$('q').value='';openCard(+qo.dataset.qopen);return}if(!e.target.closest('.srch')&&$('qres'))$('qres').hidden=true}
+  {const qo=e.target.closest('[data-qopen]');if(qo){$('qres').hidden=true;$('q').value='';if(S.view==='stock'&&window.PR_view)PR_view('board');openCard(+qo.dataset.qopen);return}if(!e.target.closest('.srch')&&$('qres'))$('qres').hidden=true}
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.theme){setTheme(d.theme);return}
   if(d.who&&ROLE!=='Gérant')return;
@@ -1673,7 +1677,7 @@ function stCalc(p){p.cout=Math.round(p.parts.reduce((a,x)=>a+(+x.prix||0),0)*100
 const stApi=async(fn,...a)=>{if(!DEMO)return call(fn,TOKEN,...a);
   if(fn==='stockList')return {items:Object.values(STK.demo).sort((a,b)=>b.maj-a.maj),pcSet:true};
   if(fn==='stockShow')return stDemoShow(a[0]);
-  if(fn==='stockAddPart'){const [imei,base,part]=a;let p=STK.demo[imei]||Object.assign({},base,{imei,parts:[],h:[]});if(p.achat==null)throw new Error('Indiquez le prix d’achat du téléphone.');
+  if(fn==='stockAddPart'){const [imei,base,part]=a;let p=STK.demo[imei]||Object.assign({},base,{imei,parts:[],h:[]});
     p.parts.push(Object.assign({id:'k'+Date.now(),at:Date.now(),by:ME_NAME||'Démo'},part));p.maj=Date.now();STK.demo[imei]=stCalc(p);return JSON.parse(JSON.stringify(p))}
   if(fn==='stockDelPart'){const p=STK.demo[a[0]];p.parts=p.parts.filter(x=>x.id!==a[1]);p.maj=Date.now();return JSON.parse(JSON.stringify(stCalc(p)))}
   if(fn==='stockSetAchat'){const p=STK.demo[a[0]];p.achat=+a[1];return JSON.parse(JSON.stringify(stCalc(p)))}};
@@ -1701,8 +1705,9 @@ function stCard(){const p=STK.cur,box=$('st-cur');if(!box)return;
       ${ask?`<p class="stnote">${STK.info&&STK.info.pcErr?'⚠ '+esc(STK.info.pcErr)+'. ':STK.info&&!STK.info.pcSet?'PowerCount pas encore relié (lien « accès IA » dans Réglages). ':''}Tapez l’appareil une seule fois :</p>
         <label>Appareil<input id="st-model" placeholder="ex. iPhone 13 128 Go" value="${esc(p.model||'')}"></label>`
        :p.achat!=null?`<div class="stl stach"><span>Prix d’achat du téléphone <small>(pas modifié)</small>${ME_POSTE==='gerant'&&!nw?' <button type="button" class="lnk" id="st-fix">✏️ corriger</button>':''}</span><span>${eur(p.achat)}</span></div><div id="st-fixbox"></div>`:''}
-      ${(p.parts||[]).map(x=>`<div class="stl"><span>${stIc(x.f)} ${esc(x.nom)} <small>· ${stDate(x.at)}${x.by?' · '+esc(x.by):''}${x.photo?` · <a href="${esc(x.photo.startsWith('blob:')?x.photo:purl(x.photo))}" target="_blank" rel="noopener">📷 photo</a>`:''}</small>${stCanDel(x)?` <button type="button" class="lnk stdel" data-stdel="${esc(x.id)}" title="Retirer cette pièce (erreur)">✕</button>`:''}</span><span>+ ${eur(x.prix)}</span></div>`).join('')}
+      ${(p.parts||[]).map(x=>`<div class="stl"><span>${stIc(x.f)} ${esc(x.nom)} <small>${x.q&&QTXT[x.q]&&!String(x.nom).includes(QTXT[x.q])?'· '+QTXT[x.q]+' ':''}· ${fourPart(x)?'<b class="stfour">'+esc(fourPart(x))+'</b>':'fournisseur pas noté'} · ${stDate(x.at)}${x.by?' · '+esc(x.by):''}${x.photo?` · <a href="${esc(x.photo.startsWith('blob:')?x.photo:purl(x.photo))}" target="_blank" rel="noopener">📷 photo</a>`:''}</small>${stCanDel(x)?` <button type="button" class="lnk stdel" data-stdel="${esc(x.id)}" title="Retirer cette pièce (erreur)">✕</button>`:''}</span><span>+ ${eur(x.prix)}</span></div>`).join('')}
       ${(p.parts||[]).length?`<div class="stl sttot"><span>Pièces posées (${p.parts.length})</span><span>${eur(p.cout)}</span></div><button type="button" class="stgo stdone" id="st-done">✓ Terminé : valider ce téléphone</button>`:'<p class="stnote">Aucune pièce posée pour l’instant.</p>'}</div>
+      ${(()=>{const F=repaOf(p.imei);return F.length?`<div class="qhist stqh"><h4>🔧 Réparé dans Power Repa (${F.length})</h4><p class="qhn">Si la pièce dans le téléphone n’est pas celle-ci, il a été réparé ailleurs.</p>${F.map(qhFiche).join('')}</div>`:''})()}
       <h3 class="sth">➕ Ajouter une pièce posée</h3>
       <div class="stmodes"><button type="button" class="${STK.mode==='scan'?'yel':''}" data-stmode="scan">🏷️ Scanner la boîte</button><button type="button" class="${STK.mode==='man'?'yel':''}" data-stmode="man">✍️ À la main</button></div>
       <div class="stadd" id="st-scan" ${STK.mode==='scan'?'':'hidden'}>
@@ -1714,6 +1719,7 @@ function stCard(){const p=STK.cur,box=$('st-cur');if(!box)return;
         <label>Pièce<select id="st-f">${STF.map(x=>`<option>${x[0]}</option>`).join('')}</select></label>
         <label id="st-ql">Qualité<select id="st-q">${QUAL.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></label>
         <label id="st-lcdl" hidden>Pièce chez LCD Phone (prix HT)<select id="st-lcd"></select><small id="st-lcdt" class="stnote"></small></label>
+        <label id="st-fourl">Fournisseur<select id="st-four"><option>LCD Phone</option><option>Utopya</option><option>Autre</option></select></label>
         <label>Prix de la pièce (€ HT)<input id="st-prix" inputmode="decimal" placeholder="ex. 42,50"></label>
         <label id="st-noml" hidden>Nom de la pièce<input id="st-nom" placeholder="ex. Nappe Face ID"></label>
         <button type="button" class="yel" id="st-add">➕ Ajouter la pièce</button></div></section>`;
@@ -1738,7 +1744,7 @@ function stPart(){const f=$('st-f');if(!f)return;const pf=f.value,m=stModel(),q=
   sel.value=ch.some(i=>i.vid===keep)?keep:(ch[0]?ch[0].vid:'');
   t.textContent=ch.length+' pièce'+(ch.length>1?'s':'')+' '+(pf==='Écran'||pf==='Batterie'?f2q(pf,q)+' ':'')+'chez LCD Phone, du moins cher au plus cher. Choisissez celle que vous avez posée.';
   stPick()}
-function stPick(){const o=$('st-lcd')&&$('st-lcd').selectedOptions[0];if(o&&o.value)$('st-prix').value=String(o.dataset.p).replace('.',',')}
+function stPick(){const o=$('st-lcd')&&!$('st-lcdl').hidden&&$('st-lcd').selectedOptions[0];if(o&&o.value)$('st-prix').value=String(o.dataset.p).replace('.',',');const fl=$('st-fourl');if(fl)fl.hidden=!!(o&&o.value)}
 /* v71 : deux façons d’ajouter une pièce : scanner le numéro de la boîte (LCD Phone retrouve la pièce et son prix) ou à la main */
 const stF=n=>{n=lnormS(n);return /ecran|lcd|oled/.test(n)?'Écran':/batter/.test(n)?'Batterie':/vitre/.test(n)?'Vitre arrière':/connecteur|charge/.test(n)?'Connecteur de charge':/camera avant|face ?id/.test(n)?'Caméra avant':/camera/.test(n)?'Caméra':/haut[- ]?parleur/.test(n)?'Haut-parleur':/chassis/.test(n)?'Châssis complet':'Autre'};
 const stPay=i=>i?(i.paye&&i.paye.prix!=null?i.paye.prix:i.prix):null;
@@ -1769,12 +1775,12 @@ async function stAdd(kind){if(STK.busy)return;const p=STK.cur,b=$(kind==='code'?
   let part;
   if(kind==='code'){const i=STK.code&&STK.code.items&&STK.code.items[STK.pick];if(!i)return say('⚠ Choisissez la pièce.');
     const prix=parseFloat(String($('st-cprix').value).replace(',','.'));if(!(prix>=0))return say('⚠ Indiquez le prix de la pièce.');
-    part={f:stF(i.nom),nom:i.nom+(i.att?' · '+i.att:''),q:'',prix,vid:i.vid||'',src:'lcd',code:STK.code.code}}
+    part={f:stF(i.nom),nom:i.nom+(i.att?' · '+i.att:''),q:'',prix,vid:i.vid||'',src:'lcd',four:'LCD Phone',code:STK.code.code}}
   else{/* v81 (Anas) : photo facultative */
     const pf=$('st-f').value,o=!$('st-lcdl').hidden&&$('st-lcd').selectedOptions[0];
     const prix=parseFloat(String($('st-prix').value).replace(',','.'));if(!(prix>=0))return say('⚠ Indiquez le prix de la pièce.');
     const nom=o&&o.value?o.dataset.n:(($('st-nom').value||'').trim()||pf+(pf==='Écran'?' '+(QUAL.find(x=>x[0]===$('st-q').value)||['',''])[1]:''));
-    part={f:pf,nom,q:pf==='Écran'?$('st-q').value:'',prix,vid:o&&o.value?o.value:'',src:o&&o.value?'lcd':'main'}}
+    part={f:pf,nom,q:pf==='Écran'?$('st-q').value:'',prix,vid:o&&o.value?o.value:'',src:o&&o.value?'lcd':'main',four:o&&o.value?'LCD Phone':$('st-four').value}}
   const base=stBase(say);if(!base)return;
   STK.busy=true;b.disabled=true;b.textContent=STK.photo?'Envoi de la photo…':'Ajout…';
   try{let ph='';if(STK.photo){ph=STK.photo.id;if(!ph){const bl=await shrink(STK.photo.file);if(DEMO){ph=URL.createObjectURL(bl)}else{const a=await ASSETS.upload(bl);ph=a.id}STK.photo.id=ph}}
