@@ -1534,7 +1534,7 @@ const stApi=async(fn,...a)=>{if(!DEMO)return call(fn,TOKEN,...a);
     p.parts.push(Object.assign({id:'k'+Date.now(),at:Date.now(),by:ME_NAME||'Démo'},part));p.maj=Date.now();STK.demo[imei]=stCalc(p);return JSON.parse(JSON.stringify(p))}
   if(fn==='stockDelPart'){const p=STK.demo[a[0]];p.parts=p.parts.filter(x=>x.id!==a[1]);p.maj=Date.now();return JSON.parse(JSON.stringify(stCalc(p)))}
   if(fn==='stockSetAchat'){const p=STK.demo[a[0]];p.achat=+a[1];return JSON.parse(JSON.stringify(stCalc(p)))}};
-function stInit(){if(!STK.loaded&&!STK.loading)stLoad();stDraw()}
+function stInit(){if(!TOKEN&&!DEMO)return;/* pas avant la connexion */if(STK.tok!==TOKEN){STK.tok=TOKEN;STK.items=[];STK.loaded=false;STK.cur=null;STK.code=null;const c=$('st-cur');if(c)c.innerHTML=''}/* autre compte ou autre boutique : on recharge */if(!STK.loaded&&!STK.loading)stLoad();stDraw()}
 function stLoad(){STK.loading=true;stApi('stockList').then(x=>{STK.items=x.items||[];STK.pcSet=x.pcSet;STK.loaded=true}).catch(e=>{$('st-msg').textContent='⚠ '+String(e.message||e).replace(/^Error: /,'');if(String(e).includes('SESSION'))relog()}).finally(()=>{STK.loading=false;stDraw()})}
 function stKeep(p){const i=STK.items.findIndex(x=>x.imei===p.imei);if(i>=0)STK.items.splice(i,1);if(p.parts&&p.parts.length)STK.items.unshift(p)}
 async function stOpen(imei){imei=stImei(imei);if(!STK.mode)STK.mode=cartRosny()?'scan':'man';STK.code=null;const m=$('st-msg');if(!/^[A-Za-z0-9]{8,20}$/.test(imei)){m.textContent='⚠ IMEI invalide : 15 chiffres (ou numéro de série).';return}
