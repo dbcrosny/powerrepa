@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223174555"</script>
+<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223175027"</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('pr-theme2')||'light'}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1478,7 +1478,7 @@ document.addEventListener('click',e=>{
   if(b.id==='t-parts'){S.view='parts';return refresh()}
   if(b.id==='t-b2b'){S.view='micro';pullMicro();return refresh()}
   if(b.id==='t-micro'){S.view='micro';pullMicro();return refresh()}
-  if(b.id==='t-set'){S.view='set';return refresh()}
+  if(b.id==='t-set'){if(ROLE==='Gérant'||DEMO)S.me='all';S.view='set';return refresh()}
   if(b.id==='t-gear'){gmToggle();return}
   if(b.id==='lcd-check'){if(DEMO){$('lcd-stat').textContent='Démo : rien n’est enregistré.';return}$('lcd-stat').textContent='Test…';const k=$('lcd-key').value.trim();
     const lsh=TEAMSHOP||SHOPID;(k?call('setLcdKey',TOKEN,k,lsh):call('lcdTest',TOKEN,lsh)).then(x=>{$('lcd-key').value='';$('lcd-stat').textContent=x.set?`✓ Connecté · compte ${x.compte}`:'Pas encore de clé';if(lsh===SHOPID){SHOPX.lcd=!!x.set;mailWarn()}for(const q in LCD)delete LCD[q];if(k)setSync('✓ Clé LCD-Phone enregistrée');render()}).catch(e=>{$('lcd-stat').textContent='⚠ '+String(e.message||e).replace(/^Error: /,'')});return}
@@ -1636,7 +1636,7 @@ function save(){
 let STS='month',stsDemo=0;
 function gmToggle(open){const m=$('gmenu'),b=$('t-gear');if(!m||!b)return;const o=open==null?m.hidden:open;if(o){const r=b.getBoundingClientRect();m.style.top=Math.round(r.bottom+8)+'px';m.style.right=Math.max(8,Math.round(innerWidth-r.right))+'px';m.style.left='auto';
   m.querySelectorAll('[data-gm]').forEach(x=>{const on=S.view==='stock'?x.dataset.gm===STK.tab:x.dataset.gm===S.view;x.classList.toggle('on',on)})}m.hidden=!o;b.setAttribute('aria-expanded',String(o))}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-gm]');if(g&&S.view==='stock'){gmToggle(false);stTab(g.dataset.gm==='stats'?'stats':'set');scrollTo(0,0);return}if(g){gmToggle(false);S.view=g.dataset.gm;refresh();scrollTo(0,0);return}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-gm]');if(g&&S.view==='stock'){gmToggle(false);stTab(g.dataset.gm==='stats'?'stats':'set');scrollTo(0,0);return}if(g){gmToggle(false);if(ROLE==='Gérant'||DEMO)S.me='all';S.view=g.dataset.gm;refresh();scrollTo(0,0);return}
   const m=$('gmenu');if(m&&!m.hidden&&!e.target.closest('#gmenu')&&!e.target.closest('#t-gear'))gmToggle(false);
   const p=e.target.closest('[data-sts]');if(p){STS=p.dataset.sts;stsDraw()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('gmenu')&&!$('gmenu').hidden)gmToggle(false)});
