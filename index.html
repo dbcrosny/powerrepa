@@ -258,6 +258,28 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
   <div class="seg" id="m-demo" hidden aria-label="Démo : voir comme"><button data-mas="pres">Vu par Rosny</button><button data-mas="client">Vu par une autre boutique</button></div>
   <div id="m-presta"></div><div id="m-list"></div>
 </div></main>
+<main id="v-stock" style="display:none"><div class="in">
+  <div class="mtop"><div><h2>📱 Power Stock <span class="stsoon">En construction</span></h2><p>Le vrai prix de revient des téléphones du stock : prix d’achat + pièces posées.</p></div></div>
+  <div class="stk3"><div><b>—</b><small>Téléphones en stock</small></div><div><b>—</b><small>Pièces posées</small></div><div><b>—</b><small>Coût des pièces</small></div></div>
+  <div class="stbtn"><button type="button" class="yel" disabled>⬇ Importer le stock PowerCount</button><button type="button" disabled>📷 Ajouter une pièce à un téléphone</button></div>
+  <section class="stbox"><h3>Comment ça va marcher</h3><ol class="ststeps">
+    <li><b>Les téléphones arrivent tout seuls</b><span>Le stock de la boutique est repris de PowerCount : modèle, IMEI, prix d’achat.</span></li>
+    <li><b>Le vendeur répare un téléphone du stock</b><span>Il scanne l’IMEI, puis prend en photo l’étiquette de la boîte de la pièce (écran In-Cell, batterie Performance…).</span></li>
+    <li><b>Power Repa trouve le prix de la pièce</b><span>Il lit l’étiquette et cherche le prix chez LCD Phone. S’il n’est pas sûr, le vendeur choisit la bonne pièce dans la liste.</span></li>
+    <li><b>Le prix de revient se met à jour</b><span>Prix d’achat + toutes les pièces posées, avec la photo et la date de chaque pièce.</span></li>
+  </ol></section>
+  <section class="stbox"><h3>Exemple de fiche téléphone</h3>
+    <div class="stcard"><div class="sthd"><b>iPhone 13 · 128 Go · Minuit</b><small>IMEI ··· 4821 · en stock depuis le 12/12</small></div>
+      <div class="stl"><span>Prix d’achat</span><span>180,00 €</span></div>
+      <div class="stl"><span>🧩 Écran In-Cell · 15/12 · 📷</span><span>+ 42,00 €</span></div>
+      <div class="stl"><span>🔋 Batterie Performance · 15/12 · 📷</span><span>+ 18,00 €</span></div>
+      <div class="stl sttot"><span>Prix de revient</span><span>240,00 €</span></div></div>
+    <p class="stnote">Exemple fictif, pour voir à quoi ça ressemblera.</p></section>
+  <section class="stbox"><h3>Ce qu’il manque pour démarrer</h3><ul class="sttodo">
+    <li>📸 Une photo de l’étiquette d’une boîte de pièce LCD Phone (écran et batterie)</li>
+    <li>🔗 Le lien « Mon accès IA » de PowerCount dans les Réglages, pour importer le stock</li>
+  </ul></section>
+</div></main>
 <main id="v-set"><div class="in">
   <section class="box" aria-labelledby="th-t">
     <h2 id="th-t">Apparence</h2>
@@ -985,7 +1007,7 @@ function render(){try{mailWarn()}catch(e){}
   renderWho();if(S.me===BUYER)S.view='parts';$('t-board').style.display=S.me===BUYER?'none':'';$('b-new').style.display=S.me===BUYER?'none':'';$('p-who').textContent=S.me===BUYER?'Commandes'+(ME_NAME?' · '+ME_NAME:'')+' · toutes les réparations':'Tableau pièces';
   $('t-board').setAttribute('aria-pressed',S.view==='board');$('t-parts').setAttribute('aria-pressed',S.view==='parts');$('t-set').setAttribute('aria-pressed',S.view==='set');$('t-gear').setAttribute('aria-pressed',S.view==='set');$('v-set').style.display=S.view==='set'?'block':'none';$('t-set').style.display=S.me==='all'?'':'none';$('t-gear').style.display=S.me==='all'?'':'none';
   if(S.view==='micro'&&(!microOk()||S.me===BUYER))S.view='board';const b2b=microOk()&&(DEMO||SHOPID==='rosny');$('t-micro').hidden=!microOk()||S.me===BUYER;$('t-micro').firstChild.nodeValue=b2b?(matchMedia('(max-width:700px)').matches?'Rosny B2B':'🤝 Rosny B2B'):'Prestataire';$('t-b2b').hidden=true;/* v52 (choix d’Anas) : Rosny B2B est un onglet à côté de Pièces */$('t-b2b').setAttribute('aria-pressed',S.view==='micro');$('t-micro').setAttribute('aria-pressed',S.view==='micro');$('v-micro').style.display=S.view==='micro'?'block':'none';if(S.view==='micro')$('b-new').style.display='none';
-  $('v-board').style.display=S.view==='board'?'block':'none';$('v-parts').style.display=S.view==='parts'?'block':'none';
+  $('v-board').style.display=S.view==='board'?'block':'none';$('v-parts').style.display=S.view==='parts'?'block':'none';$('v-stock').style.display=S.view==='stock'?'block':'none';if(S.view==='stock')$('b-new').style.display='none';document.querySelectorAll('#appmenu .appit[data-app="repa"],#appmenu .appit[data-app="stock"]').forEach(x=>{const on=x.dataset.app===(S.view==='stock'?'stock':'repa');x.classList.toggle('on',on);x.querySelector('.appst').textContent=on?'✓':''});
   renderFirst();renderTeam();renderRank();renderBoard();renderParts();renderMicro();
 }
 
@@ -1341,7 +1363,7 @@ function openCard(id){
 }
 function setTheme(t){try{localStorage.setItem('pr-theme2',t)}catch(e){}document.documentElement.dataset.theme=t;document.querySelectorAll('.thm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.theme===t))}
 setTheme(document.documentElement.dataset.theme||'light');
-const refresh=()=>{save();render();if($('dlg').open&&cur)openCard(cur.id)};
+const refresh=()=>{save();render();if($('dlg').open&&cur)openCard(cur.id)};window.PR_view=(v)=>{if(v==='stock'||S.view==='stock'){S.view=v;refresh()}};/* v69 : menu des applis → Power Stock */
 
 document.addEventListener('click',e=>{
   document.querySelectorAll('details.more[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.mm button'))d.open=false});
@@ -1969,6 +1991,7 @@ $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0
 <div id="appmenu" class="appmenu" role="menu" hidden aria-label="Applications Power">
   <div class="apphd">Applications</div>
   <button type="button" role="menuitem" class="appit on" data-app="repa"><span class="appic">🔧</span><span><b>Power Repa</b><small>Suivi des réparations</small></span><span class="appst">✓</span></button>
+  <button type="button" role="menuitem" class="appit" data-app="stock"><span class="appic">📱</span><span><b>Power Stock</b><small>Prix de revient du stock · en construction</small></span><span class="appst"></span></button>
   <button type="button" role="menuitem" class="appit soon" data-app="count" aria-disabled="true"><span class="appic">📦</span><span><b>Power Count</b><small>Bientôt disponible</small></span><span class="appst" title="En préparation">⏳</span></button>
   <button type="button" role="menuitem" class="appit soon" data-app="test" aria-disabled="true"><span class="appic">🧪</span><span><b>Power Test</b><small>Bientôt disponible</small></span><span class="appst" title="En préparation">⏳</span></button>
   <button type="button" role="menuitem" class="appit soon" data-app="acc" aria-disabled="true"><span class="appic">🎧</span><span><b>Power Accessoire</b><small>Bientôt disponible</small></span><span class="appst" title="En préparation">⏳</span></button>
@@ -1988,13 +2011,23 @@ $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0
 .appit.on .appic{background:#ffd60a33}.appit.on .appst{color:var(--ok);font-weight:700}
 .appit.soon{opacity:.6;cursor:default}.appit.soon:hover{background:none}
 .appst{font-size:16px}
+/* v69 Power Stock (23/12/2026, demande d’Anas) : premier écran, en construction */
+.stsoon{font-size:12px;font-weight:600;vertical-align:middle;background:#ffd60a33;color:var(--pt);border-radius:999px;padding:3px 9px;margin-left:6px}
+.stk3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 12px}.stk3>div{background:var(--pc);border:1px solid var(--pl);border-radius:14px;padding:12px;text-align:center}.stk3 b{display:block;font-size:22px}.stk3 small{color:var(--pm);font-size:12px}
+.stbtn{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}.stbtn button{flex:1;min-width:200px}.stbtn button[disabled]{opacity:.55;cursor:default}
+.stbox{background:var(--pc);border:1px solid var(--pl);border-radius:16px;padding:16px 18px;margin:0 0 12px}.stbox h3{margin:0 0 10px;font-size:16px}
+.ststeps{margin:0;padding-left:22px;display:grid;gap:10px}.ststeps b{display:block}.ststeps span{color:var(--pm);font-size:14px}
+.stcard{border:1px solid var(--pl);border-radius:12px;padding:12px;display:grid;gap:7px;max-width:460px}.sthd small{display:block;color:var(--pm);font-size:12px}
+.stl{display:flex;justify-content:space-between;gap:10px;font-size:14px}.stl>span:last-child{white-space:nowrap}.sttot{border-top:1px solid var(--pl);padding-top:7px;font-weight:700;font-size:15px}
+.stnote{color:var(--pm);font-size:12px;margin:8px 0 0}.sttodo{margin:0;padding-left:4px;list-style:none;display:grid;gap:8px;font-size:14px}
+@media(max-width:700px){.stk3 b{font-size:18px}.stbtn button{min-width:0;flex:1 1 100%}}
 </style>
 <script>/* menu des applications Power : seule Power Repa marche, les autres sont « bientôt » (sablier) */
 (function(){const b=document.getElementById('appsw'),m=document.getElementById('appmenu'),h=document.getElementById('apph');if(!b||!m)return;
   const place=()=>{const r=h.getBoundingClientRect();m.style.top=Math.round(r.bottom+8)+'px';m.style.left=Math.max(10,Math.round(r.left))+'px'};
   const open=on=>{m.hidden=!on;b.setAttribute('aria-expanded',on?'true':'false');if(on){place();(m.querySelector('.appit.on')||m).focus()}};
   h.addEventListener('click',e=>{e.stopPropagation();open(m.hidden)});
-  m.addEventListener('click',e=>{e.stopPropagation();const it=e.target.closest('.appit');if(!it)return;if(it.classList.contains('soon')){const s=it.querySelector('small');s.textContent='⏳ En préparation, pas encore disponible';return}open(false)});
+  m.addEventListener('click',e=>{e.stopPropagation();const it=e.target.closest('.appit');if(!it)return;if(it.classList.contains('soon')){const s=it.querySelector('small');s.textContent='⏳ En préparation, pas encore disponible';return}open(false);/* v69 Power Stock */try{if(it.dataset.app==='stock'){window.PR_view('stock');scrollTo(0,0)}else if(it.dataset.app==='repa'){window.PR_view('board')}}catch(er){}});
   document.addEventListener('click',()=>{if(!m.hidden)open(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){open(false);b.focus()}});
   addEventListener('resize',()=>{if(!m.hidden)place()});addEventListener('scroll',()=>{if(!m.hidden)place()},{passive:true});
