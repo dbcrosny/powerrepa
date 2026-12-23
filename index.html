@@ -1029,9 +1029,27 @@ function act(r,a){
   else if(a==='npc'){return openNpc(r)}
   else if(a==='nr'){r.step=5;r.nr=true;stamp(r,'Diagnostic : pas réparable');sendMail(r,'nr')}
   else if(a==='start'){r.step=4;stamp(r,'Réparation commencée')}
+  else if(a==='finish'&&needCost(r)){return openCost(r)}
   else if(a==='finish'){r.step=5;r.fin={at:Date.now(),by:finBy()};stamp(r,'Prête'+(ME_NAME?' (réparée par '+ME_NAME+')':''));sendMail(r,'prete')}
   save();render();
 }
+/* v75 (demande d’Anas) : à « Terminé », le réparateur tape le prix d’achat HT des pièces posées si on ne le connaît pas
+   (pas de pièce LCD Phone choisie, ou des pièces en plus). Sert à la marge et à la perte SAV des Stats. */
+const needCost=r=>!!r&&r.cost==null&&!r.diagOnly&&!r.npc&&!r.nr&&!r.cancel&&stsCost(r)==null;
+function openCost(r){cur=r;const pk=r.lcdPick&&r.lcdPick.prix!=null?r.lcdPick:null;
+  $('dcontent').innerHTML=`<div class="dh" style="--c:var(--py)"><div><h3 id="d-title">Prix d’achat des pièces · #${r.id}</h3><p>${esc(short(r.model||''))} · ${esc(r.fault||r.sym||'')}</p></div><button id="d-close">Fermer</button></div>
+  <form id="fcost" style="padding:16px 18px;display:grid;gap:12px">
+    <p style="margin:0;font-size:15px">Combien ont coûté les pièces posées sur ce téléphone ? ${r.sav?'C’est la perte du SAV.':'Ça sert à calculer la marge.'}</p>
+    ${pk?`<p class="stnote" style="margin:0">Pièce LCD Phone choisie : ${esc(pk.nom||'')} · ${eur(pk.prix)} HT. Ajoutez le prix des autres pièces.</p>`:''}
+    <label>Prix d’achat total HT (€)<input id="c-cost" inputmode="decimal" required placeholder="Ex. 27,50" value="${pk?String(pk.prix).replace('.',','):''}"></label>
+    <p id="c-cerr" hidden style="margin:0;color:var(--bad);font-size:13px">Indiquez le prix d’achat (0 s’il n’y a pas de pièce).</p>
+    <div class="ka"><button type="submit" class="yel">✓ Terminé, prévenir le client</button><button type="button" id="c-nopart">Pas de pièce (0 €)</button></div>
+  </form>`;
+  const go=v=>{r.cost=Math.round(v*100)/100;stamp(r,'Prix d’achat des pièces : '+String(r.cost).replace('.',',')+' € HT');$('dlg').close();act(r,'finish')};
+  $('fcost').addEventListener('submit',e=>{e.preventDefault();const v=parseFloat(String($('c-cost').value).replace(',','.'));if(!(v>=0)){$('c-cerr').hidden=false;return}go(v)});
+  $('c-nopart').addEventListener('click',()=>go(0));
+  $('d-close').addEventListener('click',()=>$('dlg').close());
+  $('dlg').showModal();setTimeout(()=>{const i=$('c-cost');i&&i.focus()},50)}
 /* Classement : 1 point par réparation terminée (r.fin = {at, by}) */
 const RK={p:'day',open:false,m:'team',shops:null,at:0,busy:false};
 function rkShops(){if(RK.busy||Date.now()-RK.at<5*60e3)return;RK.busy=true;const T=Date.now(),d=(n,h)=>T-n*864e5-(h||0)*36e5,f=DEMO?Promise.resolve([{id:'rosny',nom:'DBC Rosny 2',t:[d(0),d(0,1),d(0,2),d(0,3),d(1),d(2),d(3),d(9)]},{id:'p17',nom:'DBC Paris 17',t:[d(0),d(0,1),d(1),d(1,2),d(4),d(5),d(6),d(7),d(8)]},{id:'lyon',nom:'DBC Lyon',t:[d(0),d(2),d(10),d(12)]},{id:'cre',nom:'DBC Créteil',t:[d(0),d(0,1),d(0,2),d(0,3),d(0,4)]}]):call('rankShops',TOKEN);f.then(x=>{RK.shops=x;RK.at=Date.now()}).catch(()=>{}).finally(()=>{RK.busy=false;renderRank()})}
@@ -1400,7 +1418,7 @@ document.addEventListener('click',e=>{
   if(b.id==='l-print'){const r=get($('dlab').dataset.id);$('l-ok').hidden=false;$('l-ok').textContent=PHONE?'Envoi à l’ordinateur de la boutique…':'Envoi à la DYMO…';dyPrintCard(r).then(m=>{$('l-ok').textContent=m;stamp(r,'Étiquette DYMO imprimée');save()}).catch(e=>{$('l-ok').textContent='⚠ '+(e.message||e)});return}
   if(b.id==='l-next'){const id=+$('dlab').dataset.id;$('dlab').close();return openCard(id)}
   if(d.act==='done'&&!b.dataset.ok){b.dataset.ok='1';const t=b.textContent;b.textContent='Confirmer : le client a récupéré son téléphone';b.classList.add('conf');setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent=t;b.classList.remove('conf')}},5000);return}
-  if(d.act){if(d.act==='diagdone')return openDiag(get(d.id));if(d.act==='npc')return openNpc(get(d.id));if(d.act==='delai')return openDelai(get(d.id));{const rr=get(d.id),c0=colOf(rr);act(rr,d.act);if($('dlg').open){if(colOf(rr)!==c0)$('dlg').close();else openCard(+d.id)}}return}
+  if(d.act){if(d.act==='diagdone')return openDiag(get(d.id));if(d.act==='npc')return openNpc(get(d.id));if(d.act==='delai')return openDelai(get(d.id));if(d.act==='finish'&&needCost(get(d.id))){if($('dlg').open)$('dlg').close();return openCost(get(d.id))}{const rr=get(d.id),c0=colOf(rr);act(rr,d.act);if($('dlg').open){if(colOf(rr)!==c0)$('dlg').close();else openCard(+d.id)}}return}
   if(d.step&&cur){cur.step=+d.step;stamp(cur,`Statut : ${STEPS[cur.step]}`);return refresh()}
   if(d.mail&&cur){RESEND=null;sendMail(cur,d.mail);setSync('✓ Mail renvoyé à '+(cur.mail||''));return refresh()}
   if(d.noresend&&cur){RESEND=null;return openCard(cur.id)}
@@ -1543,7 +1561,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-gm]');if(g
   const p=e.target.closest('[data-sts]');if(p){STS=p.dataset.sts;stsDraw()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('gmenu')&&!$('gmenu').hidden)gmToggle(false)});
 const stsEnd=r=>r.fin&&r.fin.at?r.fin.at:r.step>=5&&r.due?+parse(r.due):null;
-const stsCost=r=>r.cost!=null?+r.cost:r.lcdPick&&r.lcdPick.prix!=null?+r.lcdPick.prix:r.part&&r.part.p!=null?+r.part.p:null;
+const stsCost=r=>r.cost!=null?+r.cost:r.extra&&r.extra.length?null:r.lcdPick&&r.lcdPick.prix!=null?+r.lcdPick.prix:r.part&&r.part.p!=null?+r.part.p:null;
 const stsEur=n=>Math.round(n).toLocaleString('fr-FR')+' €';
 function stsFrom(k){const d=new Date();d.setHours(0,0,0,0);if(k==='week')d.setDate(d.getDate()-6);if(k==='month')d.setDate(1);if(k==='year'){d.setMonth(0,1)}return +d}
 function stsDraw(){const box=$('sts-body');if(!box)return;if(DEMO&&!stsDemo){stsDemo=1;/* démo : quelques SAV terminés, avec ou sans prix de pièce */S.items.filter(r=>r.step>=5&&!r.sav&&!r.cancel).slice(0,14).forEach((r,i)=>{if(i%2)return;r.sav=true;r.savr=i%4===0;r.price=0;r.cost=i%6===2?null:[18.5,42,9.9,27.5,64,13.9,31][i%7];if(r.cost==null){delete r.cost;delete r.lcdPick;r.part=null}})}document.querySelectorAll('[data-sts]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sts===STS)));
@@ -1574,29 +1592,29 @@ function stsDraw(){const box=$('sts-body');if(!box)return;if(DEMO&&!stsDemo){sts
      ${P.n?L('Perte moyenne par SAV',P.wc?stsEur(P.cost/P.wc):'—'):''}
      ${P.npc?L('Garantie refusée (pas de perte)',P.npc):''}
      ${P.nocost.length?`<p class="stnote">⚠ ${P.nocost.length} SAV sans prix de pièce : à compléter plus bas, sinon la perte est sous-estimée.</p>`:''}</section>`;
-  const cm=C.L.filter(r=>!r.npc&&!r.diagOnly&&!r.nr&&stsCost(r)!=null);const mg=cm.reduce((x,r)=>x+(+r.price||0)-stsCost(r),0);
-  const miss=A.savr.nocost.concat(A.savv.nocost);
+  const mgOf=P=>P.cli.L.filter(r=>!r.npc&&!r.nr&&(r.diagOnly||stsCost(r)!=null)).reduce((x,r)=>x+(+r.price||0)-(r.diagOnly?0:stsCost(r)),0);const mg=mgOf(A),mgB=mgOf(B);
+  const miss=C.nocost.concat(A.savr.nocost,A.savv.nocost);
   box.innerHTML=`<div class="stsk">
-     <div><small>Chiffre des réparations</small><b>${stsEur(C.ca)}</b>${ev(C.ca,B.cli.ca)}</div>
+     <div><small>Chiffre d’affaires réparations</small><b>${stsEur(C.ca)}</b>${ev(C.ca,B.cli.ca)}</div>
+     <div class="marge"><small>Marge réparations</small><b>${stsEur(mg)}</b>${ev(mg,mgB)}${C.nocost.length?`<small>⚠ ${C.nocost.length} sans prix d’achat</small>`:''}</div>
      <div class="perte"><small>Perte (SAV)</small><b>${stsEur(perte(A))}</b>${ev(perte(A),perte(B),true)}</div>
-     <div><small>Réparations clients</small><b>${C.n}</b>${ev(C.n,B.cli.n)}</div>
-     <div><small>SAV</small><b>${A.savr.n+A.savv.n}</b><small>${A.savr.n} répa · ${A.savv.n} vente</small></div></div>
+     <div><small>Réparations</small><b>${C.n+A.savr.n+A.savv.n}</b><small>${C.n} clients · ${A.savr.n} SAV répa · ${A.savv.n} SAV vente</small></div></div>
    <section class="stbox stspole"><h3>🔧 Réparations clients <span class="stsn">${C.n}</span></h3>
      ${L('Chiffre',stsEur(C.ca))}${L('Panier moyen',C.n?stsEur(C.L.filter(r=>!r.npc&&!r.diagOnly&&!r.nr).reduce((x,r)=>x+(+r.price||0),0)/C.n):'—')}
-     ${L('Prix d’achat des pièces',C.wc?stsEur(C.cost):'—')}${L('Marge sur pièces',cm.length?stsEur(mg):'—','ok')}
+     ${L('Prix d’achat des pièces',C.wc?stsEur(C.cost):'—')}${L('Marge',stsEur(mg),'ok')}
      ${C.diag?L('Diagnostics seuls (client a refusé)',C.diag):''}${A.ann?L('Annulées',A.ann):''}
-     ${C.wc<C.n?`<p class="stnote">Marge calculée sur ${C.wc} réparation${C.wc>1?'s':''} sur ${C.n} (prix de pièce connu).</p>`:''}</section>
+     ${C.nocost.length?`<p class="stnote">⚠ ${C.nocost.length} réparation${C.nocost.length>1?'s':''} sans prix d’achat : à compléter plus bas, sinon la marge est fausse.</p>`:''}</section>
    ${savCard(A.savr,B.savr,'SAV réparation','🛠️')}
    ${savCard(A.savv,B.savv,'SAV vente','📦')}
-   ${miss.length?`<section class="stbox"><h3>💶 Prix des pièces SAV à compléter</h3><p class="stnote" style="margin:0 0 6px">Tapez le prix d’achat HT de la pièce posée : il compte tout de suite dans la perte.</p>
-     ${miss.slice(0,30).map(r=>`<div class="stsmiss"><span><b>#${r.id} · ${esc(short(r.model||''))}</b><small>${r.savr?'SAV répa':'SAV vente'} · ${esc(r.fault||(r.sym||'').split(' + ')[0]||'')}</small></span><input inputmode="decimal" placeholder="€ HT" aria-label="Prix d’achat de la pièce de la fiche ${r.id}" data-stscost="${r.id}"><button type="button" class="yel" data-stscok="${r.id}">OK</button></div>`).join('')}</section>`:''}
+   ${miss.length?`<section class="stbox"><h3>💶 Prix d’achat à compléter</h3><p class="stnote" style="margin:0 0 6px">Tapez le prix d’achat HT des pièces posées (toutes les pièces de la fiche) : il compte tout de suite dans la marge ou la perte.</p>
+     ${miss.slice(0,30).map(r=>`<div class="stsmiss"><span><b>#${r.id} · ${esc(short(r.model||''))}</b><small>${!r.sav?'Réparation client':r.savr?'SAV répa':'SAV vente'} · ${esc(r.fault||(r.sym||'').split(' + ')[0]||'')}</small></span><input inputmode="decimal" placeholder="€ HT" aria-label="Prix d’achat de la pièce de la fiche ${r.id}" data-stscost="${r.id}"><button type="button" class="yel" data-stscok="${r.id}">OK</button></div>`).join('')}</section>`:''}
    <section class="stbox"><h3>En ce moment</h3>${L('Fiches en cours',open.length)}${L('En retard',late,late?'bad':'')}${L('SAV en cours',open.filter(r=>r.sav).length)}</section>
    <section class="stbox"><h3>🏆 Réparations clients par réparateur</h3>${bars(who)}</section>
    <section class="stbox"><h3>📱 Modèles les plus réparés</h3>${bars(mod)}</section>
    <section class="stbox"><h3>🔧 Pannes les plus fréquentes</h3>${bars(pan)}</section>
    <p class="stnote">Calculé avec les fiches Power Repa de la boutique, le jour où la réparation est terminée. Perte = prix d’achat HT des pièces posées en SAV (pièce choisie chez LCD Phone, ou prix tapé ici).</p>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-stscok]');if(!b)return;const id=+b.dataset.stscok,i=document.querySelector(`[data-stscost="${id}"]`),v=parseFloat(String(i&&i.value||'').replace(',','.'));
-  if(!(v>=0)){i&&i.focus();return}const r=S.items.find(x=>x.id===id);if(!r)return;r.cost=Math.round(v*100)/100;stamp(r,'Prix d’achat de la pièce (SAV) : '+String(r.cost).replace('.',',')+' € HT');save();setSync('✓ Prix de la pièce noté : '+eur(r.cost));stsDraw()});
+  if(!(v>=0)){i&&i.focus();return}const r=S.items.find(x=>x.id===id);if(!r)return;r.cost=Math.round(v*100)/100;stamp(r,'Prix d’achat des pièces : '+String(r.cost).replace('.',',')+' € HT');save();setSync('✓ Prix de la pièce noté : '+eur(r.cost));stsDraw()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.stscost){e.preventDefault();const b=document.querySelector(`[data-stscok="${e.target.dataset.stscost}"]`);b&&b.click()}});
 /* ===== Power Stock (v70, demande d’Anas le 23/12/2026) =====
    Le réparateur scanne l’IMEI d’un téléphone du stock, prend en photo la pièce qu’il a posée, choisit la pièce
@@ -2431,7 +2449,7 @@ body.v-stats #who{display:none!important}.gmenu{position:fixed;min-width:190px}.
 .sts4{grid-template-columns:repeat(4,1fr)}.sts4 button[aria-pressed=true]{background:var(--pc);color:var(--pt);box-shadow:0 1px 4px rgba(0,0,0,.25),inset 0 -2px 0 var(--py)}.sts4 button{font-size:13px}
 .stsk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 12px}.stsk>div{background:var(--pc);border:1px solid var(--pl);border-radius:16px;padding:14px;display:grid;gap:4px;align-content:start}
 .stsk small{color:var(--pm);font-size:12px}.stsk b{font-size:26px;letter-spacing:-.02em}.stsk .up{color:var(--ok);font-weight:700}.stsk .down{color:var(--bad);font-weight:700}
-.stsk .perte b{color:var(--bad)}.stsn{float:right;background:var(--fill);border-radius:10px;padding:2px 10px;font-size:15px}.stsl b.ok{color:var(--ok)}.stsmiss{display:grid;grid-template-columns:1fr 80px 54px;gap:8px;align-items:center;border-top:1px solid var(--pl);padding:8px 0}.stsmiss small{display:block;color:var(--pm);font-size:12px}.stsmiss input{min-width:0}.stsl{display:flex;justify-content:space-between;border-top:1px solid var(--pl);padding:9px 0;font-size:15px}.stsl:first-of-type{border-top:0}.stsl b.bad{color:var(--bad)}
+.stsk .perte b{color:var(--bad)}.stsk .marge b{color:var(--ok)}.stsn{float:right;background:var(--fill);border-radius:10px;padding:2px 10px;font-size:15px}.stsl b.ok{color:var(--ok)}.stsmiss{display:grid;grid-template-columns:1fr 80px 54px;gap:8px;align-items:center;border-top:1px solid var(--pl);padding:8px 0}.stsmiss small{display:block;color:var(--pm);font-size:12px}.stsmiss input{min-width:0}.stsl{display:flex;justify-content:space-between;border-top:1px solid var(--pl);padding:9px 0;font-size:15px}.stsl:first-of-type{border-top:0}.stsl b.bad{color:var(--bad)}
 .stsb{display:grid;grid-template-columns:minmax(90px,38%) 1fr 34px;gap:10px;align-items:center;padding:6px 0;font-size:14px}.stsb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stsb i{height:10px;border-radius:6px;background:var(--py)}.stsb b{text-align:right}
 @media(max-width:700px){.stsk{grid-template-columns:1fr 1fr}.stsk b{font-size:22px}.sts4 button{font-size:12px;padding:9px 2px}}
 .invlast{font-size:13px;color:var(--pm);border-top:1px solid var(--pl);padding:8px 0}
