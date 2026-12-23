@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223160239"</script>
+<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223161859"</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('pr-theme2')||'light'}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2461,7 +2461,7 @@ inp.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement===inp)
 const fm=$('fm');if(fm)fm.addEventListener('reset',()=>setTimeout(()=>{inp.value='';box.hidden=true},0));
 window.PR_findModel=find;
 const LURL=new Map();LCDP.forEach(x=>{if(x[1])LURL.set(norm(x[0]),x[1])});
-window.PR_lcdUrl=m=>{let p=LURL.get(norm(m||''));if(!p&&m){const f=find(m);if(f.length)p=LURL.get(f[0].k)}return p?'https://lcd-phone.com/fr/'+p:'https://lcd-phone.com/fr/recherche?controller=search&s='+encodeURIComponent(String(m||'').replace(/\s*\(.*$/,''))};
+window.PR_lcdUrl=m=>{m=String(m||'').replace(/^Apple\s+/i,'').replace(/\s*\(?\d+\s*(GB|Go|TB|To)\)?.*$/i,'').trim();let p=LURL.get(norm(m||''));if(!p&&m){const f=find(m);if(f.length)p=LURL.get(f[0].k)}return p?'https://lcd-phone.com/fr/'+p:'https://lcd-phone.com/fr/recherche?controller=search&s='+encodeURIComponent(String(m||'').replace(/\s*\(.*$/,''))};
 })();
 </script>
 <dialog id="dscan" aria-labelledby="sc-t"><div class="scw">
