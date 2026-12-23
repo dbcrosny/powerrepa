@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223161859"</script>
+<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223162623"</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('pr-theme2')||'light'}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -242,6 +242,7 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
   <div class="ptop"><span id="p-total"></span><span class="chip" id="p-who">Tableau pièces</span></div>
   <div class="ptabs" id="ptabs"></div>
   <div class="pills"><button class="c" id="p-can" aria-pressed="false">Annulées</button><button class="f" id="p-fact" aria-pressed="false">Rendues au client</button></div>
+  <div id="lcdcv"></div>
   <div id="pstk"></div>
   <div id="plist"></div>
 </div></main>
@@ -1026,6 +1027,15 @@ const best=r=>{const ok=suppliers(r.model,r.fault,r.id).filter(x=>x.st!=='ruptur
 function stockCmds(){if(typeof STK==='undefined')return [];
   if(!STK.loaded&&!STK.loading&&(TOKEN||DEMO)){try{stDemoFill()}catch(e){}STK.loading=true;stApi('stockList').then(x=>{STK.items=x.items||[];STK.loaded=true}).catch(()=>{}).finally(()=>{STK.loading=false;renderParts()})}
   const L=[];(STK.items||[]).forEach(p=>(p.cmd||[]).forEach(c=>L.push({p,c})));return L.sort((a,b)=>a.c.at-b.c.at)}
+function lcdCvDraw(x){const b=$('lcdcv');if(!b)return;if(!cartRosny()){b.innerHTML='';return}
+  if(!x){b.innerHTML='<button type="button" class="lcdcvb" data-lcdcv="1">🔍 Voir ce qu’il y a vraiment dans le panier LCD Phone</button>';return}
+  if(x.loading){b.innerHTML='<p class="stnote">Lecture du panier chez LCD Phone…</p>';return}
+  if(x.err){b.innerHTML='<p class="stnote">⚠ '+esc(x.err)+'</p><button type="button" class="lcdcvb" data-lcdcv="1">Réessayer</button>';return}
+  b.innerHTML=`<div class="lcdcvbox"><div class="lcdcvh"><b>🛒 Panier LCD Phone (lu chez LCD Phone)</b><button type="button" class="lnk" data-lcdcvx="1">Fermer</button></div>
+    <p class="stnote">Compte : <b>${esc(x.compte.nom||'?')}</b>${x.compte.numero?' · n° client '+esc(x.compte.numero):''}. Sur lcd-phone.com, connectez-vous avec <b>ce compte-là</b>.</p>
+    ${x.lignes.length?x.lignes.map(l=>`<div class="stl"><span>${esc(l.nom||l.sku)} ${l.sku?'<span class="stref">Réf. '+esc(l.sku)+'</span>':''}<small>× ${l.qte}${l.stock&&l.stock!=='in_stock'?' · ⚠ '+(l.stock==='out_of_stock'?'rupture':'stock insuffisant'):''}</small></span><span>${l.prix!=null?eur(l.prix):''}</span></div>`).join('')+(x.total?`<div class="stl sttot"><span>Total HT</span><span>${eur(+x.total)}</span></div>`:''):'<p class="stnote">Le panier est <b>vide</b> chez LCD Phone.</p>'}
+    <p class="stnote">Vous ne voyez pas ces pièces sur le site ? Si votre navigateur avait déjà un panier avant de vous connecter, le site affiche ce panier-là. Ouvrez le lien ci-dessous dans une <b>fenêtre de navigation privée</b>, connectez-vous : le bon panier apparaît.</p>
+    <a class="lcdgo" href="${esc(x.checkout)}" target="_blank" rel="noopener">Ouvrir le panier sur lcd-phone.com</a></div>`}
 function renderStockCmds(show){const box=$('pstk');if(!box)return;const L=stockCmds();
   if(!show){box.innerHTML='';return}
   box.innerHTML=`<h3 class="psh">📦 Pour le stock <small>(Power Stock · ${L.length})</small></h3>`+(L.length?L.map(({p,c})=>`<article class="card pstkc">
@@ -1036,6 +1046,7 @@ function renderStockCmds(show){const box=$('pstk');if(!box)return;const L=stockC
       <div class="acts"><button class="yel" data-pstopen="${esc(p.imei)}">📱 Ouvrir le téléphone dans Power Stock</button><span></span></div></article>`).join(''):'<p class="empty">Aucune pièce en commande pour le stock.</p>')
     +'<h3 class="psh">🔧 Pour les réparations</h3>'}
 function renderParts(){
+  if($('lcdcv')&&!$('lcdcv').innerHTML)lcdCvDraw(null);
   const sc=scope().filter(r=>r.ps);
   const vis=r=>S.pcan?r.ps==='cancelled':(S.pdone?r.step===6:r.ps===S.ptab&&r.step<6);
   $('p-total').textContent=`${sc.length} au total`;
@@ -1859,6 +1870,8 @@ document.addEventListener('click',async e=>{const t=e.target;
     catch(e){setSync('⚠ '+String(e.message||e).replace(/^Error: /,''),true)}finally{STK.busy=false}return}
   const cd=t.closest('[data-stcdel]');if(cd&&STK.cur){if(cd.dataset.sure!=='1'){cd.dataset.sure='1';cd.textContent='Retirer ? (à enlever aussi du panier LCD Phone)';setTimeout(()=>{if(cd.isConnected){cd.dataset.sure='';cd.textContent='Retirer'}},5000);return}
     try{const np=await stApi('stockDelCmd',STK.cur.imei,cd.dataset.stcdel);STK.cur=np;stKeep(np);stCard();setSync('Commande retirée de ce téléphone · pensez à l’enlever du panier sur lcd-phone.com');stDraw()}catch(e){setSync('⚠ '+String(e.message||e).replace(/^Error: /,''),true)}return}
+  if(t.closest('[data-lcdcvx]'))return lcdCvDraw(null);
+  if(t.closest('[data-lcdcv]')){lcdCvDraw({loading:1});try{const x=DEMO?{compte:{nom:'DBC Rosny 2 (démo)',numero:'C-00000'},checkout:'https://lcd-phone.com/fr/panier?action=show',total:'69.00',lignes:[{nom:'Ecran iPhone 12 OLED ZY (démo)',sku:'LCD-IPHONE12-ECR5',qte:1,prix:45,stock:'in_stock'},{nom:'Batterie iPhone 12 Pro (démo)',sku:'LCD-IP12P-BAT1',qte:1,prix:24,stock:'out_of_stock'}]}:await call('lcdCartView',TOKEN);lcdCvDraw(x)}catch(e){lcdCvDraw({err:String(e.message||e).replace(/^Error: /,'')})}return}
   const po=t.closest('[data-pstopen]');if(po){const im=po.dataset.pstopen;if(S.view!=='stock'&&window.PR_view)PR_view('stock');setTimeout(()=>{stTab('tel');$('st-imei').value=im;stOpen(im);scrollTo({top:0,behavior:'smooth'})},S.view==='stock'?0:700);return}
   const d=t.closest('[data-stdel]');if(d&&STK.cur){if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Retirer ?';setTimeout(()=>{if(d.isConnected){d.dataset.sure='';d.textContent='✕'}},4000);return}
     try{const np=await stApi('stockDelPart',STK.cur.imei,d.dataset.stdel);STK.cur=np;stKeep(np);stCard();setSync('✓ Pièce retirée');stDraw()}catch(x){setSync('⚠ '+String(x.message||x).replace(/^Error: /,''),true)}return}
@@ -2575,6 +2588,7 @@ body.app-stock main#v-stock{padding-bottom:40px}
 .strow small{display:block;color:var(--pm);font-size:12px}.strv{text-align:right;white-space:nowrap}.strv b{display:block}
 @media(max-width:700px){.stk3 b{font-size:18px}.stbtn button{min-width:0;flex:1 1 100%}}
 /* v73 : onglets Power Stock, stock de pièces, inventaire */
+.lcdcvb{width:100%;margin:0 0 10px;background:var(--fill2,#2c2c2e);font-weight:600}.lcdcvbox{border:1px solid var(--pl);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:var(--pc)}.lcdcvh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.lcdcvbox .lcdgo{display:block;text-align:center;margin-top:8px}
 .psh{margin:14px 4px 8px;font-size:16px}.psh small{color:var(--pm);font-weight:500}.stkt{display:inline-block;background:var(--py);color:#000;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:800;margin-right:6px}#st-cmd-v .in{padding:0;max-width:none}
 .stseg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--fill);border-radius:14px;padding:4px;margin:0 0 14px}
 .stseg button{background:none;border:0;border-radius:11px;padding:10px 4px;font-weight:600;color:var(--pm);font-size:14px}
