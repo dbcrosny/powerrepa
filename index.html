@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223181736"</script>
+<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223183941"</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('pr-theme2')||'light'}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,6 +84,23 @@ dialog{overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y pinch-zo
 @media(max-width:700px){.toprow .srch{flex-basis:0}#rank:not(:has(.rk-b)) .rk-t{font-size:0}#rank:not(:has(.rk-b)) .rk-t::first-letter{font-size:18px}#rank:not(:has(.rk-b)) .rk-h{padding:0 12px!important}}
   .spau{display:block;color:var(--py,#f5c518);font-weight:600;margin-top:2px}.spauto{border:1px solid var(--line,#333);border-radius:12px;padding:10px;margin:8px 0;display:grid;gap:6px}.spauto small{opacity:.8}.spaurow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.spaurow input{width:56px;text-align:center}#st-ostop{margin-top:6px}.lnk{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}
   #sp-add label.spord{display:flex!important;flex-direction:row;gap:10px;align-items:flex-start;cursor:pointer}label.spord input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--py,#f5c518)}label.spord span{display:grid;gap:3px}label.spord.on{outline:2px solid var(--py,#f5c518);outline-offset:-2px;border-radius:12px}label.spord.done{opacity:.6;cursor:default}.spall{margin:4px 0}.spgo{width:100%;margin-top:8px}
+#home{position:fixed;inset:0;z-index:900;overflow:auto;background:radial-gradient(120% 60% at 50% -10%,#2a2410 0%,transparent 60%),radial-gradient(90% 50% at 100% 100%,#0d2a33 0%,transparent 60%),var(--bg,#000);color:var(--pt);animation:hmIn .35s ease}
+#home[hidden]{display:none}body.at-home{overflow:hidden}
+.hm-in{max-width:760px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 18px 28px;display:grid;gap:22px}
+.hm-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.hm-brand{font-size:22px;font-weight:800;letter-spacing:-.02em}.hm-brand .sig{margin-left:6px}
+.hm-out{min-height:0;padding:7px 12px;border-radius:999px;font-size:13px;background:var(--fill2,#2c2c2e);color:var(--pm)}
+.hm-hi h2{margin:6px 0 2px;font-size:30px;letter-spacing:-.02em}.hm-hi p{margin:0;color:var(--pm);font-size:15px}
+.hm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.hm-app{position:relative;display:grid;justify-items:start;align-content:start;gap:6px;min-height:150px;padding:18px;border-radius:22px;text-align:left;background:var(--pc,#1c1c1e);border:1px solid var(--pl,#2c2c2e);color:var(--pt);transition:transform .15s,border-color .15s}
+.hm-app:hover,.hm-app:focus-visible{transform:translateY(-2px);border-color:var(--pm)}.hm-app:active{transform:scale(.98)}
+.hm-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;font-size:28px;background:var(--fill2,#2c2c2e)}
+.hm-app.repa .hm-ic{background:linear-gradient(135deg,#ffd60a,#ff9f0a)}.hm-app.stock .hm-ic{background:linear-gradient(135deg,#3ee0ff,#2f7bff)}
+.hm-t{font-size:19px;font-weight:600;margin-top:4px}.hm-t b{font-weight:800}.hm-app small{color:var(--pm);font-size:13px;line-height:1.35}
+.hm-app.repa{border-color:rgba(255,214,10,.35)}.hm-app.stock{border-color:rgba(62,224,255,.35)}
+.hm-go{position:absolute;top:16px;right:18px;font-size:26px;color:var(--pm)}.hm-app.soon{opacity:.5}.hm-soon{position:absolute;top:16px;right:16px;font-size:12px;color:var(--pm)}
+.hm-late{color:var(--bad,#ff453a)}.hm-foot{text-align:center;color:var(--pm);font-size:12px;margin:8px 0 0}
+@media(max-width:700px){.hm-grid{grid-template-columns:1fr 1fr;gap:12px}.hm-app{min-height:132px;padding:14px;border-radius:20px}.hm-app.repa,.hm-app.stock{grid-column:span 2;min-height:120px}.hm-hi h2{font-size:26px}.hm-ic{width:46px;height:46px;font-size:24px}}
+@keyframes hmIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#home{animation:none}}
 </style>
 </head>
 <body>
@@ -1083,7 +1100,7 @@ function renderParts(){
       <div class="prod"><b>${esc(isMicro(r.fault)?'Composant carte mère':what(r))} · ${esc(r.model)}</b><span>${r.part?`${esc(r.part.n)} · ${r.part.p} € HT · ${r.ps==='received'?'reçue':'arrivée prévue '+esc(fmt(r.part.arr))}`:'Pas encore commandée'}</span></div>
       ${acts}</article>`}).join(''):'<p class="empty">Rien ici pour le moment.</p>';
 }
-function render(){try{mailWarn()}catch(e){}
+function render(){try{mailWarn()}catch(e){}try{if($("home")&&!$("home").hidden)homeDraw()}catch(e){}
   if((S.view==='set'||S.view==='stats'||S.view==='pstock')&&S.me!=='all')S.view='board';
   renderWho();if(S.me===BUYER)S.view='parts';$('t-board').style.display=S.me===BUYER?'none':'';$('b-new').style.display=S.me===BUYER?'none':'';$('p-who').textContent=S.me===BUYER?'Commandes'+(ME_NAME?' · '+ME_NAME:'')+' · toutes les réparations':'Tableau pièces';
   $('t-board').setAttribute('aria-pressed',S.view==='board');$('t-parts').setAttribute('aria-pressed',S.view==='parts');$('t-set').setAttribute('aria-pressed',S.view==='set');$('t-gear').setAttribute('aria-pressed',S.view==='set'||S.view==='stats'||S.view==='pstock'||(S.view==='stock'&&(STK.tab==='set'||STK.tab==='stats')));$('v-set').style.display=S.view==='set'?'block':'none';$('v-stats').style.display=S.view==='stats'?'block':'none';$('v-pstock').style.display=S.view==='pstock'?'block':'none';document.body.classList.toggle('v-pstock',S.view==='pstock');if(S.view==='pstock'){$('b-new').style.display='none';pstInit()}document.body.classList.toggle('v-stats',S.view==='stats');if(S.view==='stats'){$('b-new').style.display='none';stsDraw()}$('t-set').style.display=S.me==='all'?'':'none';$('t-gear').style.display=S.me==='all'?'':'none';
@@ -1465,6 +1482,18 @@ function setTheme(t){try{localStorage.setItem('pr-theme2',t)}catch(e){}document.
 setTheme(document.documentElement.dataset.theme||'light');
 const refresh=()=>{save();render();if($('dlg').open&&cur)openCard(cur.id)};window.PR_view=(v)=>{const to=v==='stock';if(to===(S.view==='stock'))return;appFx(to?'stock':'repa',()=>{S.view=v;refresh();scrollTo(0,0)})};
 /* v72 (idée d’Anas) : Power Stock est une autre application ; on y passe avec une petite animation */
+/* v95 (Anas) : page d'accueil Power, avant Power Repa et Power Stock. S'affiche à chaque ouverture de l'appli (pas après un simple rechargement
+   automatique dans le même onglet : sessionStorage « pr-home »). Retour : menu de la petite flèche → 🏠 Accueil. */
+const HOMEAPPS=[{id:'repa',ic:'🔧',n:'Repa',d:'Suivi des réparations',c:'repa'},{id:'stock',ic:'📱',n:'Stock',d:'Pièces posées · stock de pièces · inventaire',c:'stock'},
+  {id:'count',ic:'📦',n:'Count',d:'Bientôt disponible',soon:1},{id:'test',ic:'🧪',n:'Test',d:'Bientôt disponible',soon:1},{id:'acc',ic:'🎧',n:'Accessoire',d:'Bientôt disponible',soon:1}];
+function homeDraw(){const g=$('hm-grid');if(!g)return;const h=new Date().getHours(),nm=(typeof ME_NAME!=='undefined'&&ME_NAME)||'';
+  $('hm-hello').textContent=(h<5||h>=18?'Bonsoir':'Bonjour')+(nm?' '+nm:'')+' 👋';$('hm-shop').textContent=(typeof SHOP!=='undefined'&&SHOP?SHOP:'')+(DEMO?' · démo':'');$('hm-out').hidden=!!DEMO;
+  const op=(S.items||[]).filter(r=>r.step<5),enc=op.length,lt=op.filter(lateOf).length;
+  g.innerHTML=HOMEAPPS.map(a=>`<button type="button" class="hm-app ${a.c||''} ${a.soon?'soon':''}" data-home="${a.id}" ${a.soon?'aria-disabled="true"':''}><span class="hm-ic">${a.ic}</span><span class="hm-t">Power <b>${a.n}</b></span><small>${a.id==='repa'&&enc?enc+' en cours'+(lt?' · <b class="hm-late">'+lt+' en retard</b>':''):esc(a.d)}</small>${a.soon?'<span class="hm-soon">⏳ Bientôt</span>':'<span class="hm-go" aria-hidden="true">›</span>'}</button>`).join('')}
+function homeShow(){homeDraw();$('home').hidden=false;document.body.classList.add('at-home');scrollTo(0,0);try{document.title='Power'+(SHOP?' · '+SHOP:'')}catch(e){}}
+function homeGo(id){try{sessionStorage.setItem('pr-home','1')}catch(e){}const go=()=>{$('home').hidden=true;document.body.classList.remove('at-home');S.view=id==='stock'?'stock':(S.view==='stock'||S.view==='home'?'board':S.view);refresh();scrollTo(0,0)};appFx(id==='stock'?'stock':'repa',go)}
+function homeFirst(){let done=null;try{done=sessionStorage.getItem('pr-home')}catch(e){}if(!done)homeShow()}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-home]');if(!a)return;if(a.classList.contains('soon')){const s=a.querySelector('small');s.textContent='⏳ En préparation, pas encore disponible';return}homeGo(a.dataset.home)});
 function appFx(to,mid){const fx=$('appfx');if(!fx||matchMedia('(prefers-reduced-motion: reduce)').matches){mid();return}
   fx.className='appfx '+to;fx.innerHTML='<div class="afx-in"><div class="afx-ic">'+(to==='stock'?'📱':'🔧')+'</div><div class="afx-t">Power <b>'+(to==='stock'?'Stock':'Repa')+'</b></div><div class="afx-s">by Anas</div></div>';
   fx.hidden=false;void fx.offsetWidth;fx.classList.add('go');setTimeout(mid,520);setTimeout(()=>fx.classList.add('out'),1150);setTimeout(()=>{fx.hidden=true;fx.className='appfx';fx.innerHTML=''},1600)}/* v69 : menu des applis → Power Stock */
@@ -2240,7 +2269,7 @@ async function pull(){if(!TOKEN||busy)return;busy=true;
     setSync(`✓ À jour · ${S.items.filter(r=>r.step<6).length} en cours`);pullMicro();if(ch){const dl=$('dlg').open,dn=$('dnew').open;render();if(dl&&cur&&!$('dcontent').querySelector('form'))openCard(cur.id)}}
   catch(err){setSync('⚠ Pas de connexion, nouvel essai dans 20 s',true);if(String(err).includes('SESSION'))relog()}
   busy=false}
-function relog(){TOKEN=null;document.querySelectorAll('dialog[open]').forEach(d=>d.close());try{localStorage.removeItem('atelier-tok')}catch(e){}showLogin()}
+function relog(){TOKEN=null;try{sessionStorage.removeItem('pr-home')}catch(e){}if($('home')){$('home').hidden=true;document.body.classList.remove('at-home')}document.querySelectorAll('dialog[open]').forEach(d=>d.close());try{localStorage.removeItem('atelier-tok')}catch(e){}showLogin()}
 let firstPin=false;
 async function loginShop(){const st=await call('status',$('lshop').value||undefined);firstPin=!st.managerSet;
   $('lmsg').textContent=firstPin?'Première connexion : créez le code du gérant (4 à 8 chiffres)':'Entrez votre code';$('lpin2').hidden=!firstPin;$('lgo').textContent=firstPin?'Créer le code gérant':'Entrer'}
@@ -2256,7 +2285,7 @@ function enter(tok,me){SHOPMAIL=(me.shop&&me.shop.mail)||'';SHOPX={tva:(me.shop&
   setTeam(me.team,me.postes);fillTechs();$('shopname').textContent=SHOP;document.title=(S.view==='stock'?'Power Stock · ':'Power Repa · ')+SHOP;
   for(const k of Object.keys(last))delete last[k];S.items=S.items.filter(()=>false);
   const kd=(posteOf(me.poste)||{}).kind;S.me=me.poste==='gerant'?'all':kd==='commandes'?BUYER:posteOf(me.poste)?techN(me.poste):'Atelier';if(kd==='commandes')S.view='parts';else if(me.poste!=='gerant'&&S.view==='set')S.view='board';
-  $('whoami').textContent=me.nom+' · '+posteTxt(me.poste);$('login').hidden=true;render();Promise.resolve(pull()).finally(bootOff);if(me.poste==='gerant')loadPins()}
+  $('whoami').textContent=me.nom+' · '+posteTxt(me.poste);$('login').hidden=true;render();homeFirst();Promise.resolve(pull()).finally(bootOff);if(me.poste==='gerant')loadPins()}
 $('flog').addEventListener('submit',async e=>{e.preventDefault();const pin=$('lpin').value.trim();$('lerr').hidden=true;
   if(firstPin&&pin!==$('lpin2').value.trim()){$('lerr').textContent='Les deux codes ne sont pas pareils.';$('lerr').hidden=false;return}
   $('lgo').disabled=true;bootOn();try{const sh=$('lshop').value||undefined;const r=await call(firstPin?'createManagerPin':'login',sh,pin);enter(r.token,await call('whoami',r.token))}catch(err){bootOff();$('lerr').textContent=String(err.message||err).replace(/^Error: /,'');$('lerr').hidden=false}$('lgo').disabled=false});
@@ -2278,6 +2307,7 @@ $('freg').addEventListener('submit',async e=>{e.preventDefault();$('rg-err').hid
     ['rg-nom','rg-adr','rg-tel','rg-mail','rg-code','rg-ger','rg-pin','rg-pin2'].forEach(i=>$(i).value='');$('freg').hidden=true;$('flog').hidden=false;
     enter(r.token,await call('whoami',r.token));$('t-set').click();setSync('✓ Boutique créée. Ajoutez maintenant votre équipe ci-dessous.')}catch(x){lerr('rg-err',x)}$('rg-go').disabled=false});
 $('b-out').addEventListener('click',()=>{const t=TOKEN;relog();if(t)call('logout',t).catch(()=>{})});
+document.addEventListener('click',e=>{if(!e.target.closest('#hm-out'))return;$('home').hidden=true;document.body.classList.remove('at-home');try{sessionStorage.removeItem('pr-home')}catch(e){}$('b-out').click()});
 async function loadPc(){dyRelayStat();try{const s=await call('pcStatus',TOKEN);$('pc-stat').textContent=s.set?'✓ Lien enregistré':'Pas encore de lien'}catch(e){}
   try{const l=await call('lcdStatus',TOKEN,TEAMSHOP||SHOPID);$('lcd-stat').textContent=l.set?'✓ Clé enregistrée (« Enregistrer et tester » pour vérifier)':'Pas encore de clé'}catch(e){}}
 let TEAMSHOP=null;
@@ -2328,7 +2358,7 @@ document.addEventListener('click',async e=>{
     catch(err){lastPc='';out.textContent='⚠ '+String(err.message||err).replace(/^Error: /,'');out.style.color='var(--bad)'}}
   if(e.target.id==='pc-save'){try{const s=await call('setPcUrl',TOKEN,$('pc-url').value);$('pc-url').value='';$('pc-stat').textContent=s.set?'✓ Lien enregistré':'Lien supprimé';setSync('✓ Lien PowerCount enregistré')}catch(err){setSync('⚠ '+String(err.message||err).replace(/^Error: /,''),true)}}
 });
-function startDemo(){DEMO=true;$('sup-box').hidden=false;supDraw({id:'demo-boutique',nom:'Boutique démo'});ROLE='Gérant';SUP=true;S.items=items;demoExtras();S.seq=1000+items.length;S.me='all';S.view='board';$('login').hidden=true;$('b-out').hidden=true;$('whoami').textContent='';setSync('DÉMO : réparations fictives, rien n’est enregistré ni envoyé',true);render()}
+function startDemo(){DEMO=true;$('sup-box').hidden=false;supDraw({id:'demo-boutique',nom:'Boutique démo'});ROLE='Gérant';SUP=true;S.items=items;demoExtras();S.seq=1000+items.length;S.me='all';S.view='board';$('login').hidden=true;$('b-out').hidden=true;$('whoami').textContent='';setSync('DÉMO : réparations fictives, rien n’est enregistré ni envoyé',true);render();homeFirst()}
 function start(d){try{const u=JSON.parse(localStorage.getItem('atelier-ui')||'{}');if(u.view)S.view=u.view}catch(e){}
   getLoc(loc=>{if(loc&&loc.parameter&&loc.parameter.demo){startDemo();return}
   if(API&&loc&&loc.parameter&&loc.parameter.accord){$('login').hidden=true;document.body.style.visibility='hidden';call('accordHtml',loc.parameter).then(h=>{const shim='<meta name="viewport" content="width=device-width,initial-scale=1"><title>Votre réparation</title><script>window.google={script:{run:(function(){var o={},ok=function(){},ko=function(){};o.withSuccessHandler=function(f){ok=f;return o};o.withFailureHandler=function(f){ko=f;return o};o.clientAccord=function(){fetch('+JSON.stringify(API)+',{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:"clientAccord",args:[].slice.call(arguments)})}).then(function(r){return r.json()}).then(function(x){if(x.err)ko(new Error(x.err));else ok(x.ok)}).catch(function(e){ko(e)})};return o})()}}<\/script>';document.open();document.write(h.replace('<head>','<head>'+shim));document.close()}).catch(()=>{document.body.style.visibility='';document.body.innerHTML='<p style="padding:30px;font:17px system-ui">Problème de connexion. Réessayez dans un instant.</p>'});return}
@@ -2597,7 +2627,16 @@ $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0
 </script>
 <div id="appfx" class="appfx" hidden aria-hidden="true"></div>
 <div id="gmenu" class="appmenu gmenu" role="menu" hidden aria-label="Menu"><button type="button" role="menuitem" class="appit" data-gm="stats">📊 Stats</button><button type="button" role="menuitem" class="appit" data-gm="pstock">🧩 Stock de pièces</button><button type="button" role="menuitem" class="appit" data-gm="set">⚙️ Réglages</button></div>
+<div id="home" hidden role="main" aria-label="Accueil Power">
+  <div class="hm-in">
+    <div class="hm-top"><div class="hm-brand">Power<span class="sig">by Anas</span></div><button type="button" class="hm-out" id="hm-out">⎋ Se déconnecter</button></div>
+    <div class="hm-hi"><h2 id="hm-hello">Bonjour</h2><p id="hm-shop"></p></div>
+    <div class="hm-grid" id="hm-grid"></div>
+    <p class="hm-foot">Power · créé par Anas</p>
+  </div>
+</div>
 <div id="appmenu" class="appmenu" role="menu" hidden aria-label="Applications Power">
+  <button type="button" role="menuitem" class="appit" data-app="home"><span class="appic">🏠</span><span><b>Accueil</b><small>Toutes les applications</small></span><span class="appst"></span></button>
   <div class="apphd">Applications</div>
   <button type="button" role="menuitem" class="appit on" data-app="repa"><span class="appic">🔧</span><span><b>Power Repa</b><small>Suivi des réparations</small></span><span class="appst">✓</span></button>
   <button type="button" role="menuitem" class="appit" data-app="stock"><span class="appic">📱</span><span><b>Power Stock</b><small>Pièces posées sur le stock · inventaire</small></span><span class="appst"></span></button>
@@ -2699,7 +2738,7 @@ body.v-stats #who,body.v-pstock #who{display:none!important}.gmenu{position:fixe
   const place=()=>{const r=h.getBoundingClientRect();m.style.top=Math.round(r.bottom+8)+'px';m.style.left=Math.max(10,Math.round(r.left))+'px'};
   const open=on=>{m.hidden=!on;b.setAttribute('aria-expanded',on?'true':'false');if(on){place();(m.querySelector('.appit.on')||m).focus()}};
   h.addEventListener('click',e=>{e.stopPropagation();open(m.hidden)});
-  m.addEventListener('click',e=>{e.stopPropagation();const it=e.target.closest('.appit');if(!it)return;if(it.classList.contains('soon')){const s=it.querySelector('small');s.textContent='⏳ En préparation, pas encore disponible';return}open(false);/* v69 Power Stock */try{if(it.dataset.app==='stock'){window.PR_view('stock');scrollTo(0,0)}else if(it.dataset.app==='repa'){window.PR_view('board')}}catch(er){}});
+  m.addEventListener('click',e=>{e.stopPropagation();const it=e.target.closest('.appit');if(!it)return;if(it.classList.contains('soon')){const s=it.querySelector('small');s.textContent='⏳ En préparation, pas encore disponible';return}open(false);/* v69 Power Stock */try{if(it.dataset.app==='home'){homeShow()}else if(it.dataset.app==='stock'){window.PR_view('stock');scrollTo(0,0)}else if(it.dataset.app==='repa'){window.PR_view('board')}}catch(er){}});
   document.addEventListener('click',()=>{if(!m.hidden)open(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){open(false);b.focus()}});
   addEventListener('resize',()=>{if(!m.hidden)place()});addEventListener('scroll',()=>{if(!m.hidden)place()},{passive:true});
