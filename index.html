@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223134733"</script>
+<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223145043"</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('pr-theme2')||'light'}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1685,7 +1685,7 @@ function stCard(){const p=STK.cur,box=$('st-cur');if(!box)return;
         <div class="codebox"><span class="scrow"><input id="st-code" autocomplete="off" autocapitalize="characters" placeholder="Numéro de la boîte" aria-label="Numéro de la boîte de la pièce"><button type="button" class="scanb" data-scancode="st-code" aria-label="Scanner le code-barres de la boîte">🏷️ Scanner</button></span></div>
         <div id="st-found"></div></div>
       <div class="stadd" id="st-man" ${STK.mode==='man'?'':'hidden'}>
-        <label class="stph">📸 Photo de la pièce posée (ou de sa boîte)<input type="file" id="st-ph" accept="image/*" capture="environment"></label><div id="st-phv" class="phs"></div>
+        <label class="stph">📸 Photo de la pièce posée (facultatif)<input type="file" id="st-ph" accept="image/*" capture="environment"></label><div id="st-phv" class="phs"></div>
         <label>Pièce<select id="st-f">${STF.map(x=>`<option>${x[0]}</option>`).join('')}</select></label>
         <label id="st-ql">Qualité<select id="st-q">${QUAL.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></label>
         <label id="st-lcdl" hidden>Pièce chez LCD Phone (prix HT)<select id="st-lcd"></select><small id="st-lcdt" class="stnote"></small></label>
@@ -1745,7 +1745,7 @@ async function stAdd(kind){if(STK.busy)return;const p=STK.cur,b=$(kind==='code'?
   if(kind==='code'){const i=STK.code&&STK.code.items&&STK.code.items[STK.pick];if(!i)return say('⚠ Choisissez la pièce.');
     const prix=parseFloat(String($('st-cprix').value).replace(',','.'));if(!(prix>=0))return say('⚠ Indiquez le prix de la pièce.');
     part={f:stF(i.nom),nom:i.nom+(i.att?' · '+i.att:''),q:'',prix,vid:i.vid||'',src:'lcd',code:STK.code.code}}
-  else{if(!STK.photo)return say('⚠ Prenez d’abord la photo de la pièce posée.');
+  else{/* v81 (Anas) : photo facultative */
     const pf=$('st-f').value,o=!$('st-lcdl').hidden&&$('st-lcd').selectedOptions[0];
     const prix=parseFloat(String($('st-prix').value).replace(',','.'));if(!(prix>=0))return say('⚠ Indiquez le prix de la pièce.');
     const nom=o&&o.value?o.dataset.n:(($('st-nom').value||'').trim()||pf+(pf==='Écran'?' '+(QUAL.find(x=>x[0]===$('st-q').value)||['',''])[1]:''));
