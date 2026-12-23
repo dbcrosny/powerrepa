@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223145908"</script>
+<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223151434"</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('pr-theme2')||'light'}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -179,6 +179,8 @@ main{padding:24px max(3vw,16px) 100px}
 #qres{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:8;background:var(--pn);border:1px solid var(--pl);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.6);max-height:60vh;overflow:auto;padding:4px}
 #qres button{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:10px;min-height:0;color:var(--pt)}
 #qres button:hover,#qres button:focus{background:var(--fill2,#2c2c2e)}
+#qres .srch{}.srch{position:relative}.srch #q{padding-right:48px}.qscan{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;min-height:0;padding:0;border:0;border-radius:10px;background:var(--fill2,#2c2c2e);font-size:18px;display:flex;align-items:center;justify-content:center}
+.qhist{padding:8px 6px 4px}.qhist h4{margin:2px 4px 4px;font-size:15px}.qhn{margin:0 4px 8px;color:var(--pm);font-size:12.5px}.qhc{background:var(--pc,#1c1c1e);border:1px solid var(--pl);border-radius:12px;padding:10px 12px;margin:0 0 8px}.qht{display:grid;margin-bottom:4px}.qht small{color:var(--pm);font-size:12px}.qhl{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:3px 0;font-size:13.5px}.qhl span{color:var(--pm)}.qhl b{font-weight:600}.qhl small{color:var(--pm);font-weight:400}.qhl i{color:var(--warn,#ff9f0a);font-style:normal}#qres .qho{display:block;width:100%;text-align:center;margin-top:6px;background:var(--fill2,#2c2c2e);font-weight:600;padding:9px}.qhsep{margin:6px 8px 2px;color:var(--pm);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
 #qres .qi{color:var(--pm);font-size:13px;grid-row:span 2}#qres .qn{font-weight:600}#qres .qs{font-size:12px;color:var(--pm);text-align:right;grid-row:span 2;align-self:center}#qres .qd{font-size:13px;color:var(--pm)}
 #qres p{margin:10px;color:var(--pm);font-size:14px}
 .credit{text-align:center;color:var(--pm);font-size:12px;font-style:italic;margin:26px 0 6px}
@@ -200,7 +202,7 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
 </style>
 <main id="v-board">
   <button type="button" id="mailwarn" class="mailwarn" hidden>✉️ Ajoutez le mail de votre boutique : sans lui, les réponses de vos clients arrivent chez DBC Rosny 2. <b>Ajouter</b></button>
-  <div class="toprow"><div class="srch"><input id="q" type="search" autocomplete="off" placeholder="🔍 Rechercher : nom, téléphone, IMEI ou n° de fiche" aria-label="Rechercher une fiche"><div id="qres" hidden></div></div>
+  <div class="toprow"><div class="srch"><input id="q" type="search" autocomplete="off" placeholder="🔍 Rechercher : nom, téléphone, IMEI ou n° de fiche" aria-label="Rechercher une fiche"><button type="button" class="qscan" data-scan="q" aria-label="Scanner l’IMEI du téléphone" title="Scanner l’IMEI">📷</button><div id="qres" hidden></div></div>
   <div id="rank"></div></div>
   <div id="team"></div>
   <div class="jump" id="jump"></div>
@@ -976,8 +978,30 @@ function search(q){q=nrm(q).trim();if(!q)return [];const dg=q.replace(/[\s.#-]/g
   return S.items.filter(r=>{if(isNum){if(String(r.id).startsWith(dg))return true;if(dg.length>=3&&(String(r.tel||'').replace(/\D/g,'').includes(dg)||String(r.imei||'').includes(dg)))return true;return false}
     return q.split(/\s+/).every(w=>nrm([r.name,r.model,r.mail,r.tel,r.fault,r.sym].join(' ')).includes(w))})
   .sort((a,b)=>(a.step>=6)-(b.step>=6)||b.id-a.id).slice(0,15)}
-function renderSearch(){const q=$('q').value,box=$('qres');if(!q.trim()){box.hidden=true;return}const rows=search(q);box.hidden=false;
-  box.innerHTML=rows.length?rows.map(r=>`<button type="button" data-qopen="${r.id}"><span class="qi">#${r.id}</span><span class="qn">${esc(r.name)} · ${esc(short(r.model))}</span><span class="qs" style="color:${r.step>=6?'var(--pm)':color(r)}">${r.step>=6?'Rendue':esc(dueTxt(r))}</span><span class="qd">${esc(r.tel||'')}${r.imei?' · IMEI '+esc(r.imei):''} · ${esc(STEPS[r.step]||'')}</span></button>`).join(''):'<p>Aucune fiche trouvée.</p>'}
+function renderSearch(){const q=$('q').value,box=$('qres');if(!q.trim()){box.hidden=true;return}const rows=search(q);box.hidden=false;const hist=phoneHist(q);
+  box.innerHTML=hist+(rows.length||hist?'':'<p>Aucune fiche trouvée.</p>')+(rows.length&&!hist?'':'')+(!rows.length?'':rows.map(r=>`<button type="button" data-qopen="${r.id}"><span class="qi">#${r.id}</span><span class="qn">${esc(r.name)} · ${esc(short(r.model))}</span><span class="qs" style="color:${r.step>=6?'var(--pm)':color(r)}">${r.step>=6?'Rendue':esc(dueTxt(r))}</span><span class="qd">${esc(r.tel||'')}${r.imei?' · IMEI '+esc(r.imei):''} · ${esc(STEPS[r.step]||'')}</span></button>`).join(''))}
+/* v83 (demande d’Anas) : IMEI scanné ou tapé → historique du téléphone : chaque réparation faite ici (pièce, qualité, pièce exacte,
+   fournisseur, prix d’achat, réparateur, date) et les pièces posées dans Power Stock. Sert à savoir si le client est allé ailleurs
+   et à qui renvoyer la pièce. */
+const fourOf=r=>r.four||(r.part&&r.part.n)||(r.lcdc||r.lcdPick?'LCD Phone':'');
+function phoneHist(q){const dg=String(q).replace(/[\s.#-]/g,'');if(!/^\d{8,17}$/.test(dg))return '';
+  const F=S.items.filter(r=>r.imei&&String(r.imei).includes(dg)).sort((a,b)=>((b.fin&&b.fin.at)||b.id)-((a.fin&&a.fin.at)||a.id));
+  if(typeof STK!=='undefined'&&!STK.loaded&&!STK.loading&&(TOKEN||DEMO)&&dg.length>=14){try{stDemoFill()}catch(e){}STK.loading=true;stApi('stockList').then(x=>{STK.items=x.items||[];STK.loaded=true}).catch(()=>{}).finally(()=>{STK.loading=false;if($('q').value)renderSearch()})}
+  const P=(typeof STK!=='undefined'&&STK.items||[]).filter(p=>String(p.imei).includes(dg));
+  if(!F.length&&!P.length)return dg.length>=14?'<div class="qhist"><h4>📱 Historique de ce téléphone</h4><p class="qhn">Aucune réparation ni pièce notée chez nous pour cet IMEI.</p></div>':'';
+  const d=t=>t?new Date(t).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
+  const ago=t=>{const n=Math.floor((Date.now()-t)/864e5);return n<1?'aujourd’hui':n===1?'hier':'il y a '+n+' jours'};
+  const L=(k,v)=>v?`<div class="qhl"><span>${k}</span><b>${v}</b></div>`:'';
+  const fx=F.map(r=>{const c=stsCost(r),f=fourOf(r),fin=r.fin&&r.fin.at;
+    return `<div class="qhc"><div class="qht"><b>#${r.id} · ${esc(short(r.model||''))}</b><small>${r.sav?(r.savr?'SAV répa':'SAV vente'):'Réparation client'} · ${esc(r.name||'')}</small></div>
+      ${L('Réparation',esc(what(r)||r.sym||''))}${L('Qualité',r.q&&r.fault&&hasQ(r.fault)?esc(QTXT[r.q]||''):'')}
+      ${L('Pièce posée',r.lcdPick&&r.lcdPick.nom?esc(r.lcdPick.nom):'')}${L('Fournisseur',f?esc(f):'<i>pas noté</i>')}
+      ${L('Prix d’achat',c!=null?eur(c)+' HT':'')}${L('Réparé par',r.fin&&r.fin.by?esc(r.fin.by):'')}
+      ${L(fin?'Terminée le':'État',fin?d(fin)+' <small>('+ago(fin)+')</small>':esc(r.cancel?'Annulée':STEPS[r.step]||''))}
+      <button type="button" class="qho" data-qopen="${r.id}">Ouvrir la fiche #${r.id}</button></div>`}).join('');
+  const px=P.map(p=>`<div class="qhc"><div class="qht"><b>Téléphone du stock · ${esc(short(p.model||''))}</b><small>Power Stock</small></div>
+      ${(p.parts||[]).map(x=>L(esc(x.f||'Pièce'),esc(x.nom||'')+'<small> · '+(x.src==='lcd'?'LCD Phone':'fournisseur pas noté')+' · '+eur(x.prix)+' HT · '+d(x.at)+(x.by?' · '+esc(x.by):'')+'</small>')).join('')||'<p class="qhn">Aucune pièce posée.</p>'}</div>`).join('');
+  return `<div class="qhist"><h4>📱 Historique de ce téléphone</h4><p class="qhn">Si la pièce dans le téléphone n’est pas celle-ci, il a été réparé ailleurs.</p>${fx}${px}</div>`+(F.length?'<p class="qhsep">Toutes les fiches</p>':'')}
 function renderBoard(){
   const sc=scope();
   const SH={diag:'À diag.',accord:'Accord',part:'Pièce',repair:'À réparer',ready:'Prêt'};if(!S.mcol)S.mcol=(COLS.find(([k])=>sc.some(r=>colOf(r)===k))||COLS[0])[0];
@@ -1057,11 +1081,12 @@ function openCost(r){cur=r;const pk=r.lcdPick&&r.lcdPick.prix!=null?r.lcdPick:nu
   <form id="fcost" style="padding:16px 18px;display:grid;gap:12px">
     <p style="margin:0;font-size:15px">Combien ont coûté les pièces posées sur ce téléphone ? ${r.sav?'C’est la perte du SAV.':'Ça sert à calculer la marge.'}</p>
     ${pk?`<p class="stnote" style="margin:0">Pièce LCD Phone choisie : ${esc(pk.nom||'')} · ${eur(pk.prix)} HT. Ajoutez le prix des autres pièces.</p>`:''}
+    <label>Fournisseur de la pièce<select id="c-four">${['LCD Phone','Utopya','Autre'].map(n=>`<option${(fourOf(r)||'LCD Phone')===n?' selected':''}>${n}</option>`).join('')}</select></label>
     <label>Prix d’achat total HT (€)<input id="c-cost" inputmode="decimal" required placeholder="Ex. 27,50" value="${pk?String(pk.prix).replace('.',','):''}"></label>
     <p id="c-cerr" hidden style="margin:0;color:var(--bad);font-size:13px">Indiquez le prix d’achat (0 s’il n’y a pas de pièce).</p>
     <div class="ka"><button type="submit" class="yel">✓ Terminé, prévenir le client</button><button type="button" id="c-nopart">Pas de pièce (0 €)</button></div>
   </form>`;
-  const go=v=>{r.cost=Math.round(v*100)/100;stamp(r,'Prix d’achat des pièces : '+String(r.cost).replace('.',',')+' € HT');$('dlg').close();act(r,'finish')};
+  const go=v=>{r.cost=Math.round(v*100)/100;if(v>0){r.four=$('c-four').value}stamp(r,'Prix d’achat des pièces : '+String(r.cost).replace('.',',')+' € HT'+(v>0?' · '+r.four:''));$('dlg').close();act(r,'finish')};
   $('fcost').addEventListener('submit',e=>{e.preventDefault();const v=parseFloat(String($('c-cost').value).replace(',','.'));if(!(v>=0)){$('c-cerr').hidden=false;return}go(v)});
   $('c-nopart').addEventListener('click',()=>go(0));
   $('d-close').addEventListener('click',()=>$('dlg').close());
@@ -2141,7 +2166,7 @@ $('t-shop').addEventListener('change',async()=>{try{showTeam(await call('team',T
 $('s-save').addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();try{showTeam(await call('saveShop',TOKEN,TEAMSHOP,{nom:$('s-nom').value,adresse:$('s-adr').value,tel:$('s-tel').value,mail:$('s-mail').value,avis:$('s-avis').value,note:$('s-note').value}));setSync('✓ Infos de la boutique enregistrées')}catch(x){terr(x)}});
 $('ns-go').addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();const b=e.currentTarget;b.disabled=true;
   try{const t=await call('createShop',TOKEN,{nom:$('ns-nom').value,adresse:$('ns-adr').value,tel:$('ns-tel').value,mail:$('ns-mail').value,avis:$('ns-avis').value,gerant:$('ns-ger').value,pin:$('ns-pin').value.trim(),postes:readPostes($('ns-postes'))});postEd($('ns-postes'),[{nom:'Atelier réparation',kind:'repa'},{nom:'Commandes',kind:'commandes'}]);showTeam(t);['ns-nom','ns-adr','ns-tel','ns-mail','ns-avis','ns-ger','ns-pin'].forEach(i=>$(i).value='');setSync('✓ '+t.shop.nom+' créée : donnez le code à son gérant')}catch(x){terr(x)}b.disabled=false});
-function demoExtras(){{const nm=['Islem','Mokhtar','Islem','Mamadou','Islem','Mokhtar','Islem','Mokhtar','Mamadou','Islem'],T=Date.now(),t0=new Date().setHours(0,0,0,0),pool=items.filter(r=>r.step>=5).concat(items.filter(r=>r.step<5));pool.slice(0,10).forEach((r,i)=>{r.fin={at:i<6?Math.max(t0+60e3,T-i*25*60e3):T-(i-4)*864e5,by:nm[i]}})}const at=(i)=>items[i%items.length];const iph=['iPhone 13','iPhone 14 Pro','iPhone 12','iPhone 15','iPhone 13 Pro Max','iPhone 14'];let k=0;
+function demoExtras(){{/* v83 : démo de l’historique par IMEI (35 39 12 11 03 94 21 8 = aussi un téléphone du stock) */const R=items.filter(r=>r.step>=5&&!r.sav).slice(0,3);const im=['353912110394218','356728113045672','352099001761481'];R.forEach((r,i)=>{r.imei=im[i];r.fault=r.fault||'Écran';r.q=r.q||'perf';r.lcdPick={vid:'v'+i,nom:['Ecran iPhone 12 Soft OLED (aucun message)','Batterie iPhone 11 aucun pop-up','Ecran iPhone 14 Pro Soft OLED'][i],prix:[46.9,13.9,119][i]};r.four=['LCD Phone','Utopya','LCD Phone'][i]})}{const nm=['Islem','Mokhtar','Islem','Mamadou','Islem','Mokhtar','Islem','Mokhtar','Mamadou','Islem'],T=Date.now(),t0=new Date().setHours(0,0,0,0),pool=items.filter(r=>r.step>=5).concat(items.filter(r=>r.step<5));pool.slice(0,10).forEach((r,i)=>{r.fin={at:i<6?Math.max(t0+60e3,T-i*25*60e3):T-(i-4)*864e5,by:nm[i]}})}const at=(i)=>items[i%items.length];const iph=['iPhone 13','iPhone 14 Pro','iPhone 12','iPhone 15','iPhone 13 Pro Max','iPhone 14'];let k=0;
 const sav=items.filter(r=>r.sav&&r.step<5&&r.tech==='Atelier').slice(0,2);
 sav.forEach(r=>{r.step=1;r.ps=null;r.part=null;r.fault=null;r.hist.push(now2()+' · Diagnostic commencé')});
 const s2=items.filter(r=>r.sav&&r.step<5&&r.tech==='Atelier'&&!sav.includes(r))[0];
