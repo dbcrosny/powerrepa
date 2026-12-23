@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261224003917"</script>
+<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261224004613"</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2264%22%20fill%3D%22%230b0b0d%22%2F%3E%3Cg%20transform%3D%22translate(28%2028)%20scale(.78)%22%20fill%3D%22%23ffd60a%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M118%2044%20A84%2084%200%201%200%20174%20190%20L174%20212%20L222%20212%20L222%2044%20L174%2044%20L174%2066%20A84%2084%200%200%200%20118%2044%20Z%20M118%2086%20A42%2042%200%201%201%20118%20170%20A42%2042%200%201%201%20118%2086%20Z%22%2F%3E%3Crect%20x%3D%2291%22%20y%3D%22119%22%20width%3D%2254%22%20height%3D%2218%22%20rx%3D%229%22%20transform%3D%22rotate(-45%20118%20128)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('pr-theme2')||'light'}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
@@ -156,7 +156,7 @@ header h1{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.05;font-weight:8
 </style>
 <header>
   <div class="hrow"><h1 id="apph">Atélio Repa Client<span class="sig">by Anas</span><button type="button" id="appsw" class="appsw" aria-haspopup="menu" aria-expanded="false" aria-controls="appmenu" title="Autres applications Atélio"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h1><span class="hme"><span class="chip"><span id="shopname">DBC Rosny 2</span><span class="dt"> · <span id="today"></span></span></span><span class="chip"><span id="whoami"></span><button id="b-out" class="lnk bout">⎋ Se déconnecter</button></span><button id="t-b2b" class="b2b" hidden title="Tout ce que Rosny fait pour les autres boutiques">🤝 Rosny B2B<span class="mbadge" id="m-badge2" hidden></span></button><button id="t-gear" class="gear" aria-label="Menu" title="Menu" aria-haspopup="menu" aria-expanded="false" aria-controls="gmenu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></span></div>
-  <div class="seg" id="who" aria-label="Voir l’écran de"></div>
+  <div class="whow" id="whow"><button type="button" id="whob" class="whob" aria-haspopup="true" aria-expanded="false" title="Voir l’écran d’un poste"><span class="whoi" aria-hidden="true">👁</span><span id="whol">Tout</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="seg" id="who" role="menu" aria-label="Voir l’écran de"></div></div>
   <div class="tabs"><button id="t-board" aria-pressed="true">Tableau</button><button id="t-parts" aria-pressed="false">Pièces</button><button id="t-micro" aria-pressed="false" hidden>Micro-soudure<span class="mbadge" id="m-badge" hidden></span></button><button id="t-set" aria-pressed="false">Réglages</button></div>
   <p class="sample"><span id="sync">Connexion…</span></p>
 </header>
@@ -994,7 +994,7 @@ const nextTxt=r=>action(r)[0][1].replace(/[⚡✓]/g,'').trim().toLowerCase();
 const scope=()=>S.items.filter(r=>S.me==='all'||S.me===BUYER||r.tech===postOf(S.me));
 let showAll={};
 
-function renderWho(){$('who').hidden=ROLE!=='Gérant';const cmd=SPOSTES.find(p=>p.kind==='commandes');$('who').innerHTML=[['all','Tout'],...TECHS.map(t=>[t.n,t.label]),...(cmd?[[BUYER,cmd.nom]]:[])].map(([k,l])=>`<button data-who="${k}" aria-pressed="${S.me===k}">${l}</button>`).join('')}
+function renderWho(){setTimeout(()=>{if(window.whoLbl)window.whoLbl()},0);$('who').hidden=ROLE!=='Gérant';const cmd=SPOSTES.find(p=>p.kind==='commandes');$('who').innerHTML=[['all','Tout'],...TECHS.map(t=>[t.n,t.label]),...(cmd?[[BUYER,cmd.nom]]:[])].map(([k,l])=>`<button data-who="${k}" aria-pressed="${S.me===k}">${l}</button>`).join('')}
 
 function renderFirst(){return;
   const open=scope().filter(r=>r.step<5).sort((a,b)=>prio(a)-prio(b));const r=open[0];
@@ -1544,7 +1544,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('hm-gm')&&!$('hm-
 function homeGo(id){if(id==='test'){window.open('http://localhost:8790/','atelio-test');return}if($('hm-adm')&&!$('hm-adm').hidden)hAdmClose();try{sessionStorage.setItem('pr-home','1')}catch(e){}const go=()=>{$('home').hidden=true;document.body.classList.remove('at-home');S.view=id==='stock'?'stock':(S.view==='stock'||S.view==='home'?'board':S.view);refresh();scrollTo(0,0)};appFx(id==='stock'?'stock':'repa',go)}
 /* v110 : lien ?app=home|repa|stock (menu d’Atélio Test) : ouvre directement le bon écran */
 const PR_APPWANT=(()=>{try{const u=new URL(location.href),w=u.searchParams.get('app');if(w){u.searchParams.delete('app');history.replaceState(null,'',u.pathname+u.search+u.hash)}return /^(home|repa|stock)$/.test(w||'')?w:''}catch(e){return ''}})();let PR_APPDONE=false;
-function homeFirst(){if(PR_APPWANT&&!PR_APPDONE){PR_APPDONE=true;if(PR_APPWANT==='home')return homeShow();return homeGo(PR_APPWANT)}let done=null;try{done=sessionStorage.getItem('pr-home')}catch(e){}if(!done)homeShow()}
+function homeFirst(){if(PR_APPWANT&&!PR_APPDONE){PR_APPDONE=true;if(PR_APPWANT==='home')return homeShow();return void setTimeout(()=>homeGo(PR_APPWANT),60)}let done=null;try{done=sessionStorage.getItem('pr-home')}catch(e){}if(!done)homeShow()}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-home]');if(!a)return;if(a.classList.contains('soon')){const s=a.querySelector('small');s.textContent='⏳ En préparation, pas encore disponible';return}homeGo(a.dataset.home)});
 function appFx(to,mid){const fx=$('appfx');if(!fx||matchMedia('(prefers-reduced-motion: reduce)').matches){mid();return}
   fx.className='appfx '+to;fx.innerHTML='<div class="afx-in"><div class="afx-ic">'+(to==='stock'?'📱':'🔧')+'</div><div class="afx-t">Atélio <b>'+(to==='stock'?'Repa Stock':'Repa Client')+'</b></div><div class="afx-s">by Anas</div></div>';
@@ -2978,6 +2978,50 @@ html[data-theme=light] .stseg button[aria-selected=true]{background:#fff!importa
 html[data-theme=light] .cli{background:rgba(175,82,222,.12)!important;color:#8e3fd0!important}html[data-theme=light] .k .why{color:#c4141c!important;background:rgba(255,59,48,.1)!important}
 
 @media (prefers-reduced-motion:reduce){.k,.hm-app,.lcard,dialog[open],.lhead .lmark .vis{animation:none!important}.k:hover,.hm-app:hover{transform:none!important}}
+</style>
+<script>/* v111 : « Écran de » rangé dans un menu (demande d’Anas : barre du haut plus claire) */
+function whoLbl(){const w=document.getElementById('who'),b=document.getElementById('whow');if(!w||!b)return;b.hidden=w.hidden;const on=w.querySelector('[aria-pressed=true]');document.getElementById('whol').textContent=on?(on.dataset.who==='all'?'Tout voir':on.textContent):'Tout voir'}
+document.addEventListener('click',e=>{const ww=document.getElementById('whow');if(!ww)return;const bt=e.target.closest('#whob');if(bt){const o=!ww.classList.contains('open');ww.classList.toggle('open',o);bt.setAttribute('aria-expanded',o);return}if(e.target.closest('#who [data-who]')||!e.target.closest('#whow')){ww.classList.remove('open');document.getElementById('whob').setAttribute('aria-expanded',false);setTimeout(whoLbl,0)}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const ww=document.getElementById('whow');if(ww)ww.classList.remove('open')}});
+</script>
+<style id="barre-haut-v111">
+/* menu « Écran » */
+.whow{position:relative;display:inline-flex}.whow[hidden]{display:none!important}
+.whob{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;border-radius:999px!important;background:var(--fill2)!important;color:var(--pt)!important;font-size:13.5px!important;font-weight:600}
+.whob .whoi{font-size:14px;opacity:.85}.whob svg{opacity:.6;transition:transform .2s}.whow.open .whob svg{transform:rotate(180deg)}.whow.open .whob{box-shadow:0 0 0 2px color-mix(in srgb,var(--py) 45%,transparent)}
+#who{position:absolute!important;top:calc(100% + 8px);right:0;z-index:40;display:none!important;flex-direction:column;gap:2px!important;margin:0!important;min-width:210px;padding:6px!important;border-radius:16px!important;background:#1c1c1e!important;border:1px solid var(--hair);box-shadow:0 20px 50px rgba(0,0,0,.6);grid-auto-flow:row!important}
+.whow.open #who{display:flex!important;animation:v9pop .2s var(--ease) both}
+header .whow #who:not([hidden]){display:none!important;width:auto!important;overflow:visible!important;flex-wrap:nowrap!important}
+header .whow.open #who:not([hidden]){display:flex!important}
+body.app-stock .whow,body.v-stats .whow,body.v-pstock .whow{display:none!important}
+#who button{text-align:left;justify-content:flex-start;min-height:40px!important;padding:0 12px!important;border-radius:10px!important;background:none!important;color:var(--pt)!important;font-weight:500!important;box-shadow:none!important;font-size:14px!important;display:flex;align-items:center}
+#who button:hover{background:var(--fill2)!important}
+#who button[aria-pressed=true]{color:var(--py)!important;font-weight:700!important}#who button[aria-pressed=true]::after{content:"✓";margin-left:auto}
+#who::before{content:"Voir l’écran de";display:block;font-size:11.5px;font-weight:600;color:var(--pm);text-transform:uppercase;letter-spacing:.06em;padding:6px 12px 4px}
+html[data-theme=light] #who{background:#fff!important;border-color:rgba(0,0,0,.08);box-shadow:0 20px 50px rgba(0,0,0,.18)}
+/* ordinateur : tout sur une ligne : titre · onglets · écran · boutique · menu */
+@media(min-width:701px){
+ header{display:grid!important;grid-template-columns:auto 1fr auto auto;grid-template-areas:"t n w m" "s s s s";align-items:center;column-gap:18px;row-gap:0;padding:10px max(2.5vw,18px)!important}
+ header .hrow{display:contents!important}
+ header #apph{grid-area:t;margin:0!important}
+ header .hme{grid-area:m;flex-wrap:nowrap!important}
+ header .whow{grid-area:w}
+ header .tabs{grid-area:n;justify-self:center;margin:0!important;display:inline-flex!important;gap:4px!important;padding:4px!important;border-radius:14px!important;background:var(--fill2)!important;flex-wrap:nowrap!important}
+ header .tabs button{display:inline-flex;align-items:center;gap:8px;min-height:38px!important;padding:0 18px!important;border-radius:11px!important;font-size:14.5px!important;font-weight:600!important;color:var(--pm)!important;background:none!important;white-space:nowrap}
+ header .tabs button:hover{color:var(--pt)!important}
+ header .tabs button[aria-pressed=true]{background:var(--pc)!important;color:var(--pt)!important;box-shadow:0 2px 10px rgba(0,0,0,.4),0 0 0 .5px rgba(255,255,255,.07)!important}
+ #t-board::before{content:"▦";font-size:15px;color:var(--py)}#t-parts::before{content:"📦";font-size:14px}#t-set::before{content:"⚙️";font-size:13px}
+ header .tabs button[aria-pressed=false]::before{filter:grayscale(1);opacity:.7}
+ header .sample{grid-area:s;margin:6px 0 0!important}
+ header .hme .chip{background:none!important;padding:0 4px!important;color:var(--pm)!important}
+ header .hme .chip .dt{display:none}
+ html[data-theme=light] header .tabs button[aria-pressed=true]{background:#fff!important;box-shadow:0 1px 4px rgba(0,0,0,.12)!important}
+}
+@media(min-width:701px) and (max-width:1050px){header{grid-template-columns:auto 1fr auto;grid-template-areas:"t w m" "n n n" "s s s";row-gap:10px}header .tabs{justify-self:start}}
+/* téléphone : le menu « Écran » remplace la rangée de boutons */
+@media(max-width:700px){.whow{margin-top:8px}#who{left:0;right:auto}}
+/* bandeau démo discret */
+.sample #sync{display:inline-block}
 </style>
 </body>
 </html>
