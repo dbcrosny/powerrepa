@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223134104"</script>
+<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223134733"</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('pr-theme2')||'light'}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -269,7 +269,7 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
   </div>
   <div id="st-pcs" hidden>
     <section class="stbox"><h3>Ajouter des pièces au stock</h3>
-      <div class="spways"><label class="spway">🧾<b>Facture</b><small>photo ou PDF</small><input type="file" id="sp-fact" accept="image/*,application/pdf" hidden></label><button type="button" class="spway" data-spway="lcd" id="sp-lcdb">📦<b>Commande LCD Phone</b><small>reçue</small></button><button type="button" class="spway" data-spway="scan">🏷️<b>Scanner</b><small>une boîte</small></button><button type="button" class="spway" data-spway="man">✍️<b>À la main</b><small>une pièce</small></button></div>
+      <div class="spways"><label class="spway">🧾<b>Facture</b><small>photo, capture ou PDF</small><input type="file" id="sp-fact" accept="image/*,application/pdf" hidden></label><button type="button" class="spway" data-spway="lcd" id="sp-lcdb">📦<b>Commande LCD Phone</b><small>reçue</small></button><button type="button" class="spway" data-spway="scan">🏷️<b>Scanner</b><small>une boîte</small></button><button type="button" class="spway" data-spway="man">✍️<b>À la main</b><small>une pièce</small></button></div>
       <div id="sp-add"></div></section>
     <section class="stbox"><h3>Pièces en stock</h3><input type="search" id="sp-q" placeholder="🔍 Pièce, référence, fournisseur" aria-label="Rechercher une pièce"><div id="sp-list"></div></section>
   </div>
@@ -286,6 +286,10 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
     <section class="stbox"><h3>📋 Inventaire</h3><p class="stnote" style="margin:0 0 10px">Un comptage commencé reste gardé sur ce téléphone jusqu’à ce qu’il soit validé ou abandonné.</p><button type="button" class="stdel" id="sts-invclr">Effacer le comptage en cours sur ce téléphone</button></section>
     <p class="credit" style="text-align:center;color:var(--pm);font-size:12px">Power Stock · créé par Anas</p>
   </div>
+</div></main>
+<main id="v-pstock" style="display:none"><div class="in">
+  <div class="mtop"><div><h2>🧩 Stock de pièces</h2><p>Prenez la facture en photo, ou mettez une capture d’écran / un PDF : Power Repa trouve chaque pièce, sa quantité et son prix d’achat. Vous vérifiez, puis vous enregistrez.</p></div></div>
+  <div id="pst-host"></div>
 </div></main>
 <main id="v-stats" style="display:none"><div class="in">
   <div class="mtop"><div><h2>📊 Stats</h2><p id="sts-sub">Réparations de la boutique</p></div></div>
@@ -1015,9 +1019,9 @@ function renderParts(){
       ${acts}</article>`}).join(''):'<p class="empty">Rien ici pour le moment.</p>';
 }
 function render(){try{mailWarn()}catch(e){}
-  if((S.view==='set'||S.view==='stats')&&S.me!=='all')S.view='board';
+  if((S.view==='set'||S.view==='stats'||S.view==='pstock')&&S.me!=='all')S.view='board';
   renderWho();if(S.me===BUYER)S.view='parts';$('t-board').style.display=S.me===BUYER?'none':'';$('b-new').style.display=S.me===BUYER?'none':'';$('p-who').textContent=S.me===BUYER?'Commandes'+(ME_NAME?' · '+ME_NAME:'')+' · toutes les réparations':'Tableau pièces';
-  $('t-board').setAttribute('aria-pressed',S.view==='board');$('t-parts').setAttribute('aria-pressed',S.view==='parts');$('t-set').setAttribute('aria-pressed',S.view==='set');$('t-gear').setAttribute('aria-pressed',S.view==='set'||S.view==='stats'||(S.view==='stock'&&(STK.tab==='set'||STK.tab==='stats')));$('v-set').style.display=S.view==='set'?'block':'none';$('v-stats').style.display=S.view==='stats'?'block':'none';document.body.classList.toggle('v-stats',S.view==='stats');if(S.view==='stats'){$('b-new').style.display='none';stsDraw()}$('t-set').style.display=S.me==='all'?'':'none';$('t-gear').style.display=S.me==='all'?'':'none';
+  $('t-board').setAttribute('aria-pressed',S.view==='board');$('t-parts').setAttribute('aria-pressed',S.view==='parts');$('t-set').setAttribute('aria-pressed',S.view==='set');$('t-gear').setAttribute('aria-pressed',S.view==='set'||S.view==='stats'||S.view==='pstock'||(S.view==='stock'&&(STK.tab==='set'||STK.tab==='stats')));$('v-set').style.display=S.view==='set'?'block':'none';$('v-stats').style.display=S.view==='stats'?'block':'none';$('v-pstock').style.display=S.view==='pstock'?'block':'none';document.body.classList.toggle('v-pstock',S.view==='pstock');if(S.view==='pstock'){$('b-new').style.display='none';pstInit()}document.body.classList.toggle('v-stats',S.view==='stats');if(S.view==='stats'){$('b-new').style.display='none';stsDraw()}$('t-set').style.display=S.me==='all'?'':'none';$('t-gear').style.display=S.me==='all'?'':'none';
   if(S.view==='micro'&&(!microOk()||S.me===BUYER))S.view='board';const b2b=microOk()&&(DEMO||SHOPID==='rosny');$('t-micro').hidden=!microOk()||S.me===BUYER;$('t-micro').firstChild.nodeValue=b2b?(matchMedia('(max-width:700px)').matches?'Rosny B2B':'🤝 Rosny B2B'):'Prestataire';$('t-b2b').hidden=true;/* v52 (choix d’Anas) : Rosny B2B est un onglet à côté de Pièces */$('t-b2b').setAttribute('aria-pressed',S.view==='micro');$('t-micro').setAttribute('aria-pressed',S.view==='micro');$('v-micro').style.display=S.view==='micro'?'block':'none';if(S.view==='micro')$('b-new').style.display='none';
   $('v-board').style.display=S.view==='board'?'block':'none';$('v-parts').style.display=S.view==='parts'?'block':'none';$('v-stock').style.display=S.view==='stock'?'block':'none';{const st=S.view==='stock',h=$('apph');document.body.classList.toggle('app-stock',st);if(h&&h.firstChild&&h.firstChild.nodeType===3)h.firstChild.nodeValue=st?'Power Stock':'Power Repa';try{document.title=(st?'Power Stock':'Power Repa')+(typeof SHOP!=='undefined'&&SHOP?' · '+SHOP:'')}catch(e){}}if(S.view==='stock')stInit();if(S.view==='stock')$('b-new').style.display='none';document.querySelectorAll('#appmenu .appit[data-app="repa"],#appmenu .appit[data-app="stock"]').forEach(x=>{const on=x.dataset.app===(S.view==='stock'?'stock':'repa');x.classList.toggle('on',on);x.querySelector('.appst').textContent=on?'✓':''});
   renderFirst();renderTeam();renderRank();renderBoard();renderParts();renderMicro();
@@ -1801,7 +1805,7 @@ const spApi=async(fn,...a)=>{if(!DEMO)return call(fn,TOKEN,...a);const D=spDemo(
   if(fn==='lcdOrderIn'){return spApi('partsAdd',[{ref:'LCD-IP13-INC',nom:'Ecran iPhone 13 In-Cell RJ',four:'LCD Phone',qte:2,prix:27.5},{ref:'BAT-IP14',nom:'Batterie iPhone 14 aucun pop-up',four:'LCD Phone',qte:3,prix:16.4}],'Commande LCD Phone C-1290')}
   if(fn==='invoiceRead')return {four:'Utopya',texte:'',lignes:[{ref:'UT-4471',nom:'Vitre arrière iPhone 12 Noir',qte:5,prix:8.5},{ref:'UT-5102',nom:'Ecran iPad 9 Vitre tactile',qte:2,prix:11.9},{ref:'',nom:'Nappe Face ID iPhone X',qte:1,prix:9}]};
   if(fn==='lcdCode')return stDemoCode(a[0])};
-function stTab(t){STK.tab=t;if(t==='set')stSetDraw();if(t==='stats')stStats();['tel','pcs','inv','stats','set'].forEach(k=>{const v=$('st-'+k);if(v)v.hidden=k!==t});document.querySelectorAll('[data-sttab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sttab===t)));
+function stTab(t){{const n=$('st-pcs'),iv=$('st-inv');if(n&&iv&&n.parentNode!==iv.parentNode)iv.parentNode.insertBefore(n,iv)}STK.tab=t;if(t==='set')stSetDraw();if(t==='stats')stStats();['tel','pcs','inv','stats','set'].forEach(k=>{const v=$('st-'+k);if(v)v.hidden=k!==t});document.querySelectorAll('[data-sttab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sttab===t)));
   if(t!=='tel'){if(!SP.loaded&&!SP.loading)spLoad();else spDraw()}if(t==='inv')invDraw()}
 function stSetDraw(){const mgr=ME_POSTE==='gerant'||DEMO;$('sts-me').innerHTML=`<span>${esc(ME_NAME||'Démo')}<small>${esc(ROLE||'')} · ${esc(SHOP||'')}</small></span><b></b>`;
   setTheme(document.documentElement.dataset.theme||'light');$('sts-mgr').hidden=!mgr;
@@ -1839,6 +1843,13 @@ function stStats(){const box=$('st-stats');if(!box)return;if(!STK.loaded){box.in
     <section class="stbox"><h3>🕘 Dernières pièces posées</h3>${last.length?last.map(o=>`<button type="button" class="strow" data-stopen="${esc(o.p.imei)}"><span><b>${stIc(o.x.f)} ${esc(o.x.nom)}</b><small>${esc(short(o.p.model))} · ···${esc(String(o.p.imei).slice(-4))} · ${stDate(o.x.at)}${o.x.by?' · '+esc(o.x.by):''}</small></span><span class="strv"><b>${eur(o.x.prix)}</b></span></button>`).join(''):'<p class="stnote">Rien sur cette période.</p>'}</section>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-stks]');if(b){STKS=b.dataset.stks;stStats();return}
   const o=e.target.closest('#st-stats [data-stopen]');if(o){e.stopImmediatePropagation();stTab('tel');stOpen(o.dataset.stopen)}},true);
+/* v80 (demande d’Anas) : le stock de pièces est aussi dans Power Repa (menu 3 barres → 🧩 Stock de pièces). On y déplace le panneau
+   « Pièces » de Power Stock (#st-pcs) : mêmes données, même lecture de facture (invoiceRead, Google). Il revient dans Power Stock à l’ouverture d’un onglet. */
+function pstInit(){if(!TOKEN&&!DEMO)return;const n=$('st-pcs'),h=$('pst-host');if(n&&h&&n.parentNode!==h)h.appendChild(n);if(n)n.hidden=false;
+  if(SP.tok!==TOKEN){SP.tok=TOKEN;SP.items=[];SP.loaded=false;SP.add=null}if(!SP.loaded&&!SP.loading)spLoad();else spDraw()}
+// capture d’écran collée (Cmd+V / Ctrl+V) = facture
+document.addEventListener('paste',e=>{if(!(S.view==='pstock'||(S.view==='stock'&&STK.tab==='pcs')))return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;
+  const f=[...((e.clipboardData&&e.clipboardData.files)||[])].find(x=>/^image\/|pdf/.test(x.type));if(f){e.preventDefault();spFact(f)}});
 function spLoad(){SP.loading=true;spDraw();spApi('partsList').then(x=>{SP.items=x.items||[];SP.loaded=true}).catch(e=>{SP.err=spErr(e);if(String(e).includes('SESSION'))relog()}).finally(()=>{SP.loading=false;spDraw();if(STK.tab==='inv')invDraw()})}
 function spKeep(list){for(const x of list){const i=SP.items.findIndex(p=>p.id===x.id);if(i>=0)SP.items[i]=x;else SP.items.push(x)}SP.items.sort((a,b)=>String(a.nom).localeCompare(String(b.nom),'fr'))}
 function spFind(code){const c=spN(code);return c?SP.items.find(p=>spN(p.ref)===c||spN(p.ean)===c):null}
@@ -2417,7 +2428,7 @@ $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0
 })();
 </script>
 <div id="appfx" class="appfx" hidden aria-hidden="true"></div>
-<div id="gmenu" class="appmenu gmenu" role="menu" hidden aria-label="Menu"><button type="button" role="menuitem" class="appit" data-gm="stats">📊 Stats</button><button type="button" role="menuitem" class="appit" data-gm="set">⚙️ Réglages</button></div>
+<div id="gmenu" class="appmenu gmenu" role="menu" hidden aria-label="Menu"><button type="button" role="menuitem" class="appit" data-gm="stats">📊 Stats</button><button type="button" role="menuitem" class="appit" data-gm="pstock">🧩 Stock de pièces</button><button type="button" role="menuitem" class="appit" data-gm="set">⚙️ Réglages</button></div>
 <div id="appmenu" class="appmenu" role="menu" hidden aria-label="Applications Power">
   <div class="apphd">Applications</div>
   <button type="button" role="menuitem" class="appit on" data-app="repa"><span class="appic">🔧</span><span><b>Power Repa</b><small>Suivi des réparations</small></span><span class="appst">✓</span></button>
@@ -2443,7 +2454,7 @@ $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0
 .appst{font-size:16px}
 /* v72 : Power Stock = une autre application (couleur bleu électrique, plus d’onglets Power Repa) */
 body.app-stock{--py:#3ee0ff}
-body.app-stock #t-gear{display:flex!important}
+body.app-stock #t-gear{display:flex!important}body.app-stock #gmenu [data-gm=pstock]{display:none}
 body.app-stock header .tabs,body.app-stock #who,body.app-stock #b-new,body.app-stock #mailwarn{display:none!important}
 body.app-stock header{box-shadow:inset 0 3px 0 #3ee0ff}
 body.app-stock #apph .appsw{background:#3ee0ff22!important;color:#3ee0ff!important}
@@ -2499,7 +2510,7 @@ body.app-stock main#v-stock{padding-bottom:40px}
 .invc.done>span b::after{content:' ✓';color:var(--py)}.invc .dif{font-size:12px;font-weight:700}.dif.m{color:var(--bad)}.dif.p{color:var(--py)}
 .invmodes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
 .stbox .ka{display:flex;gap:8px;flex-wrap:wrap}.stbox .ka button{flex:1 1 auto}
-body.v-stats #who{display:none!important}.gmenu{position:fixed;min-width:190px}.gmenu .appit.on{color:var(--py)}
+body.v-stats #who,body.v-pstock #who{display:none!important}.gmenu{position:fixed;min-width:190px}.gmenu .appit.on{color:var(--py)}
 .sts4{grid-template-columns:repeat(4,1fr)}.sts4 button[aria-pressed=true]{background:var(--pc);color:var(--pt);box-shadow:0 1px 4px rgba(0,0,0,.25),inset 0 -2px 0 var(--py)}.sts4 button{font-size:13px}
 .stsk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 12px}.stsk>div{background:var(--pc);border:1px solid var(--pl);border-radius:16px;padding:14px;display:grid;gap:4px;align-content:start}
 .stsk small{color:var(--pm);font-size:12px}.stsk b{font-size:26px;letter-spacing:-.02em}.stsk .up{color:var(--ok);font-weight:700}.stsk .down{color:var(--bad);font-weight:700}
