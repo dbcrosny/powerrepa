@@ -259,26 +259,13 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
   <div id="m-presta"></div><div id="m-list"></div>
 </div></main>
 <main id="v-stock" style="display:none"><div class="in">
-  <div class="mtop"><div><h2>📱 Power Stock <span class="stsoon">En construction</span></h2><p>Le vrai prix de revient des téléphones du stock : prix d’achat + pièces posées.</p></div></div>
-  <div class="stk3"><div><b>—</b><small>Téléphones en stock</small></div><div><b>—</b><small>Pièces posées</small></div><div><b>—</b><small>Coût des pièces</small></div></div>
-  <div class="stbtn"><button type="button" class="yel" disabled>⬇ Importer le stock PowerCount</button><button type="button" disabled>📷 Ajouter une pièce à un téléphone</button></div>
-  <section class="stbox"><h3>Comment ça va marcher</h3><ol class="ststeps">
-    <li><b>Les téléphones arrivent tout seuls</b><span>Le stock de la boutique est repris de PowerCount : modèle, IMEI, prix d’achat.</span></li>
-    <li><b>Le vendeur répare un téléphone du stock</b><span>Il scanne l’IMEI, puis prend en photo l’étiquette de la boîte de la pièce (écran In-Cell, batterie Performance…).</span></li>
-    <li><b>Power Repa trouve le prix de la pièce</b><span>Il lit l’étiquette et cherche le prix chez LCD Phone. S’il n’est pas sûr, le vendeur choisit la bonne pièce dans la liste.</span></li>
-    <li><b>Le prix de revient se met à jour</b><span>Prix d’achat + toutes les pièces posées, avec la photo et la date de chaque pièce.</span></li>
-  </ol></section>
-  <section class="stbox"><h3>Exemple de fiche téléphone</h3>
-    <div class="stcard"><div class="sthd"><b>iPhone 13 · 128 Go · Minuit</b><small>IMEI ··· 4821 · en stock depuis le 12/12</small></div>
-      <div class="stl"><span>Prix d’achat</span><span>180,00 €</span></div>
-      <div class="stl"><span>🧩 Écran In-Cell · 15/12 · 📷</span><span>+ 42,00 €</span></div>
-      <div class="stl"><span>🔋 Batterie Performance · 15/12 · 📷</span><span>+ 18,00 €</span></div>
-      <div class="stl sttot"><span>Prix de revient</span><span>240,00 €</span></div></div>
-    <p class="stnote">Exemple fictif, pour voir à quoi ça ressemblera.</p></section>
-  <section class="stbox"><h3>Ce qu’il manque pour démarrer</h3><ul class="sttodo">
-    <li>📸 Une photo de l’étiquette d’une boîte de pièce LCD Phone (écran et batterie)</li>
-    <li>🔗 Le lien « Mon accès IA » de PowerCount dans les Réglages, pour importer le stock</li>
-  </ul></section>
+  <div class="mtop"><div><h2>📱 Power Stock</h2><p>Le vrai prix de revient des téléphones du stock : prix d’achat + pièces posées.</p></div></div>
+  <div class="stk3" id="st-k"></div>
+  <section class="stbox"><h3>1. Scanner le téléphone réparé</h3>
+    <div class="codebox"><span class="scrow"><input id="st-imei" inputmode="numeric" autocomplete="off" placeholder="IMEI (15 chiffres)" aria-label="IMEI du téléphone"><button type="button" class="scanb" data-scan="st-imei" aria-label="Scanner l’IMEI avec la caméra">📷 Scanner</button></span></div>
+    <button type="button" class="yel stgo" id="st-go">Ouvrir ce téléphone</button><p class="stnote" id="st-msg" aria-live="polite"></p></section>
+  <div id="st-cur"></div>
+  <section class="stbox"><h3>Téléphones suivis</h3><input type="search" id="st-q2" placeholder="🔍 IMEI ou modèle" aria-label="Rechercher un téléphone"><div id="st-list"></div></section>
 </div></main>
 <main id="v-set"><div class="in">
   <section class="box" aria-labelledby="th-t">
@@ -1007,7 +994,7 @@ function render(){try{mailWarn()}catch(e){}
   renderWho();if(S.me===BUYER)S.view='parts';$('t-board').style.display=S.me===BUYER?'none':'';$('b-new').style.display=S.me===BUYER?'none':'';$('p-who').textContent=S.me===BUYER?'Commandes'+(ME_NAME?' · '+ME_NAME:'')+' · toutes les réparations':'Tableau pièces';
   $('t-board').setAttribute('aria-pressed',S.view==='board');$('t-parts').setAttribute('aria-pressed',S.view==='parts');$('t-set').setAttribute('aria-pressed',S.view==='set');$('t-gear').setAttribute('aria-pressed',S.view==='set');$('v-set').style.display=S.view==='set'?'block':'none';$('t-set').style.display=S.me==='all'?'':'none';$('t-gear').style.display=S.me==='all'?'':'none';
   if(S.view==='micro'&&(!microOk()||S.me===BUYER))S.view='board';const b2b=microOk()&&(DEMO||SHOPID==='rosny');$('t-micro').hidden=!microOk()||S.me===BUYER;$('t-micro').firstChild.nodeValue=b2b?(matchMedia('(max-width:700px)').matches?'Rosny B2B':'🤝 Rosny B2B'):'Prestataire';$('t-b2b').hidden=true;/* v52 (choix d’Anas) : Rosny B2B est un onglet à côté de Pièces */$('t-b2b').setAttribute('aria-pressed',S.view==='micro');$('t-micro').setAttribute('aria-pressed',S.view==='micro');$('v-micro').style.display=S.view==='micro'?'block':'none';if(S.view==='micro')$('b-new').style.display='none';
-  $('v-board').style.display=S.view==='board'?'block':'none';$('v-parts').style.display=S.view==='parts'?'block':'none';$('v-stock').style.display=S.view==='stock'?'block':'none';if(S.view==='stock')$('b-new').style.display='none';document.querySelectorAll('#appmenu .appit[data-app="repa"],#appmenu .appit[data-app="stock"]').forEach(x=>{const on=x.dataset.app===(S.view==='stock'?'stock':'repa');x.classList.toggle('on',on);x.querySelector('.appst').textContent=on?'✓':''});
+  $('v-board').style.display=S.view==='board'?'block':'none';$('v-parts').style.display=S.view==='parts'?'block':'none';$('v-stock').style.display=S.view==='stock'?'block':'none';if(S.view==='stock')stInit();if(S.view==='stock')$('b-new').style.display='none';document.querySelectorAll('#appmenu .appit[data-app="repa"],#appmenu .appit[data-app="stock"]').forEach(x=>{const on=x.dataset.app===(S.view==='stock'?'stock':'repa');x.classList.toggle('on',on);x.querySelector('.appst').textContent=on?'✓':''});
   renderFirst();renderTeam();renderRank();renderBoard();renderParts();renderMicro();
 }
 
@@ -1527,6 +1514,111 @@ function save(){
   if(!TOKEN)return;
   for(const r of S.items){const j=JSON.stringify(r);if(last[r.id]===j)continue;last[r.id]=j;pendSave.add(r.id);
     call('saveRepair',TOKEN,j).then(()=>{pendSave.delete(r.id);setSync('✓ Enregistré')}).catch(err=>{pendSave.delete(r.id);delete last[r.id];setSync('⚠ Échec de l’enregistrement, réessayez',true);if(String(err).includes('SESSION'))relog()})}}
+/* ===== Power Stock (v70, demande d’Anas le 23/12/2026) =====
+   Le réparateur scanne l’IMEI d’un téléphone du stock, prend en photo la pièce qu’il a posée, choisit la pièce
+   (liste LCD Phone avec les vrais prix HT chez Rosny, sinon prix tapé) : le prix s’ajoute au prix d’achat.
+   Prix d’achat lu dans PowerCount (lecture seule) ou tapé à la main au premier ajout. */
+const STK={items:[],loaded:false,loading:false,cur:null,info:null,photo:null,busy:false,demo:{}};
+const STF=[['Écran','🧩'],['Batterie','🔋'],['Vitre arrière','🪟'],['Connecteur de charge','🔌'],['Caméra','📷'],['Caméra avant','🤳'],['Haut-parleur','🔊'],['Châssis complet','📱'],['Autre','🔧']];
+const stIc=f=>(STF.find(x=>x[0]===f)||['','🔧'])[1];
+const eur=n=>n==null?'—':(+n).toFixed(2).replace('.',',')+' €';
+const stImei=v=>String(v||'').replace(/[\s.-]/g,'');
+const stDate=t=>t?new Date(t).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'}):'';
+function stDemoShow(imei){const p=STK.demo[imei];if(p)return {known:true,p:JSON.parse(JSON.stringify(p))};
+  return {known:false,pcSet:true,p:{imei,model:'Apple iPhone 13 128GB',lcdm:'iPhone 13',couleur:'Minuit',achat:220,src:'pc',pc:{boutique:'DBC Rosny2',grade:'très bon'},parts:[],h:[],cout:0,revient:220}}}
+function stCalc(p){p.cout=Math.round(p.parts.reduce((a,x)=>a+(+x.prix||0),0)*100)/100;p.revient=p.achat==null?null:Math.round((p.achat+p.cout)*100)/100;return p}
+const stApi=async(fn,...a)=>{if(!DEMO)return call(fn,TOKEN,...a);
+  if(fn==='stockList')return {items:Object.values(STK.demo).sort((a,b)=>b.maj-a.maj),pcSet:true};
+  if(fn==='stockShow')return stDemoShow(a[0]);
+  if(fn==='stockAddPart'){const [imei,base,part]=a;let p=STK.demo[imei]||Object.assign({},base,{imei,parts:[],h:[]});if(p.achat==null)throw new Error('Indiquez le prix d’achat du téléphone.');
+    p.parts.push(Object.assign({id:'k'+Date.now(),at:Date.now(),by:ME_NAME||'Démo'},part));p.maj=Date.now();STK.demo[imei]=stCalc(p);return JSON.parse(JSON.stringify(p))}
+  if(fn==='stockDelPart'){const p=STK.demo[a[0]];p.parts=p.parts.filter(x=>x.id!==a[1]);p.maj=Date.now();return JSON.parse(JSON.stringify(stCalc(p)))}
+  if(fn==='stockSetAchat'){const p=STK.demo[a[0]];p.achat=+a[1];return JSON.parse(JSON.stringify(stCalc(p)))}};
+function stInit(){if(!STK.loaded&&!STK.loading)stLoad();stDraw()}
+function stLoad(){STK.loading=true;stApi('stockList').then(x=>{STK.items=x.items||[];STK.pcSet=x.pcSet;STK.loaded=true}).catch(e=>{$('st-msg').textContent='⚠ '+String(e.message||e).replace(/^Error: /,'');if(String(e).includes('SESSION'))relog()}).finally(()=>{STK.loading=false;stDraw()})}
+function stKeep(p){const i=STK.items.findIndex(x=>x.imei===p.imei);if(i>=0)STK.items.splice(i,1);if(p.parts&&p.parts.length)STK.items.unshift(p)}
+async function stOpen(imei){imei=stImei(imei);const m=$('st-msg');if(!/^[A-Za-z0-9]{8,20}$/.test(imei)){m.textContent='⚠ IMEI invalide : 15 chiffres (ou numéro de série).';return}
+  m.textContent='Recherche du téléphone'+(DEMO?'':' dans PowerCount')+'…';STK.cur=null;STK.photo=null;stCard();
+  try{const x=await stApi('stockShow',imei);STK.cur=x.p;STK.info=x;m.textContent='';stCard();setTimeout(()=>{const c=$('st-cur');c&&c.scrollIntoView({behavior:'smooth',block:'start'})},50)}
+  catch(e){m.textContent='⚠ '+String(e.message||e).replace(/^Error: /,'');if(String(e).includes('SESSION'))relog()}}
+const stCanDel=x=>ME_POSTE==='gerant'||DEMO||(x.by===ME_NAME&&Date.now()-x.at<864e5);
+function stModel(){const p=STK.cur;if(!p)return '';return p.lcdm||(p.model||'').replace(/^Apple\s+/i,'').replace(/\s*\(?\d+\s*(GB|Go|TB|To)\)?.*$/i,'').trim()}
+function stDraw(){if(!$('v-stock'))return;
+  const its=STK.items,np=its.reduce((a,p)=>a+(p.parts||[]).length,0),ct=its.reduce((a,p)=>a+(+p.cout||0),0);
+  $('st-k').innerHTML=`<div><b>${STK.loaded?its.length:'…'}</b><small>Téléphones suivis</small></div><div><b>${STK.loaded?np:'…'}</b><small>Pièces posées</small></div><div><b>${STK.loaded?eur(ct).replace(',00',''):'…'}</b><small>Coût des pièces</small></div>`;
+  stList()}
+function stCard(){const p=STK.cur,box=$('st-cur');if(!box)return;
+  if(!p)box.innerHTML='';else{const nw=!(p.parts&&p.parts.length)&&!(STK.info&&STK.info.known);const ask=nw&&p.src!=='pc';
+    box.innerHTML=`<section class="stbox"><div class="stcard">
+      <div class="sthd"><b>${esc(p.model||'Appareil à préciser')}</b><small>IMEI ${esc(p.imei)}${p.couleur?' · '+esc(p.couleur):''}${p.pc&&p.pc.grade?' · '+esc(p.pc.grade):''}</small>
+        <span class="stsrc">${p.src==='pc'?'✓ Prix d’achat lu dans PowerCount':'Prix d’achat tapé à la main'}</span></div>
+      ${ask?`<p class="stnote">${STK.info&&STK.info.pcErr?'⚠ '+esc(STK.info.pcErr)+'. ':STK.info&&!STK.info.pcSet?'PowerCount pas encore relié (lien « accès IA » dans Réglages). ':''}Tapez l’appareil et son prix d’achat une seule fois :</p>
+        <label>Appareil<input id="st-model" placeholder="ex. iPhone 13 128 Go" value="${esc(p.model||'')}"></label><label>Prix d’achat du téléphone (€)<input id="st-achat" inputmode="decimal" placeholder="ex. 220" value="${p.achat==null?'':p.achat}"></label>`
+       :`<div class="stl"><span>Prix d’achat${ME_POSTE==='gerant'&&!nw?' <button type="button" class="lnk" id="st-fix">✏️ corriger</button>':''}</span><span>${eur(p.achat)}</span></div><div id="st-fixbox"></div>`}
+      ${(p.parts||[]).map(x=>`<div class="stl"><span>${stIc(x.f)} ${esc(x.nom)} <small>· ${stDate(x.at)}${x.by?' · '+esc(x.by):''}${x.photo?` · <a href="${esc(x.photo.startsWith('blob:')?x.photo:purl(x.photo))}" target="_blank" rel="noopener">📷 photo</a>`:''}</small>${stCanDel(x)?` <button type="button" class="lnk stdel" data-stdel="${esc(x.id)}" title="Retirer cette pièce (erreur)">✕</button>`:''}</span><span>+ ${eur(x.prix)}</span></div>`).join('')}
+      ${ask?'':`<div class="stl sttot"><span>Prix de revient</span><span>${eur(p.revient)}</span></div>`}</div>
+      <h3 class="sth">➕ Ajouter une pièce posée</h3>
+      <div class="stadd">
+        <label class="stph">📸 Photo de la pièce posée (ou de sa boîte)<input type="file" id="st-ph" accept="image/*" capture="environment"></label><div id="st-phv" class="phs"></div>
+        <label>Pièce<select id="st-f">${STF.map(x=>`<option>${x[0]}</option>`).join('')}</select></label>
+        <label id="st-ql">Qualité<select id="st-q">${QUAL.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></label>
+        <label id="st-lcdl" hidden>Pièce chez LCD Phone (prix HT)<select id="st-lcd"></select><small id="st-lcdt" class="stnote"></small></label>
+        <label>Prix de la pièce (€ HT)<input id="st-prix" inputmode="decimal" placeholder="ex. 42,50"></label>
+        <label id="st-noml" hidden>Nom de la pièce<input id="st-nom" placeholder="ex. Nappe Face ID"></label>
+        <button type="button" class="yel" id="st-add">➕ Ajouter au prix d’achat</button>
+        <p class="stnote">Bientôt : la photo de l’étiquette choisira la pièce et le prix toute seule.</p></div></section>`;
+    stPart()}}
+function stList(){if(!$('st-list'))return;const its=STK.items;const q=lnormS($('st-q2').value);const L=its.filter(p=>!q||lnormS(p.imei+' '+p.model).includes(q));
+  $('st-list').innerHTML=!STK.loaded?'<p class="stnote">Chargement…</p>':!L.length?`<p class="stnote">${its.length?'Aucun téléphone trouvé.':'Aucun téléphone pour l’instant : scannez un téléphone du stock et ajoutez la pièce posée.'}</p>`
+    :L.slice(0,100).map(p=>`<button type="button" class="strow" data-stopen="${esc(p.imei)}"><span><b>${esc(p.model||'?')}</b><small>IMEI ···${esc(String(p.imei).slice(-4))} · ${(p.parts||[]).length} pièce${(p.parts||[]).length>1?'s':''} · ${(p.parts||[]).map(x=>esc(x.f)).join(', ')}</small></span><span class="strv"><small>${eur(p.achat)} →</small><b>${eur(p.revient)}</b></span></button>`).join('')}
+const lnormS=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+// liste LCD Phone de la pièce choisie (Rosny seulement : la clé LCD Phone est la sienne)
+function stPart(){const f=$('st-f');if(!f)return;const pf=f.value,m=stModel(),q=$('st-q').value;
+  $('st-ql').hidden=pf!=='Écran';$('st-noml').hidden=pf!=='Autre';
+  const box=$('st-lcdl'),sel=$('st-lcd'),t=$('st-lcdt');
+  if(!cartRosny()||pf==='Autre'||!m){box.hidden=true;return}
+  const k=lcdK(m,pf);if(DEMO&&!LCD[k])LCD[k]=demoLcd(m,pf);
+  if(!LCD[k]){LCD[k]={loading:1,items:[]};call('lcdPrices',TOKEN,m,pf).then(x=>{LCD[k]=x;stPart()}).catch(e=>{LCD[k]={err:String(e.message||e).replace(/^Error: /,''),items:[]};stPart()})}
+  const x=LCD[k];box.hidden=false;
+  if(x.loading){sel.innerHTML='<option value="">Lecture des prix LCD Phone…</option>';t.textContent='';return}
+  if(x.err||!x.items.length){sel.innerHTML='<option value="">—</option>';t.textContent=x.err?'⚠ LCD Phone : '+x.err:'Aucune pièce trouvée chez LCD Phone : tapez le prix.';return}
+  const ch=pf==='Écran'||pf==='Batterie'?lcdChoices(m,pf,q):x.items.filter(i=>i.vid).slice().sort((a,b)=>a.prix-b.prix),keep=sel.value;
+  sel.innerHTML=ch.map(i=>`<option value="${esc(i.vid)}" data-n="${esc(i.nom+(i.att?' · '+i.att:''))}" data-p="${i.prix}">${i.prix.toFixed(2)} € · ${esc(i.nom.replace(/^(Ecran|Écran|Batterie) /i,''))}${i.att?' · '+esc(i.att):''}</option>`).join('')+'<option value="">Autre pièce : je tape le prix</option>';
+  sel.value=ch.some(i=>i.vid===keep)?keep:(ch[0]?ch[0].vid:'');
+  t.textContent=ch.length+' pièce'+(ch.length>1?'s':'')+' '+(pf==='Écran'||pf==='Batterie'?f2q(pf,q)+' ':'')+'chez LCD Phone, du moins cher au plus cher. Choisissez celle que vous avez posée.';
+  stPick()}
+function stPick(){const o=$('st-lcd')&&$('st-lcd').selectedOptions[0];if(o&&o.value)$('st-prix').value=String(o.dataset.p).replace('.',',')}
+async function stAdd(){if(STK.busy)return;const p=STK.cur,b=$('st-add');if(!p)return;
+  const say=t=>{let e=$('st-err');if(!e){e=document.createElement('p');e.id='st-err';e.className='sterr';b.after(e)}e.textContent=t};
+  if(!STK.photo)return say('⚠ Prenez d’abord la photo de la pièce posée.');
+  const pf=$('st-f').value,o=!$('st-lcdl').hidden&&$('st-lcd').selectedOptions[0];
+  const prix=parseFloat(String($('st-prix').value).replace(',','.'));if(!(prix>=0))return say('⚠ Indiquez le prix de la pièce.');
+  const nom=o&&o.value?o.dataset.n:(($('st-nom').value||'').trim()||pf+(pf==='Écran'?' '+(QUAL.find(x=>x[0]===$('st-q').value)||['',''])[1]:''));
+  const base={model:p.model,lcdm:p.lcdm,couleur:p.couleur,achat:p.achat,src:p.src,pc:p.pc||null};
+  if($('st-model')){base.model=$('st-model').value.trim();base.lcdm='';base.achat=parseFloat(String($('st-achat').value).replace(',','.'));base.src='main';
+    if(!base.model)return say('⚠ Indiquez l’appareil.');if(!(base.achat>=0))return say('⚠ Indiquez le prix d’achat du téléphone.')}
+  STK.busy=true;b.disabled=true;b.textContent='Envoi de la photo…';
+  try{let ph=STK.photo.id;if(!ph){const bl=await shrink(STK.photo.file);if(DEMO){ph=URL.createObjectURL(bl)}else{const a=await ASSETS.upload(bl);ph=a.id}STK.photo.id=ph}
+    b.textContent='Ajout…';
+    const np=await stApi('stockAddPart',p.imei,base,{f:pf,nom,q:pf==='Écran'?$('st-q').value:'',prix,vid:o&&o.value?o.value:'',photo:ph.startsWith('blob:')?'':ph,src:o&&o.value?'lcd':'main'});
+    if(DEMO&&ph.startsWith('blob:')){np.parts[np.parts.length-1].photo=ph;STK.demo[p.imei].parts[STK.demo[p.imei].parts.length-1].photo=ph}
+    STK.cur=np;STK.info={known:true};STK.photo=null;stKeep(np);stCard();setSync(`✓ ${nom} ajoutée : prix de revient ${eur(np.revient)}`);stDraw()}
+  catch(e){say('⚠ '+String(e.message||e).replace(/^Error: /,''));if(String(e).includes('SESSION'))relog()}
+  finally{STK.busy=false;const bb=$('st-add');if(bb){bb.disabled=false;bb.textContent='➕ Ajouter au prix d’achat'}}}
+document.addEventListener('change',e=>{const t=e.target;if(!t.id||!t.id.startsWith('st-'))return;
+  if(t.id==='st-imei'){const v=stImei(t.value);if(/^\d{15}$/.test(v))stOpen(v);return}
+  if(t.id==='st-f'||t.id==='st-q')return stPart();if(t.id==='st-lcd')return stPick();
+  if(t.id==='st-ph'){const f=t.files&&t.files[0];if(!f)return;STK.photo={file:f};$('st-phv').innerHTML=`<span class="ph"><img alt="Photo de la pièce" src="${URL.createObjectURL(f)}"></span>`;const er=$('st-err');if(er)er.textContent=''}});
+document.addEventListener('input',e=>{if(e.target.id==='st-q2')stList()});
+document.addEventListener('keydown',e=>{if(e.target.id==='st-imei'&&e.key==='Enter'){e.preventDefault();stOpen(e.target.value)}});
+document.addEventListener('click',async e=>{const t=e.target;
+  if(t.closest('#st-go'))return stOpen($('st-imei').value);
+  const o=t.closest('[data-stopen]');if(o){$('st-imei').value=o.dataset.stopen;return stOpen(o.dataset.stopen)}
+  if(t.closest('#st-add'))return stAdd();
+  const d=t.closest('[data-stdel]');if(d&&STK.cur){if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Retirer ?';setTimeout(()=>{if(d.isConnected){d.dataset.sure='';d.textContent='✕'}},4000);return}
+    try{const np=await stApi('stockDelPart',STK.cur.imei,d.dataset.stdel);STK.cur=np;stKeep(np);stCard();setSync('✓ Pièce retirée');stDraw()}catch(x){setSync('⚠ '+String(x.message||x).replace(/^Error: /,''),true)}return}
+  if(t.closest('#st-fix')){$('st-fixbox').innerHTML=`<div class="stfix"><input id="st-fixv" inputmode="decimal" value="${STK.cur.achat==null?'':STK.cur.achat}"><button type="button" class="yel" id="st-fixok">Enregistrer</button></div>`;return}
+  if(t.closest('#st-fixok')){try{const np=await stApi('stockSetAchat',STK.cur.imei,String($('st-fixv').value).replace(',','.'));STK.cur=np;stKeep(np);stCard();setSync('✓ Prix d’achat corrigé');stDraw()}catch(x){setSync('⚠ '+String(x.message||x).replace(/^Error: /,''),true)}}});
 /* ===== Pôle micro-soudure : les autres boutiques envoient leurs demandes à DBC Rosny 2 ===== */
 let ME_POSTE='',MPOLE={pres:false,items:[],loaded:false},MDEMO=null,MDEMO_AS='pres';const PHURL={};
 const M_ST={demande:'Demande envoyée',acceptee:'Acceptée pour diagnostic',refusee:'Refusée',envoye:'Téléphone envoyé à Rosny',recu:'Reçu à Rosny, en diagnostic',devis:'Devis à valider',devisno:'Devis refusé, à renvoyer',reparation:'En réparation',pret:'Réparé, à renvoyer',nonrep:'Pas réparable, à renvoyer',renvoye:'Renvoyé à la boutique',clos:'Terminé',annulee:'Annulée'};
@@ -2020,6 +2112,12 @@ $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0
 .stcard{border:1px solid var(--pl);border-radius:12px;padding:12px;display:grid;gap:7px;max-width:460px}.sthd small{display:block;color:var(--pm);font-size:12px}
 .stl{display:flex;justify-content:space-between;gap:10px;font-size:14px}.stl>span:last-child{white-space:nowrap}.sttot{border-top:1px solid var(--pl);padding-top:7px;font-weight:700;font-size:15px}
 .stnote{color:var(--pm);font-size:12px;margin:8px 0 0}.sttodo{margin:0;padding-left:4px;list-style:none;display:grid;gap:8px;font-size:14px}
+.sth{margin:16px 0 8px;font-size:16px}.stadd{display:grid;gap:10px}.stadd label,.stbox label{display:grid;gap:4px;font-size:14px}
+.stsrc{display:inline-block;margin-top:4px;font-size:12px;color:var(--ok)}.stl small{color:var(--pm);font-size:12px}.stl small a{color:inherit}
+.stdel{color:var(--bad)!important;font-size:13px}.sterr{color:var(--bad);font-size:14px;margin:0}.stgo{width:100%;margin-top:10px}
+.stph{background:var(--fill);border-radius:12px;padding:12px}.stfix{display:flex;gap:8px;margin:4px 0}.stfix input{flex:1}
+#st-q2{width:100%;margin:0 0 10px}.strow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--pl);padding:10px 2px;color:inherit;font:inherit;cursor:pointer;border-radius:0}
+.strow small{display:block;color:var(--pm);font-size:12px}.strv{text-align:right;white-space:nowrap}.strv b{display:block}
 @media(max-width:700px){.stk3 b{font-size:18px}.stbtn button{min-width:0;flex:1 1 100%}}
 </style>
 <script>/* menu des applications Power : seule Power Repa marche, les autres sont « bientôt » (sablier) */
