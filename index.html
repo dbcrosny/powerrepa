@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223173414"</script>
+<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223174555"</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('pr-theme2')||'light'}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -419,6 +419,10 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
       <li>Prix et stock relus toutes les 20 minutes environ.</li>
       <li>Pause du service chaque nuit de 23h45 à 1h : le dernier prix connu reste affiché.</li>
     </ol>
+  </section>
+<section class="box" id="sup-box" aria-labelledby="sup-t" hidden>
+    <h2 id="sup-t">Fournisseurs de pièces</h2>
+    <div id="sup-list"></div>
   </section>
 <p class="credit">Power Repa · créé par Anas</p>
 </div></main>
@@ -2072,7 +2076,24 @@ document.addEventListener('click',async e=>{const t=e.target;
 let ME_POSTE='',MPOLE={pres:false,items:[],loaded:false},MDEMO=null,MDEMO_AS='pres';const PHURL={};
 const M_ST={demande:'Demande envoyée',acceptee:'Acceptée pour diagnostic',refusee:'Refusée',envoye:'Téléphone envoyé à Rosny',recu:'Reçu à Rosny, en diagnostic',devis:'Devis à valider',devisno:'Devis refusé, à renvoyer',reparation:'En réparation',pret:'Réparé, à renvoyer',nonrep:'Pas réparable, à renvoyer',renvoye:'Renvoyé à la boutique',clos:'Terminé',annulee:'Annulée'};
 const M_PANNES=['Ne s’allume plus','Ne charge plus','Redémarre en boucle','Pas de réseau / Wi-Fi','Pas de son / micro','Face ID / Touch ID','Écran noir (carte mère)','Oxydation (tombé dans l’eau)','Autre problème (à préciser)'];
-let PRESTA=[],SHOPMAIL='',SHOPX={tva:'',siren:'',lcd:false};
+let PRESTA=[],SHOPMAIL='',SHOPX={tva:'',siren:'',lcd:false,sups:[]};
+/* v91 (Anas) : fournisseurs. LCD Phone et Utopya inclus ; 5 autres avec cadenas : 100 € chacun (une seule fois), les 5 d’un coup 350 €.
+   « Débloquer » envoie la demande à Anas (supplierAsk) ; Anas débloque depuis Réglages en choisissant la boutique (supplierSet). */
+const SUPS=[['carte','Fournisseur carte mère'],['pieces','Fournisseur pièces détachées classiques (comme LCD Phone)'],['pieces-tel','Fournisseur pièces détachées et téléphones'],['tel','Fournisseur téléphones reconditionnés'],['acc','Fournisseur accessoires']];
+let SUPSH=null;
+function supDraw(sh){SUPSH=sh;const el=$('sup-list');if(!el)return;const have=DEMO?[]:(sh.sups||[]),own=sh.id===SHOPID,admin=SUP&&!own&&!DEMO,rosny=sh.id==='rosny'&&!DEMO;
+  const rq=sh.supReq,left=SUPS.filter(([id])=>!have.includes(id)),pack=left.length===SUPS.length?350:left.length*100;
+  const card=(ic,t,sub,right)=>`<div class="supc"><span class="supi">${ic}</span><span class="supt"><b>${t}</b><small>${sub}</small></span>${right||''}</div>`;
+  let h=card('✅','LCD Phone','Inclus · votre clé se met dans « Compte LCD Phone » ci-dessus')+card('✅','Utopya','Inclus · branchement en préparation');
+  if(rosny){el.innerHTML=h+'<p class="stnote">DBC Rosny 2 a tous les fournisseurs.</p>';return}
+  if(left.length&&!admin)h+=`<div class="supoff"><div><b>🔓 Les ${left.length===SUPS.length?'5':left.length} d’un coup : ${pack} €</b><small>${left.length===SUPS.length?'au lieu de 500 € · ':''}une seule fois</small></div><button type="button" class="yel" data-supask="pack">Débloquer</button></div>`;
+  h+=SUPS.map(([id,d])=>{const ok=have.includes(id);
+    const right=admin?`<label class="supck"><input type="checkbox" data-supset="${id}" ${ok?'checked':''}> Débloqué</label>`:ok?'<span class="supok">✓ Débloqué</span>':`<button type="button" class="lnk" data-supask="${id}">Débloquer · 100 €</button>`;
+    return card(ok?'🔓':'🔒',d,ok?'Débloqué · branchement bientôt':'100 € · une seule fois',right)}).join('');
+  if(rq&&!admin)h+=`<p class="stnote">📩 Demande envoyée le ${new Date(rq.at).toLocaleDateString('fr-FR')} (${rq.prix} €) : DBC Rosny 2 vous recontacte pour le paiement, puis débloque.</p>`;
+  if(admin)h+=(rq?`<p class="stnote">📩 Demande de ${esc(rq.by||'')} le ${new Date(rq.at).toLocaleDateString('fr-FR')} : ${rq.what==='pack'?'offre':'1 fournisseur'} · ${rq.prix} €</p>`:'')+'<div class="ka"><button type="button" class="yel" id="sup-save">Enregistrer les déblocages</button></div>';
+  else h+='<p class="stnote">Pas de paiement en ligne : « Débloquer » envoie votre demande à DBC Rosny 2, qui vous recontacte.</p>';
+  el.innerHTML=h}
 function mailWarn(){const w=$('mailwarn');if(!w)return;
   const todo=[];if(!SHOPX.tva)todo.push('n° de TVA');if(!SHOPX.siren)todo.push('SIREN');if(!SHOPX.lcd)todo.push('compte LCD Phone');
   if(DEMO||!TOKEN||SHOPID==='rosny'||ME_POSTE!=='gerant'||(SHOPMAIL&&!todo.length)){w.hidden=true;return}
@@ -2205,7 +2226,7 @@ async function showLogin(){$('login').hidden=false;$('lerr').hidden=true;$('lpin
   $('lmsg').textContent=firstPin?'Première connexion : créez le code du gérant (4 à 8 chiffres)':'Entrez votre code';$('lpin2').hidden=!firstPin;$('lgo').textContent=firstPin?'Créer le code gérant':'Entrer';$('lgo').disabled=false;$('lpin').focus()}
 let bootT=0;function bootOn(now){const b=$('boot');if(!b)return;if(now){b.style.transition='none';b.classList.add('on');b.offsetWidth;b.style.transition=''}b.classList.add('on');clearTimeout(bootT);bootT=setTimeout(bootOff,20000)}
 function bootOff(){const b=$('boot');if(b)b.classList.remove('on');clearTimeout(bootT)}
-function enter(tok,me){SHOPMAIL=(me.shop&&me.shop.mail)||'';SHOPX={tva:(me.shop&&me.shop.tva)||'',siren:(me.shop&&me.shop.siren)||'',lcd:!!(me.shop&&(me.shop.lcd||me.shop.id==='rosny'))};PRESTA=(me.shop&&me.shop.presta)||[];ME_POSTE=me.poste||'';MPOLE={pres:false,items:[],loaded:false};TOKEN=tok;TEAMSHOP=null;ROLE=me.role;ME_NAME=me.nom;SHOPID=me.shop.id;SUP=!!me.sup;SHOP=me.shop.nom;try{localStorage.setItem('atelier-tok',JSON.stringify({tok}));localStorage.setItem('pr-shop',SHOPID)}catch(e){}
+function enter(tok,me){SHOPMAIL=(me.shop&&me.shop.mail)||'';SHOPX={tva:(me.shop&&me.shop.tva)||'',siren:(me.shop&&me.shop.siren)||'',lcd:!!(me.shop&&(me.shop.lcd||me.shop.id==='rosny')),sups:(me.shop&&me.shop.sups)||[]};PRESTA=(me.shop&&me.shop.presta)||[];ME_POSTE=me.poste||'';MPOLE={pres:false,items:[],loaded:false};TOKEN=tok;TEAMSHOP=null;ROLE=me.role;ME_NAME=me.nom;SHOPID=me.shop.id;SUP=!!me.sup;SHOP=me.shop.nom;try{localStorage.setItem('atelier-tok',JSON.stringify({tok}));localStorage.setItem('pr-shop',SHOPID)}catch(e){}
   setTeam(me.team,me.postes);fillTechs();$('shopname').textContent=SHOP;document.title=(S.view==='stock'?'Power Stock · ':'Power Repa · ')+SHOP;
   for(const k of Object.keys(last))delete last[k];S.items=S.items.filter(()=>false);
   const kd=(posteOf(me.poste)||{}).kind;S.me=me.poste==='gerant'?'all':kd==='commandes'?BUYER:posteOf(me.poste)?techN(me.poste):'Atelier';if(kd==='commandes')S.view='parts';else if(me.poste!=='gerant'&&S.view==='set')S.view='board';
@@ -2215,6 +2236,11 @@ $('flog').addEventListener('submit',async e=>{e.preventDefault();const pin=$('lp
   $('lgo').disabled=true;bootOn();try{const sh=$('lshop').value||undefined;const r=await call(firstPin?'createManagerPin':'login',sh,pin);enter(r.token,await call('whoami',r.token))}catch(err){bootOff();$('lerr').textContent=String(err.message||err).replace(/^Error: /,'');$('lerr').hidden=false}$('lgo').disabled=false});
 const lerr=(id,x)=>{$(id).textContent=String(x&&x.message||x).replace(/^Error: /,'');$(id).hidden=false};
 $('lnew').addEventListener('click',()=>{$('flog').hidden=true;$('freg').hidden=false;postEd($('rg-postes'),[{nom:'Atelier réparation',kind:'repa'},{nom:'Commandes',kind:'commandes'}]);$('rg-err').hidden=true;$('rg-nom').focus()});
+$('sup-list').addEventListener('click',async e=>{const a=e.target.closest('[data-supask]'),sv=e.target.closest('#sup-save');if(!a&&!sv)return;e.stopPropagation();
+  if(DEMO){setSync('Démo : rien n’est envoyé.');return}
+  if(sv){sv.disabled=true;try{const ids=[...$('sup-list').querySelectorAll('[data-supset]:checked')].map(x=>x.dataset.supset);showTeam(await call('supplierSet',TOKEN,SUPSH.id,ids));setSync('✓ Fournisseurs enregistrés pour '+SUPSH.nom)}catch(x){terr(x)}sv.disabled=false;return}
+  const w=a.dataset.supask,txt=w==='pack'?'l’offre':'ce fournisseur';if(a.dataset.sure!=='1'){a.dataset.sure='1';a.textContent='Confirmer la demande ?';setTimeout(()=>{if(a.isConnected){a.dataset.sure='';supDraw(SUPSH)}},5000);return}
+  a.disabled=true;try{const r=await call('supplierAsk',TOKEN,w);SUPSH.supReq={at:Date.now(),what:w,prix:r.prix};supDraw(SUPSH);setSync('✓ Demande envoyée pour '+txt+' ('+r.prix+' €) : DBC Rosny 2 vous recontacte')}catch(x){terr(x);supDraw(SUPSH)}});
 $('rg-send').addEventListener('click',async()=>{const m=$('rg-mail').value.trim(),b=$('rg-send'),t=$('rg-cmsg');$('rg-err').hidden=true;
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){lerr('rg-err','Écrivez d’abord un mail valide.');$('rg-mail').focus();return}
   b.disabled=true;t.textContent='Envoi du code…';try{if(!DEMO)await call('regMailCode',m,$('rg-nom').value.trim());t.textContent='✓ Code envoyé à '+m+' (regardez aussi les spams). Valable 15 minutes.'+(DEMO?' Démo : rien n’est envoyé.':'');b.textContent='↻ Renvoyer le code';$('rg-code').focus()}
@@ -2235,12 +2261,12 @@ function postEd(el,list){el.innerHTML=list.map(p=>`<div class="postrow" data-pid
   el.onclick=e=>{if(e.target.closest('.pdel')){e.target.closest('.postrow').remove();return}if(e.target.closest('.padd2')){postEd(el,[...readPostes(el),{nom:'',kind:'repa'}]);el.querySelector('.postrow:last-of-type input').focus()}}}
 const readPostes=el=>[...el.querySelectorAll('.postrow')].map(r=>({id:r.dataset.pid,nom:r.querySelector('[data-f=pnom]').value.trim(),kind:r.querySelector('[data-f=pkind]').value}));
 const terr=x=>setSync('⚠ '+String(x&&x.message||x).replace(/^Error: /,''),true);
-async function loadPins(){loadPc();if(!$('ns-postes').children.length)postEd($('ns-postes'),[{nom:'Atelier réparation',kind:'repa'},{nom:'Commandes',kind:'commandes'}]);$('pc-box').hidden=!SUP;$('lcd-box').hidden=ME_POSTE!=='gerant';$('newshop-box').hidden=!SUP;try{showTeam(await call('team',TOKEN,TEAMSHOP||SHOPID))}catch(e){}}
+async function loadPins(){loadPc();if(!$('ns-postes').children.length)postEd($('ns-postes'),[{nom:'Atelier réparation',kind:'repa'},{nom:'Commandes',kind:'commandes'}]);$('pc-box').hidden=!SUP;$('lcd-box').hidden=ME_POSTE!=='gerant';$('sup-box').hidden=ME_POSTE!=='gerant';$('newshop-box').hidden=!SUP;try{showTeam(await call('team',TOKEN,TEAMSHOP||SHOPID))}catch(e){}}
 function showTeam(t){TEAMSHOP=t.shop.id;$('shoppick').hidden=true;POSTES=[['gerant','Gérant'],...(t.postes||[]).map(p=>[p.id,p.nom])];postEd($('postes'),t.postes||[]);$('ne-poste').innerHTML=POSTES.map(([v,l],i)=>`<option value="${esc(v)}" ${i===1?'selected':''}>${esc(l)}</option>`).join('');
   if(t.shops){$('shoppick').hidden=t.shops.length<2;$('t-shop').innerHTML=t.shops.map(x=>`<option value="${esc(x.id)}" ${x.id===t.shop.id?'selected':''}>${esc(x.nom)}</option>`).join('')}
   $('pins').innerHTML=t.emps.map(e=>`<div class="emprow" data-emp="${esc(e.id)}"><input data-f="nom" value="${esc(e.nom)}" aria-label="Prénom" maxlength="30"><select data-f="poste" aria-label="Poste">${POSTES.map(([v,l])=>`<option value="${esc(v)}" ${v===e.poste?'selected':''}>${esc(l)}</option>`).join('')}</select><input data-f="pin" type="password" inputmode="numeric" maxlength="8" placeholder="${e.set?'Nouveau code (facultatif)':'Code à créer'}" aria-label="Code"><div class="ka"><button data-saveemp>Enregistrer</button>${e.id===t.me?'':'<button class="can" data-delemp>Supprimer</button>'}</div>${e.set?'':'<small style="color:var(--warn)">Pas encore de code : cette personne ne peut pas se connecter.</small>'}</div>`).join('');
   const sh=t.shop;$('s-nom').value=sh.nom;$('s-adr').value=sh.adresse;$('s-tel').value=sh.tel;$('s-mail').value=sh.mail||'';$('s-tva').value=sh.tva||'';$('s-siren').value=sh.siren||'';$('s-avis').value=sh.avis;$('s-note').value=sh.note;
-  if(sh.id===SHOPID){SHOPMAIL=sh.mail||'';SHOPX={tva:sh.tva||'',siren:sh.siren||'',lcd:!!sh.lcd};mailWarn();setTeam(t.emps,t.postes);fillTechs();SHOP=sh.nom;$('shopname').textContent=SHOP;render()}}
+  supDraw(sh);if(sh.id===SHOPID){SHOPMAIL=sh.mail||'';SHOPX={tva:sh.tva||'',siren:sh.siren||'',lcd:!!sh.lcd,sups:sh.sups||[]};mailWarn();setTeam(t.emps,t.postes);fillTechs();SHOP=sh.nom;$('shopname').textContent=SHOP;render()}}
 $('pins').addEventListener('click',async e=>{const row=e.target.closest('[data-emp]');if(!row)return;e.stopPropagation();const g=k=>row.querySelector(`[data-f="${k}"]`).value.trim();
   if(e.target.closest('[data-saveemp]')){try{showTeam(await call('saveEmp',TOKEN,TEAMSHOP,{id:row.dataset.emp,nom:g('nom'),poste:g('poste')},g('pin')));setSync('✓ Modifications enregistrées pour '+g('nom'))}catch(x){terr(x)}}
   const d=e.target.closest('[data-delemp]');if(d){if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Confirmer : supprimer '+g('nom');return}
@@ -2276,7 +2302,7 @@ document.addEventListener('click',async e=>{
     catch(err){lastPc='';out.textContent='⚠ '+String(err.message||err).replace(/^Error: /,'');out.style.color='var(--bad)'}}
   if(e.target.id==='pc-save'){try{const s=await call('setPcUrl',TOKEN,$('pc-url').value);$('pc-url').value='';$('pc-stat').textContent=s.set?'✓ Lien enregistré':'Lien supprimé';setSync('✓ Lien PowerCount enregistré')}catch(err){setSync('⚠ '+String(err.message||err).replace(/^Error: /,''),true)}}
 });
-function startDemo(){DEMO=true;ROLE='Gérant';SUP=true;S.items=items;demoExtras();S.seq=1000+items.length;S.me='all';S.view='board';$('login').hidden=true;$('b-out').hidden=true;$('whoami').textContent='';setSync('DÉMO : réparations fictives, rien n’est enregistré ni envoyé',true);render()}
+function startDemo(){DEMO=true;$('sup-box').hidden=false;supDraw({id:'demo-boutique',nom:'Boutique démo'});ROLE='Gérant';SUP=true;S.items=items;demoExtras();S.seq=1000+items.length;S.me='all';S.view='board';$('login').hidden=true;$('b-out').hidden=true;$('whoami').textContent='';setSync('DÉMO : réparations fictives, rien n’est enregistré ni envoyé',true);render()}
 function start(d){try{const u=JSON.parse(localStorage.getItem('atelier-ui')||'{}');if(u.view)S.view=u.view}catch(e){}
   getLoc(loc=>{if(loc&&loc.parameter&&loc.parameter.demo){startDemo();return}
   if(API&&loc&&loc.parameter&&loc.parameter.accord){$('login').hidden=true;document.body.style.visibility='hidden';call('accordHtml',loc.parameter).then(h=>{const shim='<meta name="viewport" content="width=device-width,initial-scale=1"><title>Votre réparation</title><script>window.google={script:{run:(function(){var o={},ok=function(){},ko=function(){};o.withSuccessHandler=function(f){ok=f;return o};o.withFailureHandler=function(f){ko=f;return o};o.clientAccord=function(){fetch('+JSON.stringify(API)+',{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:"clientAccord",args:[].slice.call(arguments)})}).then(function(r){return r.json()}).then(function(x){if(x.err)ko(new Error(x.err));else ok(x.ok)}).catch(function(e){ko(e)})};return o})()}}<\/script>';document.open();document.write(h.replace('<head>','<head>'+shim));document.close()}).catch(()=>{document.body.style.visibility='';document.body.innerHTML='<p style="padding:30px;font:17px system-ui">Problème de connexion. Réessayez dans un instant.</p>'});return}
@@ -2430,6 +2456,9 @@ html[data-theme=light] .postrow input,html[data-theme=light] .postrow select{bor
 /* mail de la boutique */
 .mailwarn{display:block;width:100%;text-align:left;margin:0 0 12px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,159,10,.4);background:rgba(255,159,10,.12);color:inherit;font:inherit;font-size:14px;line-height:1.35;cursor:pointer}
 .mailwarn b{color:#ff9f0a;white-space:nowrap}.mailwarn .mwt{text-transform:uppercase;letter-spacing:.04em}
+.supc{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--pl)}.supc:first-child{border-top:0}.supi{font-size:20px;width:26px;text-align:center}.supt{flex:1;min-width:0}.supt b{display:block;font-size:14px}.supt small{display:block;font-size:12px;opacity:.7}
+.supok{color:#30d158;font-weight:600;font-size:13px;white-space:nowrap}.supck{display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}.supc .lnk{white-space:nowrap}
+.supoff{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:10px 0;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,159,10,.45);background:rgba(255,159,10,.12)}.supoff b{display:block;color:#ff9f0a}.supoff small{font-size:12px;opacity:.8}.supoff .yel{margin:0;white-space:nowrap}
 .optl{font-weight:500;font-size:11px;color:#ff9f0a;margin-left:4px}.rgcode .lrow{display:flex;flex-direction:column;gap:8px}.rgcode .lghost{margin:0;width:100%}.rgnote{display:block;margin-top:4px;font-size:12px;opacity:.75}
 /* tuto DYMO */
 .tuto{border-radius:14px;background:var(--fill2,rgba(255,255,255,.05));padding:0}
