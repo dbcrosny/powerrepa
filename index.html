@@ -1518,7 +1518,7 @@ function save(){
    Le réparateur scanne l’IMEI d’un téléphone du stock, prend en photo la pièce qu’il a posée, choisit la pièce
    (liste LCD Phone avec les vrais prix HT chez Rosny, sinon prix tapé) : le prix s’ajoute au prix d’achat.
    Prix d’achat lu dans PowerCount (lecture seule) ou tapé à la main au premier ajout. */
-const STK={items:[],loaded:false,loading:false,cur:null,info:null,photo:null,busy:false,demo:{}};
+const STK={items:[],loaded:false,loading:false,cur:null,info:null,photo:null,busy:false,demo:{},mode:null,code:null,pick:0};
 const STF=[['Écran','🧩'],['Batterie','🔋'],['Vitre arrière','🪟'],['Connecteur de charge','🔌'],['Caméra','📷'],['Caméra avant','🤳'],['Haut-parleur','🔊'],['Châssis complet','📱'],['Autre','🔧']];
 const stIc=f=>(STF.find(x=>x[0]===f)||['','🔧'])[1];
 const eur=n=>n==null?'—':(+n).toFixed(2).replace('.',',')+' €';
@@ -1537,7 +1537,7 @@ const stApi=async(fn,...a)=>{if(!DEMO)return call(fn,TOKEN,...a);
 function stInit(){if(!STK.loaded&&!STK.loading)stLoad();stDraw()}
 function stLoad(){STK.loading=true;stApi('stockList').then(x=>{STK.items=x.items||[];STK.pcSet=x.pcSet;STK.loaded=true}).catch(e=>{$('st-msg').textContent='⚠ '+String(e.message||e).replace(/^Error: /,'');if(String(e).includes('SESSION'))relog()}).finally(()=>{STK.loading=false;stDraw()})}
 function stKeep(p){const i=STK.items.findIndex(x=>x.imei===p.imei);if(i>=0)STK.items.splice(i,1);if(p.parts&&p.parts.length)STK.items.unshift(p)}
-async function stOpen(imei){imei=stImei(imei);const m=$('st-msg');if(!/^[A-Za-z0-9]{8,20}$/.test(imei)){m.textContent='⚠ IMEI invalide : 15 chiffres (ou numéro de série).';return}
+async function stOpen(imei){imei=stImei(imei);if(!STK.mode)STK.mode=cartRosny()?'scan':'man';STK.code=null;const m=$('st-msg');if(!/^[A-Za-z0-9]{8,20}$/.test(imei)){m.textContent='⚠ IMEI invalide : 15 chiffres (ou numéro de série).';return}
   m.textContent='Recherche du téléphone'+(DEMO?'':' dans PowerCount')+'…';STK.cur=null;STK.photo=null;stCard();
   try{const x=await stApi('stockShow',imei);STK.cur=x.p;STK.info=x;m.textContent='';stCard();setTimeout(()=>{const c=$('st-cur');c&&c.scrollIntoView({behavior:'smooth',block:'start'})},50)}
   catch(e){m.textContent='⚠ '+String(e.message||e).replace(/^Error: /,'');if(String(e).includes('SESSION'))relog()}}
@@ -1558,15 +1558,20 @@ function stCard(){const p=STK.cur,box=$('st-cur');if(!box)return;
       ${(p.parts||[]).map(x=>`<div class="stl"><span>${stIc(x.f)} ${esc(x.nom)} <small>· ${stDate(x.at)}${x.by?' · '+esc(x.by):''}${x.photo?` · <a href="${esc(x.photo.startsWith('blob:')?x.photo:purl(x.photo))}" target="_blank" rel="noopener">📷 photo</a>`:''}</small>${stCanDel(x)?` <button type="button" class="lnk stdel" data-stdel="${esc(x.id)}" title="Retirer cette pièce (erreur)">✕</button>`:''}</span><span>+ ${eur(x.prix)}</span></div>`).join('')}
       ${ask?'':`<div class="stl sttot"><span>Prix de revient</span><span>${eur(p.revient)}</span></div>`}</div>
       <h3 class="sth">➕ Ajouter une pièce posée</h3>
-      <div class="stadd">
+      <div class="stmodes"><button type="button" class="${STK.mode==='scan'?'yel':''}" data-stmode="scan">🏷️ Scanner la boîte</button><button type="button" class="${STK.mode==='man'?'yel':''}" data-stmode="man">✍️ À la main</button></div>
+      <div class="stadd" id="st-scan" ${STK.mode==='scan'?'':'hidden'}>
+        <p class="stnote">Scannez le code-barres de la boîte de la pièce, ou tapez le numéro écrit dessus : la pièce et son prix sont retrouvés chez LCD Phone.</p>
+        <div class="codebox"><span class="scrow"><input id="st-code" autocomplete="off" autocapitalize="characters" placeholder="Numéro de la boîte" aria-label="Numéro de la boîte de la pièce"><button type="button" class="scanb" data-scancode="st-code" aria-label="Scanner le code-barres de la boîte">🏷️ Scanner</button></span></div>
+        <div id="st-found"></div></div>
+      <div class="stadd" id="st-man" ${STK.mode==='man'?'':'hidden'}>
         <label class="stph">📸 Photo de la pièce posée (ou de sa boîte)<input type="file" id="st-ph" accept="image/*" capture="environment"></label><div id="st-phv" class="phs"></div>
         <label>Pièce<select id="st-f">${STF.map(x=>`<option>${x[0]}</option>`).join('')}</select></label>
         <label id="st-ql">Qualité<select id="st-q">${QUAL.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></label>
         <label id="st-lcdl" hidden>Pièce chez LCD Phone (prix HT)<select id="st-lcd"></select><small id="st-lcdt" class="stnote"></small></label>
         <label>Prix de la pièce (€ HT)<input id="st-prix" inputmode="decimal" placeholder="ex. 42,50"></label>
         <label id="st-noml" hidden>Nom de la pièce<input id="st-nom" placeholder="ex. Nappe Face ID"></label>
-        <button type="button" class="yel" id="st-add">➕ Ajouter au prix d’achat</button>
-        <p class="stnote">Bientôt : la photo de l’étiquette choisira la pièce et le prix toute seule.</p></div></section>`;
+        <button type="button" class="yel" id="st-add">➕ Ajouter au prix d’achat</button></div></section>`;
+    if(STK.code)stFound();
     stPart()}}
 function stList(){if(!$('st-list'))return;const its=STK.items;const q=lnormS($('st-q2').value);const L=its.filter(p=>!q||lnormS(p.imei+' '+p.model).includes(q));
   $('st-list').innerHTML=!STK.loaded?'<p class="stnote">Chargement…</p>':!L.length?`<p class="stnote">${its.length?'Aucun téléphone trouvé.':'Aucun téléphone pour l’instant : scannez un téléphone du stock et ajoutez la pièce posée.'}</p>`
@@ -1588,33 +1593,66 @@ function stPart(){const f=$('st-f');if(!f)return;const pf=f.value,m=stModel(),q=
   t.textContent=ch.length+' pièce'+(ch.length>1?'s':'')+' '+(pf==='Écran'||pf==='Batterie'?f2q(pf,q)+' ':'')+'chez LCD Phone, du moins cher au plus cher. Choisissez celle que vous avez posée.';
   stPick()}
 function stPick(){const o=$('st-lcd')&&$('st-lcd').selectedOptions[0];if(o&&o.value)$('st-prix').value=String(o.dataset.p).replace('.',',')}
-async function stAdd(){if(STK.busy)return;const p=STK.cur,b=$('st-add');if(!p)return;
-  const say=t=>{let e=$('st-err');if(!e){e=document.createElement('p');e.id='st-err';e.className='sterr';b.after(e)}e.textContent=t};
-  if(!STK.photo)return say('⚠ Prenez d’abord la photo de la pièce posée.');
-  const pf=$('st-f').value,o=!$('st-lcdl').hidden&&$('st-lcd').selectedOptions[0];
-  const prix=parseFloat(String($('st-prix').value).replace(',','.'));if(!(prix>=0))return say('⚠ Indiquez le prix de la pièce.');
-  const nom=o&&o.value?o.dataset.n:(($('st-nom').value||'').trim()||pf+(pf==='Écran'?' '+(QUAL.find(x=>x[0]===$('st-q').value)||['',''])[1]:''));
-  const base={model:p.model,lcdm:p.lcdm,couleur:p.couleur,achat:p.achat,src:p.src,pc:p.pc||null};
+/* v71 : deux façons d’ajouter une pièce : scanner le numéro de la boîte (LCD Phone retrouve la pièce et son prix) ou à la main */
+const stF=n=>{n=lnormS(n);return /ecran|lcd|oled/.test(n)?'Écran':/batter/.test(n)?'Batterie':/vitre/.test(n)?'Vitre arrière':/connecteur|charge/.test(n)?'Connecteur de charge':/camera avant|face ?id/.test(n)?'Caméra avant':/camera/.test(n)?'Caméra':/haut[- ]?parleur/.test(n)?'Haut-parleur':/chassis/.test(n)?'Châssis complet':'Autre'};
+const stPay=i=>i?(i.paye&&i.paye.prix!=null?i.paye.prix:i.prix):null;
+function stDemoCode(code){const m=stModel()||'iPhone 13';return {code,exact:true,items:[{exact:true,vid:'demo-c1',sku:code,nom:'Ecran '+m+' In-Cell RJ (démo)',qualite:'Compatible',att:'Noir',prix:29,paye:{prix:27.5,le:'2026-12-18',n:'C-1234'},modeles:[m]}]}}
+async function stCode(code){code=String(code||'').replace(/\s+/g,'');const box=$('st-found');if(!box)return;
+  if(!code){box.innerHTML='';return}
+  STK.code={loading:true,code};STK.pick=0;stFound();
+  try{const x=DEMO?stDemoCode(code):await call('lcdCode',TOKEN,code);STK.code=x}catch(e){STK.code={err:String(e.message||e).replace(/^Error: /,''),code};if(String(e).includes('SESSION'))relog()}
+  stFound()}
+function stFound(){const box=$('st-found');if(!box)return;const x=STK.code;if(!x){box.innerHTML='';return}
+  if(x.loading){box.innerHTML='<p class="stnote">Recherche de la pièce chez LCD Phone…</p>';return}
+  if(x.err){box.innerHTML=`<p class="sterr">⚠ ${esc(x.err)}</p><button type="button" data-stmode="man">✍️ Ajouter la pièce à la main</button>`;return}
+  if(!x.items||!x.items.length){box.innerHTML=`<p class="sterr">⚠ Aucune pièce LCD Phone avec le numéro ${esc(x.code)}.</p><button type="button" data-stmode="man">✍️ Ajouter la pièce à la main</button>`;return}
+  const lm=lnormS(stModel());
+  box.innerHTML=(x.exact?'':`<p class="stnote">Numéro pas reconnu exactement : pièces les plus proches. Choisissez la bonne, sinon ajoutez-la à la main.</p>`)+
+   x.items.map((i,k)=>{const bad=lm&&i.modeles&&i.modeles.length&&!i.modeles.some(n=>lnormS(n)===lm);return `<button type="button" class="stpick${k===STK.pick?' on':''}" data-stpick="${k}"><b>${esc(i.nom)}</b><small>${[i.qualite,i.att,i.sku?'réf. '+i.sku:''].filter(Boolean).map(esc).join(' · ')}</small>
+     ${i.paye?`<span class="stpaid">Payé ${eur(i.paye.prix)} HT${i.paye.le?' le '+esc(i.paye.le.split('-').reverse().join('/')):''}</span>`:''}${i.prix!=null?`<small>Prix LCD Phone aujourd’hui : ${eur(i.prix)} HT</small>`:''}${bad?`<small class="sterr">⚠ Pièce prévue pour ${esc(i.modeles.join(', '))}, pas pour ce téléphone</small>`:''}</button>`}).join('')+
+   `<label>Prix de la pièce (€ HT)<input id="st-cprix" inputmode="decimal" value="${stPay(x.items[STK.pick])==null?'':(+stPay(x.items[STK.pick])).toFixed(2).replace('.',',')}"></label>
+    <label class="stph">📸 Photo de la pièce (facultatif)<input type="file" id="st-ph2" accept="image/*" capture="environment"></label><div id="st-phv2" class="phs"></div>
+    <button type="button" class="yel" id="st-addc">➕ Ajouter au prix d’achat</button>`}
+// appareil + prix d’achat : ceux du téléphone, ou tapés au premier ajout
+function stBase(say){const p=STK.cur;const base={model:p.model,lcdm:p.lcdm,couleur:p.couleur,achat:p.achat,src:p.src,pc:p.pc||null};
   if($('st-model')){base.model=$('st-model').value.trim();base.lcdm='';base.achat=parseFloat(String($('st-achat').value).replace(',','.'));base.src='main';
-    if(!base.model)return say('⚠ Indiquez l’appareil.');if(!(base.achat>=0))return say('⚠ Indiquez le prix d’achat du téléphone.')}
-  STK.busy=true;b.disabled=true;b.textContent='Envoi de la photo…';
-  try{let ph=STK.photo.id;if(!ph){const bl=await shrink(STK.photo.file);if(DEMO){ph=URL.createObjectURL(bl)}else{const a=await ASSETS.upload(bl);ph=a.id}STK.photo.id=ph}
-    b.textContent='Ajout…';
-    const np=await stApi('stockAddPart',p.imei,base,{f:pf,nom,q:pf==='Écran'?$('st-q').value:'',prix,vid:o&&o.value?o.value:'',photo:ph.startsWith('blob:')?'':ph,src:o&&o.value?'lcd':'main'});
+    if(!base.model){say('⚠ Indiquez l’appareil (en haut).');return null}if(!(base.achat>=0)){say('⚠ Indiquez le prix d’achat du téléphone (en haut).');return null}}
+  return base}
+async function stAdd(kind){if(STK.busy)return;const p=STK.cur,b=$(kind==='code'?'st-addc':'st-add');if(!p||!b)return;
+  const say=t=>{let e=$('st-err');if(!e||e.previousElementSibling!==b){if(e)e.remove();e=document.createElement('p');e.id='st-err';e.className='sterr';b.after(e)}e.textContent=t};
+  let part;
+  if(kind==='code'){const i=STK.code&&STK.code.items&&STK.code.items[STK.pick];if(!i)return say('⚠ Choisissez la pièce.');
+    const prix=parseFloat(String($('st-cprix').value).replace(',','.'));if(!(prix>=0))return say('⚠ Indiquez le prix de la pièce.');
+    part={f:stF(i.nom),nom:i.nom+(i.att?' · '+i.att:''),q:'',prix,vid:i.vid||'',src:'lcd',code:STK.code.code}}
+  else{if(!STK.photo)return say('⚠ Prenez d’abord la photo de la pièce posée.');
+    const pf=$('st-f').value,o=!$('st-lcdl').hidden&&$('st-lcd').selectedOptions[0];
+    const prix=parseFloat(String($('st-prix').value).replace(',','.'));if(!(prix>=0))return say('⚠ Indiquez le prix de la pièce.');
+    const nom=o&&o.value?o.dataset.n:(($('st-nom').value||'').trim()||pf+(pf==='Écran'?' '+(QUAL.find(x=>x[0]===$('st-q').value)||['',''])[1]:''));
+    part={f:pf,nom,q:pf==='Écran'?$('st-q').value:'',prix,vid:o&&o.value?o.value:'',src:o&&o.value?'lcd':'main'}}
+  const base=stBase(say);if(!base)return;
+  STK.busy=true;b.disabled=true;b.textContent=STK.photo?'Envoi de la photo…':'Ajout…';
+  try{let ph='';if(STK.photo){ph=STK.photo.id;if(!ph){const bl=await shrink(STK.photo.file);if(DEMO){ph=URL.createObjectURL(bl)}else{const a=await ASSETS.upload(bl);ph=a.id}STK.photo.id=ph}}
+    b.textContent='Ajout…';part.photo=ph&&!ph.startsWith('blob:')?ph:'';
+    const np=await stApi('stockAddPart',p.imei,base,part);
     if(DEMO&&ph.startsWith('blob:')){np.parts[np.parts.length-1].photo=ph;STK.demo[p.imei].parts[STK.demo[p.imei].parts.length-1].photo=ph}
-    STK.cur=np;STK.info={known:true};STK.photo=null;stKeep(np);stCard();setSync(`✓ ${nom} ajoutée : prix de revient ${eur(np.revient)}`);stDraw()}
+    STK.cur=np;STK.info={known:true};STK.photo=null;STK.code=null;stKeep(np);stCard();setSync(`✓ ${part.nom} ajoutée : prix de revient ${eur(np.revient)}`);stDraw()}
   catch(e){say('⚠ '+String(e.message||e).replace(/^Error: /,''));if(String(e).includes('SESSION'))relog()}
-  finally{STK.busy=false;const bb=$('st-add');if(bb){bb.disabled=false;bb.textContent='➕ Ajouter au prix d’achat'}}}
+  finally{STK.busy=false;const bb=$(kind==='code'?'st-addc':'st-add');if(bb){bb.disabled=false;bb.textContent='➕ Ajouter au prix d’achat'}}}
 document.addEventListener('change',e=>{const t=e.target;if(!t.id||!t.id.startsWith('st-'))return;
   if(t.id==='st-imei'){const v=stImei(t.value);if(/^\d{15}$/.test(v))stOpen(v);return}
+  if(t.id==='st-code')return stCode(t.value);
+  if(t.id==='st-ph2'){const f=t.files&&t.files[0];if(!f)return;STK.photo={file:f};$('st-phv2').innerHTML=`<span class="ph"><img alt="Photo de la pièce" src="${URL.createObjectURL(f)}"></span>`;return}
   if(t.id==='st-f'||t.id==='st-q')return stPart();if(t.id==='st-lcd')return stPick();
   if(t.id==='st-ph'){const f=t.files&&t.files[0];if(!f)return;STK.photo={file:f};$('st-phv').innerHTML=`<span class="ph"><img alt="Photo de la pièce" src="${URL.createObjectURL(f)}"></span>`;const er=$('st-err');if(er)er.textContent=''}});
 document.addEventListener('input',e=>{if(e.target.id==='st-q2')stList()});
-document.addEventListener('keydown',e=>{if(e.target.id==='st-imei'&&e.key==='Enter'){e.preventDefault();stOpen(e.target.value)}});
+document.addEventListener('keydown',e=>{if(e.target.id==='st-imei'&&e.key==='Enter'){e.preventDefault();stOpen(e.target.value)}if(e.target.id==='st-code'&&e.key==='Enter'){e.preventDefault();stCode(e.target.value)}});
 document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('#st-go'))return stOpen($('st-imei').value);
   const o=t.closest('[data-stopen]');if(o){$('st-imei').value=o.dataset.stopen;return stOpen(o.dataset.stopen)}
-  if(t.closest('#st-add'))return stAdd();
+  if(t.closest('#st-add'))return stAdd('man');
+  if(t.closest('#st-addc'))return stAdd('code');
+  const md=t.closest('[data-stmode]');if(md){STK.mode=md.dataset.stmode;$('st-scan').hidden=STK.mode!=='scan';$('st-man').hidden=STK.mode!=='man';document.querySelectorAll('.stmodes [data-stmode]').forEach(x=>x.classList.toggle('yel',x.dataset.stmode===STK.mode));if(STK.mode==='man')stPart();return}
+  const pk=t.closest('[data-stpick]');if(pk){STK.pick=+pk.dataset.stpick;stFound();return}
   const d=t.closest('[data-stdel]');if(d&&STK.cur){if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Retirer ?';setTimeout(()=>{if(d.isConnected){d.dataset.sure='';d.textContent='✕'}},4000);return}
     try{const np=await stApi('stockDelPart',STK.cur.imei,d.dataset.stdel);STK.cur=np;stKeep(np);stCard();setSync('✓ Pièce retirée');stDraw()}catch(x){setSync('⚠ '+String(x.message||x).replace(/^Error: /,''),true)}return}
   if(t.closest('#st-fix')){$('st-fixbox').innerHTML=`<div class="stfix"><input id="st-fixv" inputmode="decimal" value="${STK.cur.achat==null?'':STK.cur.achat}"><button type="button" class="yel" id="st-fixok">Enregistrer</button></div>`;return}
@@ -2045,7 +2083,8 @@ const $=i=>document.getElementById(i);
 const luhn=s=>{let t=0;for(let i=0;i<15;i++){let d=+s[14-i];if(i%2){d*=2;if(d>9)d-=9}t+=d}return t%10===0};
 const imeis=txt=>{const out=[];String(txt||'').split(/\n/).forEach(l=>{(l.replace(/[\s\u00a0\-\/.:]/g,'').match(/\d+/g)||[]).forEach(n=>{if(n.length===15&&luhn(n)&&!/^0+$/.test(n)&&!out.includes(n))out.push(n)})});return out};
 window.PR_imeis=imeis;
-let T=null,ST=null,RUN=false,DET=null,OCR=null,OCRB=false,lastO=0,DONE=false;
+let T=null,ST=null,RUN=false,DET=null,OCR=null,OCRB=false,lastO=0,DONE=false,MODE='imei';/* v71 : MODE code = numéro de la boîte d’une pièce (code-barres seulement) */
+const codes=list=>{const o=[];list.forEach(v=>{v=String(v||'').replace(/\s+/g,'');if(/^[A-Za-z0-9._\/-]{3,64}$/.test(v)&&!o.includes(v))o.push(v)});return o.slice(0,4)};
 const say=(t,c)=>{const e=$('sc-s');e.textContent=t;e.className='scs'+(c?' '+c:'')};
 const loadJs=u=>new Promise((ok,ko)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>ko(new Error('load'));document.head.appendChild(e)});
 async function getDet(){if(DET)return DET;let BD=window.BarcodeDetector;try{if(BD){const f=await BD.getSupportedFormats();if(!f.includes('code_128'))BD=null}}catch(e){BD=null}
@@ -2055,26 +2094,27 @@ async function getOcr(){if(OCR)return OCR;if(!window.Tesseract)await loadJs('htt
 function crop(src,w,h,full){const x=full?0:w*.06,y=full?0:h*.30,cw=full?w:w*.88,ch=full?h:h*.40;const k=Math.min(1600/cw,2);const c=document.createElement('canvas');c.width=Math.round(cw*k);c.height=Math.round(ch*k);const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(src,x,y,cw,ch,0,0,c.width,c.height);
   const d=g.getImageData(0,0,c.width,c.height),p=d.data;let sum=0;for(let i=0;i<p.length;i+=4){const v=.3*p[i]+.59*p[i+1]+.11*p[i+2];p[i]=p[i+1]=p[i+2]=v;sum+=v}const inv=sum/(p.length/4)<110;if(inv)for(let i=0;i<p.length;i+=4){p[i]=p[i+1]=p[i+2]=255-p[i]}g.putImageData(d,0,0);return c}
 async function ocr(src,w,h,full){const o=await getOcr();const r=await o.recognize(crop(src,w,h,full));return r.data.text||''}
-function found(list){if(DONE||!list.length)return false;if(list.length===1){apply(list[0]);return true}DONE=true;RUN=false;say('Plusieurs IMEI trouvés : touchez le bon (souvent le 1er).','ok');const ch=$('sc-ch');ch.innerHTML=list.map(v=>'<button type="button" data-imv="'+v+'">'+v+'</button>').join('');ch.hidden=false;return true}
-function apply(v){DONE=true;if(T){T.value=v;T.dispatchEvent(new Event('input',{bubbles:true}));T.dispatchEvent(new Event('change',{bubbles:true}))}try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}say('✓ IMEI trouvé : '+v,'ok');setTimeout(()=>{close();try{T&&T.focus()}catch(e){}},700)}
+function found(list){if(DONE||!list.length)return false;if(list.length===1){apply(list[0]);return true}DONE=true;RUN=false;say(MODE==='code'?'Plusieurs codes trouvés : touchez le bon.':'Plusieurs IMEI trouvés : touchez le bon (souvent le 1er).','ok');const ch=$('sc-ch');ch.innerHTML=list.map(v=>'<button type="button" data-imv="'+v+'">'+v+'</button>').join('');ch.hidden=false;return true}
+function apply(v){DONE=true;if(T){T.value=v;T.dispatchEvent(new Event('input',{bubbles:true}));T.dispatchEvent(new Event('change',{bubbles:true}))}try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}say((MODE==='code'?'✓ Code trouvé : ':'✓ IMEI trouvé : ')+v,'ok');setTimeout(()=>{close();try{T&&T.focus()}catch(e){}},700)}
 function stop(){RUN=false;if(ST){ST.getTracks().forEach(t=>t.stop());ST=null}$('sc-v').srcObject=null}
 function close(){stop();if($('dscan').open)$('dscan').close()}
 async function loop(){if(!RUN)return;const v=$('sc-v');if(v.readyState>=2&&v.videoWidth){
-  try{const d=await getDet();const c=await d.detect(v);if(found(imeis(c.map(x=>x.rawValue).join('\n'))))return}catch(e){}
-  if(!OCRB&&Date.now()-lastO>1200){lastO=Date.now();OCRB=true;ocr(v,v.videoWidth,v.videoHeight).then(t=>{if(RUN)found(imeis(t))}).catch(()=>{}).finally(()=>{OCRB=false})}}
+  try{const d=await getDet();const c=await d.detect(v);if(found(MODE==='code'?codes(c.map(x=>x.rawValue)):imeis(c.map(x=>x.rawValue).join('\n'))))return}catch(e){}
+  if(MODE!=='code'&&!OCRB&&Date.now()-lastO>1200){lastO=Date.now();OCRB=true;ocr(v,v.videoWidth,v.videoHeight).then(t=>{if(RUN)found(imeis(t))}).catch(()=>{}).finally(()=>{OCRB=false})}}
   setTimeout(loop,250)}
-async function open(id){T=$(id);DONE=false;OCRB=false;lastO=0;$('sc-ch').hidden=true;$('sc-ch').innerHTML='';$('sc-f').value='';say('Mettez dans le cadre jaune le code-barres IMEI (boîte, étiquette) ou les chiffres de l’écran *#06#.');$('dscan').showModal();
-  getDet().catch(()=>{});getOcr().catch(()=>{});
+async function open(id,mode){T=$(id);MODE=mode||'imei';DONE=false;OCRB=false;lastO=0;$('sc-ch').hidden=true;$('sc-ch').innerHTML='';$('sc-f').value='';$('sc-t').textContent=MODE==='code'?'🏷️ Scanner le code de la boîte':'📷 Scanner l’IMEI';say(MODE==='code'?'Mettez dans le cadre jaune le code-barres de la boîte de la pièce.':'Mettez dans le cadre jaune le code-barres IMEI (boîte, étiquette) ou les chiffres de l’écran *#06#.');$('dscan').showModal();
+  getDet().catch(()=>{});if(MODE!=='code')getOcr().catch(()=>{});
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('Caméra pas disponible ici : prenez une photo avec le bouton dessous.','bad');return}
   try{ST=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});if(!$('dscan').open){stop();return}
     const tr=ST.getVideoTracks()[0];try{const cp=tr.getCapabilities&&tr.getCapabilities();if(cp&&cp.focusMode&&cp.focusMode.includes('continuous'))await tr.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
     const v=$('sc-v');v.srcObject=ST;await v.play().catch(()=>{});RUN=true;loop()}
   catch(e){say('La caméra est refusée ou occupée. Autorisez la caméra pour ce site, ou prenez une photo avec le bouton dessous.','bad')}}
 async function fromFile(f){if(!f)return;stop();DONE=false;say('Lecture de la photo…');try{const img=await createImageBitmap(f);
-  try{const d=await getDet();const c=await d.detect(img);if(found(imeis(c.map(x=>x.rawValue).join('\n'))))return}catch(e){}
+  try{const d=await getDet();const c=await d.detect(img);if(found(MODE==='code'?codes(c.map(x=>x.rawValue)):imeis(c.map(x=>x.rawValue).join('\n'))))return}catch(e){}
+  if(MODE==='code'){say('Pas de code-barres lisible sur la photo. Tapez le numéro de la boîte à la main.','bad');return}
   const t=await ocr(img,img.width,img.height,true);if(!found(imeis(t)))say('Pas d’IMEI lisible sur la photo. Rapprochez-vous, évitez les reflets, ou tapez-le à la main.','bad')}
   catch(e){say('Impossible de lire la photo. Tapez l’IMEI à la main.','bad')}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-scan]');if(!b)return;e.preventDefault();e.stopPropagation();open(b.dataset.scan)},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-scan],[data-scancode]');if(!b)return;e.preventDefault();e.stopPropagation();if(b.dataset.scancode)open(b.dataset.scancode,'code');else open(b.dataset.scan)},true);
 $('sc-x').addEventListener('click',close);$('dscan').addEventListener('close',stop);$('dscan').addEventListener('cancel',stop);
 $('sc-ch').addEventListener('click',e=>{const b=e.target.closest('[data-imv]');if(b)apply(b.dataset.imv)});
 $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0]));
@@ -2112,7 +2152,7 @@ $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0
 .stcard{border:1px solid var(--pl);border-radius:12px;padding:12px;display:grid;gap:7px;max-width:460px}.sthd small{display:block;color:var(--pm);font-size:12px}
 .stl{display:flex;justify-content:space-between;gap:10px;font-size:14px}.stl>span:last-child{white-space:nowrap}.sttot{border-top:1px solid var(--pl);padding-top:7px;font-weight:700;font-size:15px}
 .stnote{color:var(--pm);font-size:12px;margin:8px 0 0}.sttodo{margin:0;padding-left:4px;list-style:none;display:grid;gap:8px;font-size:14px}
-.sth{margin:16px 0 8px;font-size:16px}.stadd{display:grid;gap:10px}.stadd label,.stbox label{display:grid;gap:4px;font-size:14px}
+.sth{margin:16px 0 8px;font-size:16px}.stmodes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.stpick{display:grid;gap:3px;text-align:left;width:100%;background:var(--fill);border:2px solid transparent;border-radius:12px;padding:10px 12px;color:inherit;font:inherit;cursor:pointer}.stpick.on{border-color:#ffd60a}.stpick small{color:var(--pm);font-size:12px}.stpaid{color:var(--ok);font-weight:700;font-size:14px}.stadd{display:grid;gap:10px}.stadd label,.stbox label{display:grid;gap:4px;font-size:14px}
 .stsrc{display:inline-block;margin-top:4px;font-size:12px;color:var(--ok)}.stl small{color:var(--pm);font-size:12px}.stl small a{color:inherit}
 .stdel{color:var(--bad)!important;font-size:13px}.sterr{color:var(--bad);font-size:14px;margin:0}.stgo{width:100%;margin-top:10px}
 .stph{background:var(--fill);border-radius:12px;padding:12px}.stfix{display:flex;gap:8px;margin:4px 0}.stfix input{flex:1}
