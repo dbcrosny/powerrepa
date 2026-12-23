@@ -126,7 +126,7 @@ header h1{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.05;font-weight:8
 @media(max-width:860px){header{position:static}}
 </style>
 <header>
-  <div class="hrow"><h1 id="apph">Power Repa<span class="sig">by Anas</span><button type="button" id="appsw" class="appsw" aria-haspopup="menu" aria-expanded="false" aria-controls="appmenu" title="Autres applications Power"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h1><span class="hme"><span class="chip"><span id="shopname">DBC Rosny 2</span><span class="dt"> · <span id="today"></span></span></span><span class="chip"><span id="whoami"></span><button id="b-out" class="lnk bout">⎋ Se déconnecter</button></span><button id="t-b2b" class="b2b" hidden title="Tout ce que Rosny fait pour les autres boutiques">🤝 Rosny B2B<span class="mbadge" id="m-badge2" hidden></span></button><button id="t-gear" class="gear" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></span></div>
+  <div class="hrow"><h1 id="apph">Power Repa<span class="sig">by Anas</span><button type="button" id="appsw" class="appsw" aria-haspopup="menu" aria-expanded="false" aria-controls="appmenu" title="Autres applications Power"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h1><span class="hme"><span class="chip"><span id="shopname">DBC Rosny 2</span><span class="dt"> · <span id="today"></span></span></span><span class="chip"><span id="whoami"></span><button id="b-out" class="lnk bout">⎋ Se déconnecter</button></span><button id="t-b2b" class="b2b" hidden title="Tout ce que Rosny fait pour les autres boutiques">🤝 Rosny B2B<span class="mbadge" id="m-badge2" hidden></span></button><button id="t-gear" class="gear" aria-label="Menu" title="Menu" aria-haspopup="menu" aria-expanded="false" aria-controls="gmenu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></span></div>
   <div class="seg" id="who" aria-label="Voir l’écran de"></div>
   <div class="tabs"><button id="t-board" aria-pressed="true">Tableau</button><button id="t-parts" aria-pressed="false">Pièces</button><button id="t-micro" aria-pressed="false" hidden>Micro-soudure<span class="mbadge" id="m-badge" hidden></span></button><button id="t-set" aria-pressed="false">Réglages</button></div>
   <p class="sample"><span id="sync">Connexion…</span></p>
@@ -274,6 +274,11 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
     <section class="stbox"><h3>Pièces en stock</h3><input type="search" id="sp-q" placeholder="🔍 Pièce, référence, fournisseur" aria-label="Rechercher une pièce"><div id="sp-list"></div></section>
   </div>
   <div id="st-inv" hidden></div>
+</div></main>
+<main id="v-stats" style="display:none"><div class="in">
+  <div class="mtop"><div><h2>📊 Stats</h2><p id="sts-sub">Réparations de la boutique</p></div></div>
+  <div class="stseg sts4" role="group" aria-label="Période"><button type="button" data-sts="day">Aujourd’hui</button><button type="button" data-sts="week">7 jours</button><button type="button" data-sts="month">Ce mois</button><button type="button" data-sts="year">Cette année</button></div>
+  <div id="sts-body"></div>
 </div></main>
 <main id="v-set"><div class="in">
   <section class="box" aria-labelledby="th-t">
@@ -998,9 +1003,9 @@ function renderParts(){
       ${acts}</article>`}).join(''):'<p class="empty">Rien ici pour le moment.</p>';
 }
 function render(){try{mailWarn()}catch(e){}
-  if(S.view==='set'&&S.me!=='all')S.view='board';
+  if((S.view==='set'||S.view==='stats')&&S.me!=='all')S.view='board';
   renderWho();if(S.me===BUYER)S.view='parts';$('t-board').style.display=S.me===BUYER?'none':'';$('b-new').style.display=S.me===BUYER?'none':'';$('p-who').textContent=S.me===BUYER?'Commandes'+(ME_NAME?' · '+ME_NAME:'')+' · toutes les réparations':'Tableau pièces';
-  $('t-board').setAttribute('aria-pressed',S.view==='board');$('t-parts').setAttribute('aria-pressed',S.view==='parts');$('t-set').setAttribute('aria-pressed',S.view==='set');$('t-gear').setAttribute('aria-pressed',S.view==='set');$('v-set').style.display=S.view==='set'?'block':'none';$('t-set').style.display=S.me==='all'?'':'none';$('t-gear').style.display=S.me==='all'?'':'none';
+  $('t-board').setAttribute('aria-pressed',S.view==='board');$('t-parts').setAttribute('aria-pressed',S.view==='parts');$('t-set').setAttribute('aria-pressed',S.view==='set');$('t-gear').setAttribute('aria-pressed',S.view==='set'||S.view==='stats');$('v-set').style.display=S.view==='set'?'block':'none';$('v-stats').style.display=S.view==='stats'?'block':'none';document.body.classList.toggle('v-stats',S.view==='stats');if(S.view==='stats'){$('b-new').style.display='none';stsDraw()}$('t-set').style.display=S.me==='all'?'':'none';$('t-gear').style.display=S.me==='all'?'':'none';
   if(S.view==='micro'&&(!microOk()||S.me===BUYER))S.view='board';const b2b=microOk()&&(DEMO||SHOPID==='rosny');$('t-micro').hidden=!microOk()||S.me===BUYER;$('t-micro').firstChild.nodeValue=b2b?(matchMedia('(max-width:700px)').matches?'Rosny B2B':'🤝 Rosny B2B'):'Prestataire';$('t-b2b').hidden=true;/* v52 (choix d’Anas) : Rosny B2B est un onglet à côté de Pièces */$('t-b2b').setAttribute('aria-pressed',S.view==='micro');$('t-micro').setAttribute('aria-pressed',S.view==='micro');$('v-micro').style.display=S.view==='micro'?'block':'none';if(S.view==='micro')$('b-new').style.display='none';
   $('v-board').style.display=S.view==='board'?'block':'none';$('v-parts').style.display=S.view==='parts'?'block':'none';$('v-stock').style.display=S.view==='stock'?'block':'none';{const st=S.view==='stock',h=$('apph');document.body.classList.toggle('app-stock',st);if(h&&h.firstChild&&h.firstChild.nodeType===3)h.firstChild.nodeValue=st?'Power Stock':'Power Repa';try{document.title=(st?'Power Stock':'Power Repa')+(typeof SHOP!=='undefined'&&SHOP?' · '+SHOP:'')}catch(e){}}if(S.view==='stock')stInit();if(S.view==='stock')$('b-new').style.display='none';document.querySelectorAll('#appmenu .appit[data-app="repa"],#appmenu .appit[data-app="stock"]').forEach(x=>{const on=x.dataset.app===(S.view==='stock'?'stock':'repa');x.classList.toggle('on',on);x.querySelector('.appst').textContent=on?'✓':''});
   renderFirst();renderTeam();renderRank();renderBoard();renderParts();renderMicro();
@@ -1375,7 +1380,8 @@ document.addEventListener('click',e=>{
   if(b.id==='t-parts'){S.view='parts';return refresh()}
   if(b.id==='t-b2b'){S.view='micro';pullMicro();return refresh()}
   if(b.id==='t-micro'){S.view='micro';pullMicro();return refresh()}
-  if(b.id==='t-set'||b.id==='t-gear'){S.view='set';return refresh()}
+  if(b.id==='t-set'){S.view='set';return refresh()}
+  if(b.id==='t-gear'){gmToggle();return}
   if(b.id==='lcd-check'){if(DEMO){$('lcd-stat').textContent='Démo : rien n’est enregistré.';return}$('lcd-stat').textContent='Test…';const k=$('lcd-key').value.trim();
     (k?call('setLcdKey',TOKEN,k):call('lcdTest',TOKEN)).then(x=>{$('lcd-key').value='';$('lcd-stat').textContent=x.set?`✓ Connecté · compte ${x.compte}`:'Pas encore de clé';for(const q in LCD)delete LCD[q];if(k)setSync('✓ Clé LCD-Phone enregistrée');render()}).catch(e=>{$('lcd-stat').textContent='⚠ '+String(e.message||e).replace(/^Error: /,'')});return}
   if(b.id==='dy-check'){dySearch();return}
@@ -1526,6 +1532,72 @@ function save(){
   if(!TOKEN)return;
   for(const r of S.items){const j=JSON.stringify(r);if(last[r.id]===j)continue;last[r.id]=j;pendSave.add(r.id);
     call('saveRepair',TOKEN,j).then(()=>{pendSave.delete(r.id);setSync('✓ Enregistré')}).catch(err=>{pendSave.delete(r.id);delete last[r.id];setSync('⚠ Échec de l’enregistrement, réessayez',true);if(String(err).includes('SESSION'))relog()})}}
+/* ===== Stats (v74, demande d’Anas le 23/12/2026) : menu des 3 barres → Stats, gérant seulement.
+   Calculées dans la page à partir des fiches (rien de nouveau côté Google). Une réparation compte le jour où elle est terminée
+   (« Terminé, prévenir le client », sinon date de la fiche prête). Chiffre = prix des réparations clients terminées (SAV et annulées à 0). */
+let STS='month',stsDemo=0;
+function gmToggle(open){const m=$('gmenu'),b=$('t-gear');if(!m||!b)return;const o=open==null?m.hidden:open;if(o){const r=b.getBoundingClientRect();m.style.top=Math.round(r.bottom+8)+'px';m.style.right=Math.max(8,Math.round(innerWidth-r.right))+'px';m.style.left='auto';
+  m.querySelectorAll('[data-gm]').forEach(x=>{const on=x.dataset.gm===S.view;x.classList.toggle('on',on)})}m.hidden=!o;b.setAttribute('aria-expanded',String(o))}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-gm]');if(g){gmToggle(false);S.view=g.dataset.gm;refresh();scrollTo(0,0);return}
+  const m=$('gmenu');if(m&&!m.hidden&&!e.target.closest('#gmenu')&&!e.target.closest('#t-gear'))gmToggle(false);
+  const p=e.target.closest('[data-sts]');if(p){STS=p.dataset.sts;stsDraw()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('gmenu')&&!$('gmenu').hidden)gmToggle(false)});
+const stsEnd=r=>r.fin&&r.fin.at?r.fin.at:r.step>=5&&r.due?+parse(r.due):null;
+const stsCost=r=>r.cost!=null?+r.cost:r.lcdPick&&r.lcdPick.prix!=null?+r.lcdPick.prix:r.part&&r.part.p!=null?+r.part.p:null;
+const stsEur=n=>Math.round(n).toLocaleString('fr-FR')+' €';
+function stsFrom(k){const d=new Date();d.setHours(0,0,0,0);if(k==='week')d.setDate(d.getDate()-6);if(k==='month')d.setDate(1);if(k==='year'){d.setMonth(0,1)}return +d}
+function stsDraw(){const box=$('sts-body');if(!box)return;if(DEMO&&!stsDemo){stsDemo=1;/* démo : quelques SAV terminés, avec ou sans prix de pièce */S.items.filter(r=>r.step>=5&&!r.sav&&!r.cancel).slice(0,14).forEach((r,i)=>{if(i%2)return;r.sav=true;r.savr=i%4===0;r.price=0;r.cost=i%6===2?null:[18.5,42,9.9,27.5,64,13.9,31][i%7];if(r.cost==null){delete r.cost;delete r.lcdPick;r.part=null}})}document.querySelectorAll('[data-sts]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sts===STS)));
+  const from=stsFrom(STS),len=Date.now()-from,prev=from-Math.max(len,864e5);const all=S.items||[];
+  const inP=(r,a,b)=>{const t=stsEnd(r);return t!=null&&t>=a&&t<b};
+  const kind=r=>r.sav?(r.savr?'savr':'savv'):'cli';
+  // un pôle : nombre, chiffre (clients), coût des pièces (perte pour les SAV)
+  const pole=(D,k)=>{const L=D.filter(r=>kind(r)===k&&!r.cancel),done=L.filter(r=>!r.npc&&!r.diagOnly&&!r.nr),wc=done.filter(r=>stsCost(r)!=null);
+    return {L,n:done.length,npc:L.filter(r=>r.npc).length,diag:L.filter(r=>r.diagOnly).length,ca:k==='cli'?L.reduce((x,r)=>x+(+r.price||0),0):0,
+      cost:wc.reduce((x,r)=>x+stsCost(r),0),wc:wc.length,nocost:done.filter(r=>stsCost(r)==null)}};
+  const per=(a,b)=>{const D=all.filter(r=>inP(r,a,b));return {D,cli:pole(D,'cli'),savr:pole(D,'savr'),savv:pole(D,'savv'),ann:D.filter(r=>r.cancel).length}};
+  const A=per(from,Date.now()+864e5),B=per(prev,from);
+  const perte=P=>P.savr.cost+P.savv.cost;
+  const ev=(a,b,inv)=>{if(!b)return '';const d=Math.round((a-b)/b*100);const good=inv?d<=0:d>=0;return `<small class="${good?'up':'down'}">${d>=0?'▲':'▼'} ${Math.abs(d)} %</small>`};
+  const open=all.filter(r=>r.step<5),late=open.filter(lateOf).length;
+  const top=(arr,key,n)=>{const c={};arr.forEach(r=>{const k=key(r);if(k)c[k]=(c[k]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,n)};
+  const bars=(L)=>{const mx=Math.max(1,...L.map(x=>x[1]));return L.length?L.map(([k,v])=>`<div class="stsb"><span>${esc(k)}</span><i style="width:${Math.max(4,v/mx*100)}%"></i><b>${v}</b></div>`).join(''):'<p class="stnote">Rien sur cette période.</p>'};
+  const who=top(A.cli.L.filter(r=>r.fin&&r.fin.by&&!r.diagOnly),r=>r.fin.by,8);
+  const mod=top(A.D.filter(r=>!r.cancel),r=>short(r.model||''),6);
+  const pan=top(A.D.filter(r=>!r.cancel),r=>r.fault||(r.sym||'').split(' + ')[0],6);
+  const lbl={day:'aujourd’hui',week:'sur 7 jours',month:'ce mois-ci',year:'cette année'}[STS],cmp={day:'hier',week:'7 jours d’avant',month:'mois d’avant',year:'année d’avant'}[STS];
+  $('sts-sub').textContent='Réparations '+lbl+' · comparé à '+cmp;
+  const L=(t,v,c)=>`<div class="stsl"><span>${t}</span><b class="${c||''}">${v}</b></div>`;
+  const C=A.cli;
+  const savCard=(P,Q,tit,ic)=>`<section class="stbox stspole"><h3>${ic} ${tit} <span class="stsn">${P.n}</span></h3>
+     ${L('SAV réparés',P.n+ev(P.n,Q.n,true).replace('<small','<small style="margin-left:6px"'))}
+     ${L('Perte (prix d’achat des pièces)',stsEur(P.cost),P.cost?'bad':'')}
+     ${P.n?L('Perte moyenne par SAV',P.wc?stsEur(P.cost/P.wc):'—'):''}
+     ${P.npc?L('Garantie refusée (pas de perte)',P.npc):''}
+     ${P.nocost.length?`<p class="stnote">⚠ ${P.nocost.length} SAV sans prix de pièce : à compléter plus bas, sinon la perte est sous-estimée.</p>`:''}</section>`;
+  const cm=C.L.filter(r=>!r.npc&&!r.diagOnly&&!r.nr&&stsCost(r)!=null);const mg=cm.reduce((x,r)=>x+(+r.price||0)-stsCost(r),0);
+  const miss=A.savr.nocost.concat(A.savv.nocost);
+  box.innerHTML=`<div class="stsk">
+     <div><small>Chiffre des réparations</small><b>${stsEur(C.ca)}</b>${ev(C.ca,B.cli.ca)}</div>
+     <div class="perte"><small>Perte (SAV)</small><b>${stsEur(perte(A))}</b>${ev(perte(A),perte(B),true)}</div>
+     <div><small>Réparations clients</small><b>${C.n}</b>${ev(C.n,B.cli.n)}</div>
+     <div><small>SAV</small><b>${A.savr.n+A.savv.n}</b><small>${A.savr.n} répa · ${A.savv.n} vente</small></div></div>
+   <section class="stbox stspole"><h3>🔧 Réparations clients <span class="stsn">${C.n}</span></h3>
+     ${L('Chiffre',stsEur(C.ca))}${L('Panier moyen',C.n?stsEur(C.L.filter(r=>!r.npc&&!r.diagOnly&&!r.nr).reduce((x,r)=>x+(+r.price||0),0)/C.n):'—')}
+     ${L('Prix d’achat des pièces',C.wc?stsEur(C.cost):'—')}${L('Marge sur pièces',cm.length?stsEur(mg):'—','ok')}
+     ${C.diag?L('Diagnostics seuls (client a refusé)',C.diag):''}${A.ann?L('Annulées',A.ann):''}
+     ${C.wc<C.n?`<p class="stnote">Marge calculée sur ${C.wc} réparation${C.wc>1?'s':''} sur ${C.n} (prix de pièce connu).</p>`:''}</section>
+   ${savCard(A.savr,B.savr,'SAV réparation','🛠️')}
+   ${savCard(A.savv,B.savv,'SAV vente','📦')}
+   ${miss.length?`<section class="stbox"><h3>💶 Prix des pièces SAV à compléter</h3><p class="stnote" style="margin:0 0 6px">Tapez le prix d’achat HT de la pièce posée : il compte tout de suite dans la perte.</p>
+     ${miss.slice(0,30).map(r=>`<div class="stsmiss"><span><b>#${r.id} · ${esc(short(r.model||''))}</b><small>${r.savr?'SAV répa':'SAV vente'} · ${esc(r.fault||(r.sym||'').split(' + ')[0]||'')}</small></span><input inputmode="decimal" placeholder="€ HT" aria-label="Prix d’achat de la pièce de la fiche ${r.id}" data-stscost="${r.id}"><button type="button" class="yel" data-stscok="${r.id}">OK</button></div>`).join('')}</section>`:''}
+   <section class="stbox"><h3>En ce moment</h3>${L('Fiches en cours',open.length)}${L('En retard',late,late?'bad':'')}${L('SAV en cours',open.filter(r=>r.sav).length)}</section>
+   <section class="stbox"><h3>🏆 Réparations clients par réparateur</h3>${bars(who)}</section>
+   <section class="stbox"><h3>📱 Modèles les plus réparés</h3>${bars(mod)}</section>
+   <section class="stbox"><h3>🔧 Pannes les plus fréquentes</h3>${bars(pan)}</section>
+   <p class="stnote">Calculé avec les fiches Power Repa de la boutique, le jour où la réparation est terminée. Perte = prix d’achat HT des pièces posées en SAV (pièce choisie chez LCD Phone, ou prix tapé ici).</p>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-stscok]');if(!b)return;const id=+b.dataset.stscok,i=document.querySelector(`[data-stscost="${id}"]`),v=parseFloat(String(i&&i.value||'').replace(',','.'));
+  if(!(v>=0)){i&&i.focus();return}const r=S.items.find(x=>x.id===id);if(!r)return;r.cost=Math.round(v*100)/100;stamp(r,'Prix d’achat de la pièce (SAV) : '+String(r.cost).replace('.',',')+' € HT');save();setSync('✓ Prix de la pièce noté : '+eur(r.cost));stsDraw()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.stscost){e.preventDefault();const b=document.querySelector(`[data-stscok="${e.target.dataset.stscost}"]`);b&&b.click()}});
 /* ===== Power Stock (v70, demande d’Anas le 23/12/2026) =====
    Le réparateur scanne l’IMEI d’un téléphone du stock, prend en photo la pièce qu’il a posée, choisit la pièce
    (liste LCD Phone avec les vrais prix HT chez Rosny, sinon prix tapé) : le prix s’ajoute au prix d’achat.
@@ -2274,6 +2346,7 @@ $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0
 })();
 </script>
 <div id="appfx" class="appfx" hidden aria-hidden="true"></div>
+<div id="gmenu" class="appmenu gmenu" role="menu" hidden aria-label="Menu"><button type="button" role="menuitem" class="appit" data-gm="stats">📊 Stats</button><button type="button" role="menuitem" class="appit" data-gm="set">⚙️ Réglages</button></div>
 <div id="appmenu" class="appmenu" role="menu" hidden aria-label="Applications Power">
   <div class="apphd">Applications</div>
   <button type="button" role="menuitem" class="appit on" data-app="repa"><span class="appic">🔧</span><span><b>Power Repa</b><small>Suivi des réparations</small></span><span class="appst">✓</span></button>
@@ -2354,6 +2427,13 @@ body.app-stock main#v-stock{padding-bottom:40px}
 .invc.done>span b::after{content:' ✓';color:var(--py)}.invc .dif{font-size:12px;font-weight:700}.dif.m{color:var(--bad)}.dif.p{color:var(--py)}
 .invmodes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
 .stbox .ka{display:flex;gap:8px;flex-wrap:wrap}.stbox .ka button{flex:1 1 auto}
+body.v-stats #who{display:none!important}.gmenu{position:fixed;min-width:190px}.gmenu .appit.on{color:var(--py)}
+.sts4{grid-template-columns:repeat(4,1fr)}.sts4 button[aria-pressed=true]{background:var(--pc);color:var(--pt);box-shadow:0 1px 4px rgba(0,0,0,.25),inset 0 -2px 0 var(--py)}.sts4 button{font-size:13px}
+.stsk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 12px}.stsk>div{background:var(--pc);border:1px solid var(--pl);border-radius:16px;padding:14px;display:grid;gap:4px;align-content:start}
+.stsk small{color:var(--pm);font-size:12px}.stsk b{font-size:26px;letter-spacing:-.02em}.stsk .up{color:var(--ok);font-weight:700}.stsk .down{color:var(--bad);font-weight:700}
+.stsk .perte b{color:var(--bad)}.stsn{float:right;background:var(--fill);border-radius:10px;padding:2px 10px;font-size:15px}.stsl b.ok{color:var(--ok)}.stsmiss{display:grid;grid-template-columns:1fr 80px 54px;gap:8px;align-items:center;border-top:1px solid var(--pl);padding:8px 0}.stsmiss small{display:block;color:var(--pm);font-size:12px}.stsmiss input{min-width:0}.stsl{display:flex;justify-content:space-between;border-top:1px solid var(--pl);padding:9px 0;font-size:15px}.stsl:first-of-type{border-top:0}.stsl b.bad{color:var(--bad)}
+.stsb{display:grid;grid-template-columns:minmax(90px,38%) 1fr 34px;gap:10px;align-items:center;padding:6px 0;font-size:14px}.stsb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stsb i{height:10px;border-radius:6px;background:var(--py)}.stsb b{text-align:right}
+@media(max-width:700px){.stsk{grid-template-columns:1fr 1fr}.stsk b{font-size:22px}.sts4 button{font-size:12px;padding:9px 2px}}
 .invlast{font-size:13px;color:var(--pm);border-top:1px solid var(--pl);padding:8px 0}
 @media(max-width:700px){.spways{grid-template-columns:1fr 1fr}}
 </style>
