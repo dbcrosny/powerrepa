@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223162623"</script>
+<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223173414"</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('pr-theme2')||'light'}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -102,6 +102,7 @@ dialog{overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y pinch-zo
 <label class="lf"><span>Adresse</span><input id="rg-adr" class="tx" maxlength="120" autocomplete="street-address"></label>
 <label class="lf"><span>Téléphone</span><input id="rg-tel" class="tx" maxlength="20" inputmode="tel" autocomplete="tel"></label>
 <label class="lf"><span>Mail de la boutique</span><input id="rg-mail" class="tx" type="email" maxlength="80" autocomplete="email" placeholder="Les clients vous répondront ici" required></label>
+<div class="lf rgcode"><span>Confirmer le mail</span><div class="lrow"><button type="button" class="lghost" id="rg-send">📩 Recevoir le code</button><input id="rg-code" class="tx" inputmode="numeric" maxlength="6" placeholder="Code à 6 chiffres" autocomplete="one-time-code" required></div><small id="rg-cmsg" class="rgnote">On envoie un code à ce mail : tapez-le ici pour confirmer qu’il est bon.</small></div>
 <label class="lf"><span>Votre prénom</span><input id="rg-ger" class="tx" maxlength="30" required></label>
 <div class="lrow"><label class="lf"><span>Code gérant</span><input id="rg-pin" type="password" inputmode="numeric" maxlength="8" placeholder="4 à 8 chiffres" required></label>
 <label class="lf"><span>Confirmer</span><input id="rg-pin2" type="password" inputmode="numeric" maxlength="8" placeholder="••••" required></label></div>
@@ -329,6 +330,8 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
     <label>Adresse<input id="s-adr" maxlength="120"></label>
     <label>Téléphone<input id="s-tel" maxlength="20" inputmode="tel"></label>
     <label>Mail de la boutique (les clients qui répondent à un mail écrivent ici)<input id="s-mail" type="email" maxlength="80" placeholder="contact@…"></label>
+    <label>N° de TVA intracommunautaire <small class="optl">facultatif</small><input id="s-tva" maxlength="20" placeholder="FR12345678901" autocapitalize="characters"></label>
+    <label>SIREN (ou SIRET) <small class="optl">facultatif</small><input id="s-siren" maxlength="20" inputmode="numeric" placeholder="123 456 789"></label>
     <label>Lien pour laisser un avis Google (facultatif)<input id="s-avis" maxlength="300" placeholder="https://…"></label>
     <label>Note Google (ex. 4,9)<input id="s-note" maxlength="5"></label>
     <div class="ka"><button class="yel" id="s-save">Enregistrer les infos</button></div>
@@ -405,13 +408,14 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
     <div class="ka"><button id="pc-save">Enregistrer le lien</button></div>
   </section>
   <section class="box" id="lcd-box" aria-labelledby="lcd-t">
-    <h2 id="lcd-t">Prix LCD-Phone (API)</h2>
+    <h2 id="lcd-t">Compte LCD Phone de la boutique <small class="optl">facultatif</small></h2>
+    <p class="phnote" style="margin:0">Avec la clé de <b>votre</b> compte LCD Phone, les pièces à commander partent toutes seules dans <b>votre</b> panier lcd-phone.com, avec vos prix. Clé à créer sur lcd-phone.com › Mon compte › Accès API.</p>
     <div class="stat"><span class="dot" id="lcd-dot"></span><span id="lcd-stat">…</span></div>
     <label>Clé API LCD-Phone<input type="password" id="lcd-key" placeholder="À coller ici par le gérant, jamais par mail ou WhatsApp" autocomplete="off"></label>
     <div class="ka"><button id="lcd-check">Enregistrer et tester</button></div>
     <ol class="steps2">
-      <li>Utilisée uniquement pour lire vos prix pro LCD-Phone (HT). Aucune commande ni panier.</li>
-      <li>Les commandes se passent toujours sur lcd-phone.com, comme aujourd'hui.</li>
+      <li>Sert à lire vos prix pro (HT) et à ajouter les pièces dans votre panier. Rien n’est jamais commandé ni payé : vous validez sur lcd-phone.com.</li>
+      <li>Sur lcd-phone.com, la 1re fois : déconnectez-vous puis reconnectez-vous pour voir le panier rempli par Power Repa.</li>
       <li>Prix et stock relus toutes les 20 minutes environ.</li>
       <li>Pause du service chaque nuit de 23h45 à 1h : le dernier prix connu reste affiché.</li>
     </ol>
@@ -839,7 +843,7 @@ const lcdList=r=>{const x=LCD[lcdK(r.model,r.fault)];if(!x)return '';if(x.loadin
   return `<details class="lcdl"><summary>Voir les ${x.items.length} pièces LCD Phone (prix HT réels)</summary><ul>${x.items.map(i=>`<li><span>${esc(i.nom)}</span><b>${i.prix.toFixed(2)} € HT</b><small>${esc(i.qualite)} · ${i.stock==='in_stock'?`en stock (${i.qte})`:i.retour?'retour prévu le '+esc(String(i.retour).slice(0,10).split('-').reverse().join('/')):'rupture'}</small></li>`).join('')}</ul></details>`};
 /* v64 : la pièce LCD Phone se choisit au diagnostic (parmi la qualité choisie) et part toute seule au panier
    quand la fiche passe en Attente pièce (tout de suite pour un SAV, à l’accord du client sinon ; par mail : c’est le serveur). */
-const cartRosny=()=>DEMO||SHOPID==='rosny';
+const cartRosny=()=>DEMO||!!SHOPX.lcd;   // v90 : toute boutique qui a mis son compte LCD Phone
 function demoLcd(m,f){const P=Math.round(price(m,f,'eco')*0.45)||20,M=short(m);
   const L=f==='Écran'?[['Ecran '+M+' LTPS JK',0],['Ecran '+M+' In-Cell RJ',-3],['Ecran '+M+' Soft OLED Kelai',22],['Ecran '+M+' Soft OLED OEM',27],['Ecran '+M+' OLED ZY',18],['Ecran '+M+' Service Pack',75],['Ecran '+M+' original reconditionné',62]]
    :f==='Batterie'?[['Batterie '+M+' Eco Luxe puce TI',-6],['Batterie '+M+' Eco Fix aucun pop-up',0],['Batterie '+M+' OEM aucun pop-up',5],['Batterie '+M+' Service Pack',30]]
@@ -872,7 +876,7 @@ async function cartAuto(r){if(!r||!r.lcdPick||r.lcdc||!cartRosny())return;
     r.lcdc={at:Date.now(),vid:r.lcdPick.vid,nom:r.lcdPick.nom,url:x.checkout};stamp(r,`Pièce ajoutée automatiquement au panier LCD Phone : ${r.lcdPick.nom}${r.lcdPick.prix?' ('+(+r.lcdPick.prix).toFixed(2)+' € HT)':''} · à payer sur lcd-phone.com`);save();render();setSync('✓ Pièce ajoutée au panier LCD Phone')}
   catch(e){const m=String(e.message||e).replace(/^Error: /,'');stamp(r,'⚠ Panier LCD Phone : '+m+' · pièce à ajouter à la main');save();render();setSync('⚠ Panier LCD Phone : '+m,true)}}
 /* Panier LCD Phone (v63) : ajoute la pièce choisie au vrai panier du compte LCD Phone de Rosny ; Younes valide et paie sur lcd-phone.com */
-const cartOk=()=>DEMO||(SHOPID==='rosny'&&(ME_POSTE==='gerant'||ME_POSTE==='commandes'));
+const cartOk=()=>DEMO||(!!SHOPX.lcd&&(ME_POSTE==='gerant'||ME_POSTE==='commandes'));
 function cartItems(r){if(DEMO&&r.lcdPick){const k=lcdK(r.model,r.fault);if(!LCD[k])LCD[k]=demoLcd(r.model,r.fault);return LCD[k].items}if(DEMO){const b=Math.round(price(r.model,r.fault)*0.6);return [{vid:'demo1',nom:r.fault+' '+short(r.model)+' (démo)',att:'Noir',qualite:'Éco',prix:b,stock:'in_stock'},{vid:'demo2',nom:r.fault+' '+short(r.model)+' OLED (démo)',att:'',qualite:'Performance',prix:b+25,stock:'out_of_stock'}]}
   const x=LCD[lcdK(r.model,r.fault)];return x&&x.items?x.items.filter(i=>i.vid):[]}
 function cartHtml(r){if(!cartOk())return '';
@@ -1473,7 +1477,7 @@ document.addEventListener('click',e=>{
   if(b.id==='t-set'){S.view='set';return refresh()}
   if(b.id==='t-gear'){gmToggle();return}
   if(b.id==='lcd-check'){if(DEMO){$('lcd-stat').textContent='Démo : rien n’est enregistré.';return}$('lcd-stat').textContent='Test…';const k=$('lcd-key').value.trim();
-    (k?call('setLcdKey',TOKEN,k):call('lcdTest',TOKEN)).then(x=>{$('lcd-key').value='';$('lcd-stat').textContent=x.set?`✓ Connecté · compte ${x.compte}`:'Pas encore de clé';for(const q in LCD)delete LCD[q];if(k)setSync('✓ Clé LCD-Phone enregistrée');render()}).catch(e=>{$('lcd-stat').textContent='⚠ '+String(e.message||e).replace(/^Error: /,'')});return}
+    const lsh=TEAMSHOP||SHOPID;(k?call('setLcdKey',TOKEN,k,lsh):call('lcdTest',TOKEN,lsh)).then(x=>{$('lcd-key').value='';$('lcd-stat').textContent=x.set?`✓ Connecté · compte ${x.compte}`:'Pas encore de clé';if(lsh===SHOPID){SHOPX.lcd=!!x.set;mailWarn()}for(const q in LCD)delete LCD[q];if(k)setSync('✓ Clé LCD-Phone enregistrée');render()}).catch(e=>{$('lcd-stat').textContent='⚠ '+String(e.message||e).replace(/^Error: /,'')});return}
   if(b.id==='dy-check'){dySearch();return}
   if(b.id==='dy-test'){$('dy-stat').textContent='Impression de l’étiquette test…';dyPrintCard({id:'TEST',sav:false,name:'Étiquette test',tel:'01 23 45 67 89',model:'iPhone 15',sym:'Test Power Repa',hist:['aujourd’hui'],due:new Date().toISOString().slice(0,10),price:0}).then(m=>{$('dy-stat').textContent=m}).catch(e=>{$('dy-stat').textContent='⚠ '+(e.message||e)});return}
   if(b.id==='b-new'){$('fm').reset();$('l-symo').hidden=true;$('n-imei').closest('label').hidden=false;lastPc='';$('pc-res').textContent='';pend=[];$('n-phs').innerHTML='';$('n-tech').value=suggest($('n-sym').value);syncPart();syncQ();route();quote();return $('dnew').showModal()}
@@ -1783,7 +1787,7 @@ function stPart(){const f=$('st-f');if(!f)return;const pf=f.value,m=stModel(),q=
   stPick()}
 function stOrd(){const f=$('st-of');if(!f)return;const pf=f.value,m=stModel(),q=$('st-oq').value,sel=$('st-olcd'),t=$('st-olcdt'),b=$('st-ord');
   $('st-oql').hidden=pf!=='Écran';
-  if(!cartRosny()){sel.innerHTML='<option value="">—</option>';t.textContent='La commande LCD Phone est réservée à DBC Rosny 2 (la clé LCD Phone est la sienne).';b.disabled=true;return}
+  if(!cartRosny()){sel.innerHTML='<option value="">—</option>';t.textContent='Ajoutez d’abord le compte LCD Phone de la boutique (Réglages, gérant).';b.disabled=true;return}
   if(!m){sel.innerHTML='<option value="">—</option>';t.textContent='Indiquez d’abord l’appareil.';b.disabled=true;return}
   const k=lcdK(m,pf);if(DEMO&&!LCD[k])LCD[k]=demoLcd(m,pf);
   if(!LCD[k]){LCD[k]={loading:1,items:[]};call('lcdPrices',TOKEN,m,pf).then(x=>{LCD[k]=x;stOrd()}).catch(e=>{LCD[k]={err:String(e.message||e).replace(/^Error: /,''),items:[]};stOrd()})}
@@ -2068,8 +2072,12 @@ document.addEventListener('click',async e=>{const t=e.target;
 let ME_POSTE='',MPOLE={pres:false,items:[],loaded:false},MDEMO=null,MDEMO_AS='pres';const PHURL={};
 const M_ST={demande:'Demande envoyée',acceptee:'Acceptée pour diagnostic',refusee:'Refusée',envoye:'Téléphone envoyé à Rosny',recu:'Reçu à Rosny, en diagnostic',devis:'Devis à valider',devisno:'Devis refusé, à renvoyer',reparation:'En réparation',pret:'Réparé, à renvoyer',nonrep:'Pas réparable, à renvoyer',renvoye:'Renvoyé à la boutique',clos:'Terminé',annulee:'Annulée'};
 const M_PANNES=['Ne s’allume plus','Ne charge plus','Redémarre en boucle','Pas de réseau / Wi-Fi','Pas de son / micro','Face ID / Touch ID','Écran noir (carte mère)','Oxydation (tombé dans l’eau)','Autre problème (à préciser)'];
-let PRESTA=[],SHOPMAIL='';
-function mailWarn(){const w=$('mailwarn');if(w)w.hidden=DEMO||!TOKEN||SHOPID==='rosny'||ME_POSTE!=='gerant'||!!SHOPMAIL}
+let PRESTA=[],SHOPMAIL='',SHOPX={tva:'',siren:'',lcd:false};
+function mailWarn(){const w=$('mailwarn');if(!w)return;
+  const todo=[];if(!SHOPX.tva)todo.push('n° de TVA');if(!SHOPX.siren)todo.push('SIREN');if(!SHOPX.lcd)todo.push('compte LCD Phone');
+  if(DEMO||!TOKEN||SHOPID==='rosny'||ME_POSTE!=='gerant'||(SHOPMAIL&&!todo.length)){w.hidden=true;return}
+  w.innerHTML=!SHOPMAIL?'✉️ Ajoutez le mail de votre boutique : sans lui, les réponses de vos clients arrivent chez DBC Rosny 2. <b>Ajouter</b>'
+    :'📝 <b class="mwt">À faire</b> (facultatif, mais c’est mieux) : '+todo.join(', ')+'. <b>Compléter</b>';w.hidden=false}
 /* v55 (choix d’Anas) : boutique sans micro-soudure sur place = elle passe par un prestataire (DBC Rosny 2 ou les siens) */
 const noMicro=()=>!DEMO&&SHOPID!=='rosny'&&!TECHS.some(t=>t.micro&&t.people.length);
 const microOk=()=>DEMO||(!!TOKEN&&(SHOPID!=='rosny'||ME_POSTE==='gerant'||ME_POSTE==='micro'));
@@ -2197,7 +2205,7 @@ async function showLogin(){$('login').hidden=false;$('lerr').hidden=true;$('lpin
   $('lmsg').textContent=firstPin?'Première connexion : créez le code du gérant (4 à 8 chiffres)':'Entrez votre code';$('lpin2').hidden=!firstPin;$('lgo').textContent=firstPin?'Créer le code gérant':'Entrer';$('lgo').disabled=false;$('lpin').focus()}
 let bootT=0;function bootOn(now){const b=$('boot');if(!b)return;if(now){b.style.transition='none';b.classList.add('on');b.offsetWidth;b.style.transition=''}b.classList.add('on');clearTimeout(bootT);bootT=setTimeout(bootOff,20000)}
 function bootOff(){const b=$('boot');if(b)b.classList.remove('on');clearTimeout(bootT)}
-function enter(tok,me){SHOPMAIL=(me.shop&&me.shop.mail)||'';PRESTA=(me.shop&&me.shop.presta)||[];ME_POSTE=me.poste||'';MPOLE={pres:false,items:[],loaded:false};TOKEN=tok;TEAMSHOP=null;ROLE=me.role;ME_NAME=me.nom;SHOPID=me.shop.id;SUP=!!me.sup;SHOP=me.shop.nom;try{localStorage.setItem('atelier-tok',JSON.stringify({tok}));localStorage.setItem('pr-shop',SHOPID)}catch(e){}
+function enter(tok,me){SHOPMAIL=(me.shop&&me.shop.mail)||'';SHOPX={tva:(me.shop&&me.shop.tva)||'',siren:(me.shop&&me.shop.siren)||'',lcd:!!(me.shop&&(me.shop.lcd||me.shop.id==='rosny'))};PRESTA=(me.shop&&me.shop.presta)||[];ME_POSTE=me.poste||'';MPOLE={pres:false,items:[],loaded:false};TOKEN=tok;TEAMSHOP=null;ROLE=me.role;ME_NAME=me.nom;SHOPID=me.shop.id;SUP=!!me.sup;SHOP=me.shop.nom;try{localStorage.setItem('atelier-tok',JSON.stringify({tok}));localStorage.setItem('pr-shop',SHOPID)}catch(e){}
   setTeam(me.team,me.postes);fillTechs();$('shopname').textContent=SHOP;document.title=(S.view==='stock'?'Power Stock · ':'Power Repa · ')+SHOP;
   for(const k of Object.keys(last))delete last[k];S.items=S.items.filter(()=>false);
   const kd=(posteOf(me.poste)||{}).kind;S.me=me.poste==='gerant'?'all':kd==='commandes'?BUYER:posteOf(me.poste)?techN(me.poste):'Atelier';if(kd==='commandes')S.view='parts';else if(me.poste!=='gerant'&&S.view==='set')S.view='board';
@@ -2207,15 +2215,19 @@ $('flog').addEventListener('submit',async e=>{e.preventDefault();const pin=$('lp
   $('lgo').disabled=true;bootOn();try{const sh=$('lshop').value||undefined;const r=await call(firstPin?'createManagerPin':'login',sh,pin);enter(r.token,await call('whoami',r.token))}catch(err){bootOff();$('lerr').textContent=String(err.message||err).replace(/^Error: /,'');$('lerr').hidden=false}$('lgo').disabled=false});
 const lerr=(id,x)=>{$(id).textContent=String(x&&x.message||x).replace(/^Error: /,'');$(id).hidden=false};
 $('lnew').addEventListener('click',()=>{$('flog').hidden=true;$('freg').hidden=false;postEd($('rg-postes'),[{nom:'Atelier réparation',kind:'repa'},{nom:'Commandes',kind:'commandes'}]);$('rg-err').hidden=true;$('rg-nom').focus()});
+$('rg-send').addEventListener('click',async()=>{const m=$('rg-mail').value.trim(),b=$('rg-send'),t=$('rg-cmsg');$('rg-err').hidden=true;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){lerr('rg-err','Écrivez d’abord un mail valide.');$('rg-mail').focus();return}
+  b.disabled=true;t.textContent='Envoi du code…';try{if(!DEMO)await call('regMailCode',m,$('rg-nom').value.trim());t.textContent='✓ Code envoyé à '+m+' (regardez aussi les spams). Valable 15 minutes.'+(DEMO?' Démo : rien n’est envoyé.':'');b.textContent='↻ Renvoyer le code';$('rg-code').focus()}
+  catch(x){t.textContent='';lerr('rg-err',x)}setTimeout(()=>{b.disabled=false},20000)});
 $('rg-back').addEventListener('click',()=>{$('freg').hidden=true;$('flog').hidden=false;$('lpin').focus()});
 $('freg').addEventListener('submit',async e=>{e.preventDefault();$('rg-err').hidden=true;const pin=$('rg-pin').value.trim();
-  if(!/^\d{4,8}$/.test(pin))return lerr('rg-err','Le code doit faire 4 à 8 chiffres.');if(pin!==$('rg-pin2').value.trim())return lerr('rg-err','Les deux codes ne sont pas pareils.');
-  $('rg-go').disabled=true;try{const r=await call('registerShop',{nom:$('rg-nom').value.trim(),adresse:$('rg-adr').value.trim(),tel:$('rg-tel').value.trim(),gerant:$('rg-ger').value.trim(),mail:$('rg-mail').value.trim(),pin,postes:readPostes($('rg-postes'))});
-    ['rg-nom','rg-adr','rg-tel','rg-mail','rg-ger','rg-pin','rg-pin2'].forEach(i=>$(i).value='');$('freg').hidden=true;$('flog').hidden=false;
+  if(!/^\d{6}$/.test($('rg-code').value.trim()))return lerr('rg-err','Touchez « Recevoir le code », puis tapez le code à 6 chiffres reçu par mail.');if(!/^\d{4,8}$/.test(pin))return lerr('rg-err','Le code doit faire 4 à 8 chiffres.');if(pin!==$('rg-pin2').value.trim())return lerr('rg-err','Les deux codes ne sont pas pareils.');
+  $('rg-go').disabled=true;try{const r=await call('registerShop',{nom:$('rg-nom').value.trim(),adresse:$('rg-adr').value.trim(),tel:$('rg-tel').value.trim(),gerant:$('rg-ger').value.trim(),mail:$('rg-mail').value.trim(),code:$('rg-code').value.trim(),pin,postes:readPostes($('rg-postes'))});
+    ['rg-nom','rg-adr','rg-tel','rg-mail','rg-code','rg-ger','rg-pin','rg-pin2'].forEach(i=>$(i).value='');$('freg').hidden=true;$('flog').hidden=false;
     enter(r.token,await call('whoami',r.token));$('t-set').click();setSync('✓ Boutique créée. Ajoutez maintenant votre équipe ci-dessous.')}catch(x){lerr('rg-err',x)}$('rg-go').disabled=false});
 $('b-out').addEventListener('click',()=>{const t=TOKEN;relog();if(t)call('logout',t).catch(()=>{})});
 async function loadPc(){dyRelayStat();try{const s=await call('pcStatus',TOKEN);$('pc-stat').textContent=s.set?'✓ Lien enregistré':'Pas encore de lien'}catch(e){}
-  try{const l=await call('lcdStatus',TOKEN);$('lcd-stat').textContent=l.set?'✓ Clé enregistrée (« Enregistrer et tester » pour vérifier)':'Pas encore de clé'}catch(e){}}
+  try{const l=await call('lcdStatus',TOKEN,TEAMSHOP||SHOPID);$('lcd-stat').textContent=l.set?'✓ Clé enregistrée (« Enregistrer et tester » pour vérifier)':'Pas encore de clé'}catch(e){}}
 let TEAMSHOP=null;
 let POSTES=[['gerant','Gérant'],['atelier','Atelier répa'],['micro','Micro-soudure'],['commandes','Commandes']];
 const KINDS=[['repa','Réparation'],['micro','Micro-soudure'],['commandes','Commandes de pièces']];
@@ -2223,21 +2235,21 @@ function postEd(el,list){el.innerHTML=list.map(p=>`<div class="postrow" data-pid
   el.onclick=e=>{if(e.target.closest('.pdel')){e.target.closest('.postrow').remove();return}if(e.target.closest('.padd2')){postEd(el,[...readPostes(el),{nom:'',kind:'repa'}]);el.querySelector('.postrow:last-of-type input').focus()}}}
 const readPostes=el=>[...el.querySelectorAll('.postrow')].map(r=>({id:r.dataset.pid,nom:r.querySelector('[data-f=pnom]').value.trim(),kind:r.querySelector('[data-f=pkind]').value}));
 const terr=x=>setSync('⚠ '+String(x&&x.message||x).replace(/^Error: /,''),true);
-async function loadPins(){loadPc();if(!$('ns-postes').children.length)postEd($('ns-postes'),[{nom:'Atelier réparation',kind:'repa'},{nom:'Commandes',kind:'commandes'}]);$('pc-box').hidden=!SUP;$('lcd-box').hidden=!SUP;$('newshop-box').hidden=!SUP;try{showTeam(await call('team',TOKEN,TEAMSHOP||SHOPID))}catch(e){}}
+async function loadPins(){loadPc();if(!$('ns-postes').children.length)postEd($('ns-postes'),[{nom:'Atelier réparation',kind:'repa'},{nom:'Commandes',kind:'commandes'}]);$('pc-box').hidden=!SUP;$('lcd-box').hidden=ME_POSTE!=='gerant';$('newshop-box').hidden=!SUP;try{showTeam(await call('team',TOKEN,TEAMSHOP||SHOPID))}catch(e){}}
 function showTeam(t){TEAMSHOP=t.shop.id;$('shoppick').hidden=true;POSTES=[['gerant','Gérant'],...(t.postes||[]).map(p=>[p.id,p.nom])];postEd($('postes'),t.postes||[]);$('ne-poste').innerHTML=POSTES.map(([v,l],i)=>`<option value="${esc(v)}" ${i===1?'selected':''}>${esc(l)}</option>`).join('');
   if(t.shops){$('shoppick').hidden=t.shops.length<2;$('t-shop').innerHTML=t.shops.map(x=>`<option value="${esc(x.id)}" ${x.id===t.shop.id?'selected':''}>${esc(x.nom)}</option>`).join('')}
   $('pins').innerHTML=t.emps.map(e=>`<div class="emprow" data-emp="${esc(e.id)}"><input data-f="nom" value="${esc(e.nom)}" aria-label="Prénom" maxlength="30"><select data-f="poste" aria-label="Poste">${POSTES.map(([v,l])=>`<option value="${esc(v)}" ${v===e.poste?'selected':''}>${esc(l)}</option>`).join('')}</select><input data-f="pin" type="password" inputmode="numeric" maxlength="8" placeholder="${e.set?'Nouveau code (facultatif)':'Code à créer'}" aria-label="Code"><div class="ka"><button data-saveemp>Enregistrer</button>${e.id===t.me?'':'<button class="can" data-delemp>Supprimer</button>'}</div>${e.set?'':'<small style="color:var(--warn)">Pas encore de code : cette personne ne peut pas se connecter.</small>'}</div>`).join('');
-  const sh=t.shop;$('s-nom').value=sh.nom;$('s-adr').value=sh.adresse;$('s-tel').value=sh.tel;$('s-mail').value=sh.mail||'';$('s-avis').value=sh.avis;$('s-note').value=sh.note;
-  if(sh.id===SHOPID){SHOPMAIL=sh.mail||'';mailWarn();setTeam(t.emps,t.postes);fillTechs();SHOP=sh.nom;$('shopname').textContent=SHOP;render()}}
+  const sh=t.shop;$('s-nom').value=sh.nom;$('s-adr').value=sh.adresse;$('s-tel').value=sh.tel;$('s-mail').value=sh.mail||'';$('s-tva').value=sh.tva||'';$('s-siren').value=sh.siren||'';$('s-avis').value=sh.avis;$('s-note').value=sh.note;
+  if(sh.id===SHOPID){SHOPMAIL=sh.mail||'';SHOPX={tva:sh.tva||'',siren:sh.siren||'',lcd:!!sh.lcd};mailWarn();setTeam(t.emps,t.postes);fillTechs();SHOP=sh.nom;$('shopname').textContent=SHOP;render()}}
 $('pins').addEventListener('click',async e=>{const row=e.target.closest('[data-emp]');if(!row)return;e.stopPropagation();const g=k=>row.querySelector(`[data-f="${k}"]`).value.trim();
   if(e.target.closest('[data-saveemp]')){try{showTeam(await call('saveEmp',TOKEN,TEAMSHOP,{id:row.dataset.emp,nom:g('nom'),poste:g('poste')},g('pin')));setSync('✓ Modifications enregistrées pour '+g('nom'))}catch(x){terr(x)}}
   const d=e.target.closest('[data-delemp]');if(d){if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Confirmer : supprimer '+g('nom');return}
     try{const n=g('nom');showTeam(await call('delEmp',TOKEN,TEAMSHOP,row.dataset.emp));setSync('✓ '+n+' ne fait plus partie de l’équipe')}catch(x){terr(x)}}});
 $('ne-add').addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();try{const n=$('ne-nom').value.trim();showTeam(await call('saveEmp',TOKEN,TEAMSHOP,{nom:n,poste:$('ne-poste').value},$('ne-pin').value.trim()));$('ne-nom').value='';$('ne-pin').value='';setSync('✓ '+n+' peut maintenant se connecter avec son code')}catch(x){terr(x)}});
-$('mailwarn').addEventListener('click',()=>{$('t-set').click();setTimeout(()=>{const m=$('s-mail');if(m){m.scrollIntoView({block:'center'});m.focus()}},300)});
+$('mailwarn').addEventListener('click',()=>{$('t-set').click();setTimeout(()=>{const m=!SHOPMAIL?$('s-mail'):!SHOPX.tva?$('s-tva'):!SHOPX.siren?$('s-siren'):$('lcd-key');if(m){m.scrollIntoView({block:'center'});m.focus()}},300)});
 $('po-save').addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();try{showTeam(await call('savePostes',TOKEN,TEAMSHOP,readPostes($('postes'))));setSync('✓ Postes enregistrés')}catch(x){terr(x)}});
 $('t-shop').addEventListener('change',async()=>{try{showTeam(await call('team',TOKEN,$('t-shop').value))}catch(x){terr(x)}});
-$('s-save').addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();try{showTeam(await call('saveShop',TOKEN,TEAMSHOP,{nom:$('s-nom').value,adresse:$('s-adr').value,tel:$('s-tel').value,mail:$('s-mail').value,avis:$('s-avis').value,note:$('s-note').value}));setSync('✓ Infos de la boutique enregistrées')}catch(x){terr(x)}});
+$('s-save').addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();try{showTeam(await call('saveShop',TOKEN,TEAMSHOP,{nom:$('s-nom').value,adresse:$('s-adr').value,tel:$('s-tel').value,mail:$('s-mail').value,tva:$('s-tva').value,siren:$('s-siren').value,avis:$('s-avis').value,note:$('s-note').value}));setSync('✓ Infos de la boutique enregistrées')}catch(x){terr(x)}});
 $('ns-go').addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();const b=e.currentTarget;b.disabled=true;
   try{const t=await call('createShop',TOKEN,{nom:$('ns-nom').value,adresse:$('ns-adr').value,tel:$('ns-tel').value,mail:$('ns-mail').value,avis:$('ns-avis').value,gerant:$('ns-ger').value,pin:$('ns-pin').value.trim(),postes:readPostes($('ns-postes'))});postEd($('ns-postes'),[{nom:'Atelier réparation',kind:'repa'},{nom:'Commandes',kind:'commandes'}]);showTeam(t);['ns-nom','ns-adr','ns-tel','ns-mail','ns-avis','ns-ger','ns-pin'].forEach(i=>$(i).value='');setSync('✓ '+t.shop.nom+' créée : donnez le code à son gérant')}catch(x){terr(x)}b.disabled=false});
 function demoExtras(){{/* v83 : démo de l’historique par IMEI (35 39 12 11 03 94 21 8 = aussi un téléphone du stock) */const R=items.filter(r=>r.step>=5&&!r.sav).slice(0,3);const im=['353912110394218','356728113045672','352099001761481'];R.forEach((r,i)=>{r.imei=im[i];r.fault=r.fault||'Écran';r.q=r.q||'perf';r.lcdPick={vid:'v'+i,nom:['Ecran iPhone 12 Soft OLED (aucun message)','Batterie iPhone 11 aucun pop-up','Ecran iPhone 14 Pro Soft OLED'][i],prix:[46.9,13.9,119][i],ref:['LCD-IP12-SO1','LCD-IP11-BAT2','LCD-IP14P-SO1'][i]};r.four=['LCD Phone','Utopya','LCD Phone'][i]})}{const nm=['Islem','Mokhtar','Islem','Mamadou','Islem','Mokhtar','Islem','Mokhtar','Mamadou','Islem'],T=Date.now(),t0=new Date().setHours(0,0,0,0),pool=items.filter(r=>r.step>=5).concat(items.filter(r=>r.step<5));pool.slice(0,10).forEach((r,i)=>{r.fin={at:i<6?Math.max(t0+60e3,T-i*25*60e3):T-(i-4)*864e5,by:nm[i]}})}const at=(i)=>items[i%items.length];const iph=['iPhone 13','iPhone 14 Pro','iPhone 12','iPhone 15','iPhone 13 Pro Max','iPhone 14'];let k=0;
@@ -2417,7 +2429,8 @@ html[data-theme=light] .postrow input,html[data-theme=light] .postrow select{bor
 .lbox .postrow+.postrow{margin-top:6px}
 /* mail de la boutique */
 .mailwarn{display:block;width:100%;text-align:left;margin:0 0 12px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,159,10,.4);background:rgba(255,159,10,.12);color:inherit;font:inherit;font-size:14px;line-height:1.35;cursor:pointer}
-.mailwarn b{color:#ff9f0a;white-space:nowrap}
+.mailwarn b{color:#ff9f0a;white-space:nowrap}.mailwarn .mwt{text-transform:uppercase;letter-spacing:.04em}
+.optl{font-weight:500;font-size:11px;color:#ff9f0a;margin-left:4px}.rgcode .lrow{display:flex;flex-direction:column;gap:8px}.rgcode .lghost{margin:0;width:100%}.rgnote{display:block;margin-top:4px;font-size:12px;opacity:.75}
 /* tuto DYMO */
 .tuto{border-radius:14px;background:var(--fill2,rgba(255,255,255,.05));padding:0}
 .tuto summary{cursor:pointer;font-weight:700;padding:12px 14px;list-style-position:inside}
