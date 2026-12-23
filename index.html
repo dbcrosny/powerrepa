@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223145043"</script>
+<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223145908"</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('pr-theme2')||'light'}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1677,7 +1677,7 @@ function stCard(){const p=STK.cur,box=$('st-cur');if(!box)return;
         <label>Appareil<input id="st-model" placeholder="ex. iPhone 13 128 Go" value="${esc(p.model||'')}"></label>`
        :p.achat!=null?`<div class="stl stach"><span>Prix d’achat du téléphone <small>(pas modifié)</small>${ME_POSTE==='gerant'&&!nw?' <button type="button" class="lnk" id="st-fix">✏️ corriger</button>':''}</span><span>${eur(p.achat)}</span></div><div id="st-fixbox"></div>`:''}
       ${(p.parts||[]).map(x=>`<div class="stl"><span>${stIc(x.f)} ${esc(x.nom)} <small>· ${stDate(x.at)}${x.by?' · '+esc(x.by):''}${x.photo?` · <a href="${esc(x.photo.startsWith('blob:')?x.photo:purl(x.photo))}" target="_blank" rel="noopener">📷 photo</a>`:''}</small>${stCanDel(x)?` <button type="button" class="lnk stdel" data-stdel="${esc(x.id)}" title="Retirer cette pièce (erreur)">✕</button>`:''}</span><span>+ ${eur(x.prix)}</span></div>`).join('')}
-      ${(p.parts||[]).length?`<div class="stl sttot"><span>Pièces posées (${p.parts.length})</span><span>${eur(p.cout)}</span></div>`:'<p class="stnote">Aucune pièce posée pour l’instant.</p>'}</div>
+      ${(p.parts||[]).length?`<div class="stl sttot"><span>Pièces posées (${p.parts.length})</span><span>${eur(p.cout)}</span></div><button type="button" class="stgo stdone" id="st-done">✓ Terminé : valider ce téléphone</button>`:'<p class="stnote">Aucune pièce posée pour l’instant.</p>'}</div>
       <h3 class="sth">➕ Ajouter une pièce posée</h3>
       <div class="stmodes"><button type="button" class="${STK.mode==='scan'?'yel':''}" data-stmode="scan">🏷️ Scanner la boîte</button><button type="button" class="${STK.mode==='man'?'yel':''}" data-stmode="man">✍️ À la main</button></div>
       <div class="stadd" id="st-scan" ${STK.mode==='scan'?'':'hidden'}>
@@ -1769,6 +1769,7 @@ document.addEventListener('input',e=>{if(e.target.id==='st-q2')stList()});
 document.addEventListener('keydown',e=>{if(e.target.id==='st-imei'&&e.key==='Enter'){e.preventDefault();stOpen(e.target.value)}if(e.target.id==='st-code'&&e.key==='Enter'){e.preventDefault();stCode(e.target.value)}});
 document.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('#st-go'))return stOpen($('st-imei').value);
+  if(t.closest('#st-done')){/* v82 (Anas) : on a fini avec ce téléphone, on ferme la fiche */const p=STK.cur;STK.cur=null;STK.code=null;STK.photo=null;$('st-imei').value='';$('st-msg').textContent='';stCard();stDraw();scrollTo({top:0,behavior:'smooth'});if(p)setSync('✓ '+(p.model||'Téléphone')+' validé · '+p.parts.length+' pièce'+(p.parts.length>1?'s':'')+' · '+eur(p.cout));return}
   const o=t.closest('[data-stopen]');if(o){$('st-imei').value=o.dataset.stopen;return stOpen(o.dataset.stopen)}
   if(t.closest('#st-add'))return stAdd('man');
   if(t.closest('#st-addc'))return stAdd('code');
@@ -2482,7 +2483,7 @@ body.app-stock main#v-stock{padding-bottom:40px}
 .stnote{color:var(--pm);font-size:12px;margin:8px 0 0}.sttodo{margin:0;padding-left:4px;list-style:none;display:grid;gap:8px;font-size:14px}
 .sth{margin:16px 0 8px;font-size:16px}.stmodes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.stpick{display:grid;gap:3px;text-align:left;width:100%;background:var(--fill);border:2px solid transparent;border-radius:12px;padding:10px 12px;color:inherit;font:inherit;cursor:pointer}.stpick.on{border-color:var(--py)}.stpick small{color:var(--pm);font-size:12px}.stpaid{color:var(--ok);font-weight:700;font-size:14px}.stadd{display:grid;gap:10px}.stadd label,.stbox label{display:grid;gap:4px;font-size:14px}
 .stsrc{display:inline-block;margin-top:4px;font-size:12px;color:var(--ok)}.stl small{color:var(--pm);font-size:12px}.stl small a{color:inherit}
-.stdel{color:var(--bad)!important;font-size:13px}.sterr{color:var(--bad);font-size:14px;margin:0}.stgo{width:100%;margin-top:10px}
+.stdel{color:var(--bad)!important;font-size:13px}.sterr{color:var(--bad);font-size:14px;margin:0}.stgo{width:100%;margin-top:10px}.stdone{background:var(--ok);color:#fff;border:0;font-weight:700;min-height:48px;border-radius:14px;margin:12px 0 4px}
 .stph{background:var(--fill);border-radius:12px;padding:12px}.stfix{display:flex;gap:8px;margin:4px 0}.stfix input{flex:1}
 #st-q2{width:100%;margin:0 0 10px}.strow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--pl);padding:10px 2px;color:inherit;font:inherit;cursor:pointer;border-radius:0}
 .strow small{display:block;color:var(--pm);font-size:12px}.strv{text-align:right;white-space:nowrap}.strv b{display:block}
