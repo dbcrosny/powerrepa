@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223133742"</script>
+<title>Power Repa</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261223134104"</script>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('pr-theme2')||'light'}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -259,7 +259,7 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
   <div id="m-presta"></div><div id="m-list"></div>
 </div></main>
 <main id="v-stock" style="display:none"><div class="in">
-  <div class="stseg" role="tablist" aria-label="Power Stock"><button type="button" role="tab" data-sttab="tel" aria-selected="true">📱 Téléphones</button><button type="button" role="tab" data-sttab="pcs" aria-selected="false">🧩 Pièces</button><button type="button" role="tab" data-sttab="inv" aria-selected="false">📋 Inventaire</button><button type="button" role="tab" data-sttab="stats" aria-selected="false">📊 Stats</button></div>
+  <div class="stseg" role="tablist" aria-label="Power Stock"><button type="button" role="tab" data-sttab="tel" aria-selected="true">📱 Téléphones</button><button type="button" role="tab" data-sttab="pcs" aria-selected="false">🧩 Pièces</button><button type="button" role="tab" data-sttab="inv" aria-selected="false">📋 Inventaire</button></div>
   <div id="st-tel">
   <section class="stbox"><h3>Scanner le téléphone réparé</h3>
     <div class="codebox"><span class="scrow"><input id="st-imei" inputmode="numeric" autocomplete="off" placeholder="IMEI (15 chiffres)" aria-label="IMEI du téléphone"><button type="button" class="scanb" data-scan="st-imei" aria-label="Scanner l’IMEI avec la caméra">📷 Scanner</button></span></div>
@@ -1017,7 +1017,7 @@ function renderParts(){
 function render(){try{mailWarn()}catch(e){}
   if((S.view==='set'||S.view==='stats')&&S.me!=='all')S.view='board';
   renderWho();if(S.me===BUYER)S.view='parts';$('t-board').style.display=S.me===BUYER?'none':'';$('b-new').style.display=S.me===BUYER?'none':'';$('p-who').textContent=S.me===BUYER?'Commandes'+(ME_NAME?' · '+ME_NAME:'')+' · toutes les réparations':'Tableau pièces';
-  $('t-board').setAttribute('aria-pressed',S.view==='board');$('t-parts').setAttribute('aria-pressed',S.view==='parts');$('t-set').setAttribute('aria-pressed',S.view==='set');$('t-gear').setAttribute('aria-pressed',S.view==='set'||S.view==='stats'||(S.view==='stock'&&STK.tab==='set'));$('v-set').style.display=S.view==='set'?'block':'none';$('v-stats').style.display=S.view==='stats'?'block':'none';document.body.classList.toggle('v-stats',S.view==='stats');if(S.view==='stats'){$('b-new').style.display='none';stsDraw()}$('t-set').style.display=S.me==='all'?'':'none';$('t-gear').style.display=S.me==='all'?'':'none';
+  $('t-board').setAttribute('aria-pressed',S.view==='board');$('t-parts').setAttribute('aria-pressed',S.view==='parts');$('t-set').setAttribute('aria-pressed',S.view==='set');$('t-gear').setAttribute('aria-pressed',S.view==='set'||S.view==='stats'||(S.view==='stock'&&(STK.tab==='set'||STK.tab==='stats')));$('v-set').style.display=S.view==='set'?'block':'none';$('v-stats').style.display=S.view==='stats'?'block':'none';document.body.classList.toggle('v-stats',S.view==='stats');if(S.view==='stats'){$('b-new').style.display='none';stsDraw()}$('t-set').style.display=S.me==='all'?'':'none';$('t-gear').style.display=S.me==='all'?'':'none';
   if(S.view==='micro'&&(!microOk()||S.me===BUYER))S.view='board';const b2b=microOk()&&(DEMO||SHOPID==='rosny');$('t-micro').hidden=!microOk()||S.me===BUYER;$('t-micro').firstChild.nodeValue=b2b?(matchMedia('(max-width:700px)').matches?'Rosny B2B':'🤝 Rosny B2B'):'Prestataire';$('t-b2b').hidden=true;/* v52 (choix d’Anas) : Rosny B2B est un onglet à côté de Pièces */$('t-b2b').setAttribute('aria-pressed',S.view==='micro');$('t-micro').setAttribute('aria-pressed',S.view==='micro');$('v-micro').style.display=S.view==='micro'?'block':'none';if(S.view==='micro')$('b-new').style.display='none';
   $('v-board').style.display=S.view==='board'?'block':'none';$('v-parts').style.display=S.view==='parts'?'block':'none';$('v-stock').style.display=S.view==='stock'?'block':'none';{const st=S.view==='stock',h=$('apph');document.body.classList.toggle('app-stock',st);if(h&&h.firstChild&&h.firstChild.nodeType===3)h.firstChild.nodeValue=st?'Power Stock':'Power Repa';try{document.title=(st?'Power Stock':'Power Repa')+(typeof SHOP!=='undefined'&&SHOP?' · '+SHOP:'')}catch(e){}}if(S.view==='stock')stInit();if(S.view==='stock')$('b-new').style.display='none';document.querySelectorAll('#appmenu .appit[data-app="repa"],#appmenu .appit[data-app="stock"]').forEach(x=>{const on=x.dataset.app===(S.view==='stock'?'stock':'repa');x.classList.toggle('on',on);x.querySelector('.appst').textContent=on?'✓':''});
   renderFirst();renderTeam();renderRank();renderBoard();renderParts();renderMicro();
@@ -1567,8 +1567,8 @@ function save(){
    (« Terminé, prévenir le client », sinon date de la fiche prête). Chiffre = prix des réparations clients terminées (SAV et annulées à 0). */
 let STS='month',stsDemo=0;
 function gmToggle(open){const m=$('gmenu'),b=$('t-gear');if(!m||!b)return;const o=open==null?m.hidden:open;if(o){const r=b.getBoundingClientRect();m.style.top=Math.round(r.bottom+8)+'px';m.style.right=Math.max(8,Math.round(innerWidth-r.right))+'px';m.style.left='auto';
-  m.querySelectorAll('[data-gm]').forEach(x=>{const on=S.view==='stock'?x.dataset.gm==='set'&&STK.tab==='set':x.dataset.gm===S.view;x.classList.toggle('on',on)})}m.hidden=!o;b.setAttribute('aria-expanded',String(o))}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-gm]');if(g&&S.view==='stock'){gmToggle(false);stTab('set');scrollTo(0,0);return}if(g){gmToggle(false);S.view=g.dataset.gm;refresh();scrollTo(0,0);return}
+  m.querySelectorAll('[data-gm]').forEach(x=>{const on=S.view==='stock'?x.dataset.gm===STK.tab:x.dataset.gm===S.view;x.classList.toggle('on',on)})}m.hidden=!o;b.setAttribute('aria-expanded',String(o))}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-gm]');if(g&&S.view==='stock'){gmToggle(false);stTab(g.dataset.gm==='stats'?'stats':'set');scrollTo(0,0);return}if(g){gmToggle(false);S.view=g.dataset.gm;refresh();scrollTo(0,0);return}
   const m=$('gmenu');if(m&&!m.hidden&&!e.target.closest('#gmenu')&&!e.target.closest('#t-gear'))gmToggle(false);
   const p=e.target.closest('[data-sts]');if(p){STS=p.dataset.sts;stsDraw()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('gmenu')&&!$('gmenu').hidden)gmToggle(false)});
@@ -2443,7 +2443,7 @@ $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0
 .appst{font-size:16px}
 /* v72 : Power Stock = une autre application (couleur bleu électrique, plus d’onglets Power Repa) */
 body.app-stock{--py:#3ee0ff}
-body.app-stock #t-gear{display:flex!important}body.app-stock #gmenu [data-gm=stats]{display:none}
+body.app-stock #t-gear{display:flex!important}
 body.app-stock header .tabs,body.app-stock #who,body.app-stock #b-new,body.app-stock #mailwarn{display:none!important}
 body.app-stock header{box-shadow:inset 0 3px 0 #3ee0ff}
 body.app-stock #apph .appsw{background:#3ee0ff22!important;color:#3ee0ff!important}
@@ -2477,7 +2477,7 @@ body.app-stock main#v-stock{padding-bottom:40px}
 .strow small{display:block;color:var(--pm);font-size:12px}.strv{text-align:right;white-space:nowrap}.strv b{display:block}
 @media(max-width:700px){.stk3 b{font-size:18px}.stbtn button{min-width:0;flex:1 1 100%}}
 /* v73 : onglets Power Stock, stock de pièces, inventaire */
-.stseg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--fill);border-radius:14px;padding:4px;margin:0 0 14px}
+.stseg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--fill);border-radius:14px;padding:4px;margin:0 0 14px}
 .stseg button{background:none;border:0;border-radius:11px;padding:10px 4px;font-weight:600;color:var(--pm);font-size:14px}
 .stseg button[aria-selected=true]{background:var(--pc);color:var(--pt);box-shadow:0 1px 4px rgba(0,0,0,.25),inset 0 -2px 0 var(--py)}
 .spways{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 6px}
