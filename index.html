@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261224101221"</script>
+<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261224102308"</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2264%22%20fill%3D%22%230b0b0d%22%2F%3E%3Cg%20transform%3D%22translate(28%2028)%20scale(.78)%22%20fill%3D%22%23ffd60a%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M118%2044%20A84%2084%200%201%200%20174%20190%20L174%20212%20L222%20212%20L222%2044%20L174%2044%20L174%2066%20A84%2084%200%200%200%20118%2044%20Z%20M118%2086%20A42%2042%200%201%201%20118%20170%20A42%2042%200%201%201%20118%2086%20Z%22%2F%3E%3Crect%20x%3D%2291%22%20y%3D%22119%22%20width%3D%2254%22%20height%3D%2218%22%20rx%3D%229%22%20transform%3D%22rotate(-45%20118%20128)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <script>try{(function(){var s=localStorage.getItem('pr-theme2')||'light',B={"neon":"dark","minuit":"dark","graphite":"dark","noel":"dark","papier":"light","ocean":"dark","rubis":"dark","soleil":"dark","sakura":"light","menthe":"light"},h=document.documentElement;h.dataset.theme=B[s]||s;if(B[s])h.dataset.skin=s})()}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
@@ -510,6 +510,8 @@ label input,label select,label textarea{min-height:44px;border:1px solid var(--p
 .lab svg{grid-row:1/5;grid-column:2;width:84px;height:84px;align-self:center}
 .lbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 .lok{text-align:center;color:var(--ok);font-size:14px;margin:8px 0 0}
+.lcap{text-align:center;color:var(--pm);font-size:12.5px;font-weight:600;margin:12px 0 6px}.lcap a{color:var(--py)}
+.lab.labc{grid-template-columns:auto minmax(0,1fr);align-items:center}.lab.labc svg{grid-row:auto;grid-column:1;width:110px;height:110px}.lab.labc .s{color:#333;margin:2px 0}
 </style>
 <dialog id="dlab" aria-labelledby="l-title"><div class="dh" style="--c:var(--py)"><div><h3 id="l-title">Étiquette DYMO</h3><p>89 × 36 mm · LabelWriter · aperçu</p></div><button id="l-close">Fermer</button></div><div class="db" id="lcontent"></div></dialog>
 <dialog id="dlg" aria-labelledby="d-title"><div id="dcontent"></div></dialog>
@@ -1420,6 +1422,18 @@ function dyLabel(r){/* étiquette 89 × 36 mm (99012), en twips : 1 mm = 56,7 */
   dyText('APP',`${short(r.model)} · ${r.sym||''}`,330,900,3400,330,10,false)+
   dyText('DAT',`Déposé ${String((r.hist&&r.hist[0])||'').split(' · ')[0]} · à rendre ${fmt(r.due)}`,330,1260,4600,300,8,false)+
   dyText('PRX',pTxt(r),330,1580,4600,300,8,false)+`</DieCutLabel>`}
+/* v121 (Anas) : étiquette CLIENT = un QR code qui ouvre le suivi en direct de la réparation (sans nom ni tél. du client).
+   Le lien porte un jeton secret r.trk (aléatoire) que le serveur vérifie (suiviInfo). */
+function trkOf(r){if(!r.trk){const a=new Uint8Array(12);crypto.getRandomValues(a);r.trk=[...a].map(x=>x.toString(36).padStart(2,'0')).join('')}return r.trk}
+const SUIVI_BASE='https://dbcrosny.github.io/powerrepa/';
+const suiviUrl=r=>SUIVI_BASE+'?b='+encodeURIComponent(SHOPID||'demo')+'&suivi='+encodeURIComponent(r.id)+'&t='+trkOf(r);
+function dyLabelClient(r){const shop=(SHOPX&&SHOPX.nom)||'Votre boutique',tel=(SHOPX&&SHOPX.tel)||'';
+  return `<?xml version="1.0" encoding="utf-8"?><DieCutLabel Version="8.0" Units="twips"><PaperOrientation>Landscape</PaperOrientation><Id>LargeAddress</Id><PaperName>99012 Large Address</PaperName><DrawCommands><RoundRectangle X="0" Y="0" Width="2025" Height="5020" Rx="270" Ry="270"/></DrawCommands>`+
+  `<ObjectInfo><BarcodeObject><Name>QR</Name><ForeColor Alpha="255" Red="0" Green="0" Blue="0"/><BackColor Alpha="0" Red="255" Green="255" Blue="255"/><LinkedObjectName></LinkedObjectName><Rotation>Rotation0</Rotation><IsMirrored>False</IsMirrored><IsVariable>False</IsVariable><Text>${dyX(suiviUrl(r))}</Text><Type>QRCode</Type><Size>Large</Size><TextPosition>None</TextPosition><TextFont Family="Arial" Size="8" Bold="False" Italic="False" Underline="False" Strikeout="False"/><CheckSumFont Family="Arial" Size="8" Bold="False" Italic="False" Underline="False" Strikeout="False"/><TextEmbedding>None</TextEmbedding><ECLevel>0</ECLevel><HorizontalAlignment>Center</HorizontalAlignment><QuietZonesPadding Left="0" Top="0" Right="0" Bottom="0"/></BarcodeObject><Bounds X="150" Y="140" Width="1750" Height="1750"/></ObjectInfo>`+
+  dyText('T1','Suivez votre réparation',2050,170,2850,420,14,true)+
+  dyText('T2','Scannez ce code avec l’appareil photo',2050,610,2850,300,9,false)+
+  dyText('NO',`Fiche #${r.id} · ${short(r.model)}`,2050,980,2850,330,11,true)+
+  dyText('SH',shop+(tel?' · '+tel:''),2050,1450,2850,300,8,false)+`</DieCutLabel>`}
 function dyShow(){const sel=$('dy-printer');if(!sel)return;const L=DY.list;
   sel.innerHTML=L.length?L.map(p=>`<option value="${esc(p.name)}"${p.name===DY.sel?' selected':''}>${esc(p.name)} · ${p.wifi?'Wi-Fi':'câble USB'}${p.on?'':' (éteinte ?)'}</option>`).join(''):'<option value="">Aucune DYMO trouvée</option>';
   if(L.length&&!L.some(p=>p.name===DY.sel)){DY.sel=L[0].name;try{localStorage.setItem('pr-dymo',DY.sel)}catch(e){}}
@@ -1431,17 +1445,17 @@ document.addEventListener('change',e=>{if(e.target.id==='dy-printer'){DY.sel=e.t
 const PHONE=/iPhone|iPad|Android/i.test(navigator.userAgent);if(matchMedia('(max-width:700px)').matches)$('q').placeholder='🔍 Nom, tél., IMEI, n° fiche';
 const dyStation=()=>{try{return !PHONE&&localStorage.getItem('pr-dymo-station')==='1'}catch(e){return false}};
 /* Impression depuis un téléphone (v42) : l'étiquette part au serveur, l'ordinateur « poste d'impression » de la boutique l'imprime. */
-async function dyRelay(r){
+async function dyRelay(r,xml){
   if(DEMO)return 'Démo : envoyée à l’ordinateur d’impression de la boutique (rien n’est imprimé)';
-  const j=await call('printAsk',TOKEN,{no:r.id,xml:dyLabel(r)});
+  const j=await call('printAsk',TOKEN,{no:r.id,xml:xml||dyLabel(r)});
   for(let i=0;i<15;i++){await new Promise(z=>setTimeout(z,2000));const st=await call('printCheck',TOKEN,j.id).catch(()=>'wait');
     if(st==='ok')return '✓ Imprimée par l’ordinateur de la boutique ('+j.station+')';
     if(String(st).startsWith('err:'))throw new Error('L’ordinateur n’a pas pu imprimer : '+String(st).slice(4));}
   return 'Envoyée. L’ordinateur de la boutique va l’imprimer dans quelques secondes.'}
-async function dyLocal(r){if(!DY.base||!DY.sel){if(!await dySearch())return false}await DY.print(dyLabel(r));return true}
-async function dyPrintCard(r){
-  if(!PHONE&&await dyLocal(r))return DEMO?'Démo : envoyée à '+DY.sel+' (rien n’est imprimé)':'✓ Envoyée à '+DY.sel;
-  return dyRelay(r)}
+async function dyLocal(r,xml){if(!DY.base||!DY.sel){if(!await dySearch())return false}await DY.print(xml||dyLabel(r));return true}
+async function dyPrintCard(r,xml){
+  if(!PHONE&&await dyLocal(r,xml))return DEMO?'Démo : envoyée à '+DY.sel+' (rien n’est imprimé)':'✓ Envoyée à '+DY.sel;
+  return dyRelay(r,xml)}
 async function dyRelayStat(){const p=$('dy-relay');if(!p)return;
   $('dy-station').checked=dyStation();$('dy-stwrap').hidden=PHONE;['dy-printer','dy-size','dy-auto'].forEach(i=>{const l=$(i)&&$(i).closest('label');if(l)l.hidden=PHONE});$('dy-check').hidden=PHONE;
   if(DEMO){p.textContent=PHONE?'Sur téléphone, les étiquettes partent vers l’ordinateur d’impression de la boutique. (Démo)':dyStation()?'✓ Cet ordinateur imprime les étiquettes des téléphones. Laissez-le allumé avec Atélio Repa Client ouvert.':'';if(PHONE){$('dy-stat').textContent='Impression par l’ordinateur de la boutique';$('dy-dot').classList.add('on')}return}
@@ -1462,15 +1476,17 @@ try{const w=new Worker(URL.createObjectURL(new Blob(["setInterval(()=>postMessag
 if((DY.sel||dyStation())&&!PHONE)setTimeout(()=>{dySearch().catch(()=>{})},1500);
 
 function openLabel(r,auto){
-  $('lcontent').innerHTML=`<div class="lab">
-    <div class="no">#${r.id}<span class="tg">${r.sav?'SAV':'CLIENT'}</span></div>${qr('R'+r.id)}
+  $('lcontent').innerHTML=`<p class="lcap">Étiquette boutique · à coller sur le téléphone</p><div class="lab"><div class="no">#${r.id}<span class="tg">${r.sav?'SAV':'CLIENT'}</span></div>${qr('R'+r.id)}
     <div class="l"><b>${esc(r.name)}</b> · ${esc(r.tel)}</div>
     <div class="l">${esc(short(r.model))} · ${esc(r.sym)}</div>
     <div class="s">Déposé ${esc(r.hist[0].split(' · ')[0])} · à rendre ${esc(fmt(r.due))} · ${esc(pTxt(r))}</div>
   </div>
-  <div class="lbar"><button class="yel" id="l-print">Imprimer sur la DYMO</button>${auto?'<button id="l-next">Ouvrir la fiche</button>':''}</div>
+  <p class="lcap">Étiquette client · à donner au client</p>
+  <div class="lab labc">${qr(suiviUrl(r))}<div><div class="no" style="font-size:17px">Suivez votre réparation</div><div class="s">Scannez ce code avec l’appareil photo</div><div class="l"><b>Fiche #${r.id}</b> · ${esc(short(r.model))}</div><div class="s">${esc((SHOPX&&SHOPX.nom)||'')}</div></div></div>
+  <div class="lbar"><button class="yel" id="l-print">🏷️ Imprimer étiquette boutique</button><button class="yel" id="l-printc">📱 Imprimer étiquette client</button>${auto?'<button id="l-next">Ouvrir la fiche</button>':''}</div>
+  <p class="lcap"><a href="${esc(suiviUrl(r))}" target="_blank" rel="noopener">Voir la page de suivi du client ↗</a></p>
   <p class="lok" id="l-ok" hidden></p>`;
-  $('dlab').dataset.id=r.id;if(!$('dlab').open)$('dlab').showModal();
+  $('dlab').dataset.id=r.id;if(!$('dlab').open)$('dlab').showModal();save();
 }
 let RESEND=null;
 const canResend=(r,k)=>!!r.mail&&(k!=='devis'||!!r.acc);
@@ -1616,6 +1632,7 @@ document.addEventListener('click',e=>{
   if(d.label)return openLabel(get(d.label));
   if(b.id==='l-close')return $('dlab').close();
   if(b.id==='l-print'){const r=get($('dlab').dataset.id);$('l-ok').hidden=false;$('l-ok').textContent=PHONE?'Envoi à l’ordinateur de la boutique…':'Envoi à la DYMO…';dyPrintCard(r).then(m=>{$('l-ok').textContent=m;stamp(r,'Étiquette DYMO imprimée');save()}).catch(e=>{$('l-ok').textContent='⚠ '+(e.message||e)});return}
+  if(b.id==='l-printc'){const r=get($('dlab').dataset.id);$('l-ok').hidden=false;$('l-ok').textContent=PHONE?'Envoi à l’ordinateur de la boutique…':'Envoi à la DYMO…';trkOf(r);save();dyPrintCard(r,dyLabelClient(r)).then(m=>{$('l-ok').textContent=m;stamp(r,'Étiquette client imprimée (QR de suivi)');save()}).catch(e=>{$('l-ok').textContent='⚠ '+(e.message||e)});return}
   if(b.id==='l-next'){const id=+$('dlab').dataset.id;$('dlab').close();return openCard(id)}
   if(d.act==='done'&&!b.dataset.ok){b.dataset.ok='1';const t=b.textContent;b.textContent='Confirmer : le client a récupéré son téléphone';b.classList.add('conf');setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent=t;b.classList.remove('conf')}},5000);return}
   if(d.act){if(d.act==='diagdone')return openDiag(get(d.id));if(d.act==='npc')return openNpc(get(d.id));if(d.act==='delai')return openDelai(get(d.id));if(d.act==='finish'&&needCost(get(d.id))){if($('dlg').open)$('dlg').close();return openCost(get(d.id))}{const rr=get(d.id),c0=colOf(rr);act(rr,d.act);if($('dlg').open){if(colOf(rr)!==c0)$('dlg').close();else openCard(+d.id)}}return}
@@ -2490,9 +2507,24 @@ document.addEventListener('click',async e=>{
     catch(err){lastPc='';out.textContent='⚠ '+String(err.message||err).replace(/^Error: /,'');out.style.color='var(--bad)'}}
   if(e.target.id==='pc-save'){try{const s=await call('setPcUrl',TOKEN,$('pc-url').value);$('pc-url').value='';$('pc-stat').textContent=s.set?'✓ Lien enregistré':'Lien supprimé';setSync('✓ Lien PowerCount enregistré')}catch(err){setSync('⚠ '+String(err.message||err).replace(/^Error: /,''),true)}}
 });
+/* v121 : page de suivi pour le client (QR de l’étiquette client) : ?b=<boutique>&suivi=<n°>&t=<jeton> */
+function suiviShow(p){document.title='Suivi de votre réparation';document.body.style.visibility='';document.body.className='';
+  const E=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const css='<style>html,body{margin:0;background:#f5f5f7;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}.sw{max-width:480px;margin:0 auto;padding:22px 16px 40px}.sc{background:#fff;border-radius:24px;padding:24px 22px;box-shadow:0 8px 30px -18px rgba(0,0,0,.35)}.sb{font-weight:700;font-size:15px;color:#6e6e73;margin:0 0 14px}.sh{font-size:24px;line-height:1.2;margin:4px 0 6px}.sm{color:#6e6e73;font-size:15px;margin:0 0 18px}.st{list-style:none;padding:0;margin:18px 0 6px}.st li{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:16px;color:#a1a1a6}.st li i{width:26px;height:26px;border-radius:50%;background:#e8e8ed;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;flex:none}.st li.ok{color:#1d1d1f}.st li.ok i{background:#34c759;color:#fff}.st li.on{color:#1d1d1f;font-weight:700}.st li.on i{background:#0a84ff;color:#fff;box-shadow:0 0 0 5px rgba(10,132,255,.18)}.sd{background:#f5f5f7;border-radius:14px;padding:12px 14px;font-size:15px;margin:14px 0 0}.sf{text-align:center;color:#86868b;font-size:13px;margin:18px 0 0}.sf a{color:#0a84ff;text-decoration:none;font-weight:600}.big{display:block;text-align:center;background:#0a84ff;color:#fff!important;text-decoration:none;font-weight:700;border-radius:14px;padding:14px;margin:16px 0 0;font-size:16px}@media(prefers-color-scheme:dark){html,body{background:#000;color:#f5f5f7}.sc{background:#1c1c1e}.st li.ok,.st li.on{color:#f5f5f7}.st li i{background:#2c2c2e}.sd{background:#2c2c2e}}</style>';
+  const page=inner=>{document.body.innerHTML=css+'<div class="sw"><div class="sc">'+inner+'</div><p class="sf">Atélio · suivi en direct · by Anas</p></div>'};
+  page('<p class="sm">Chargement de votre réparation…</p>');
+  const show=x=>{const sh=x&&x.shop,tel=sh&&sh.tel?'<a class="big" href="tel:'+E(String(sh.tel).replace(/[^0-9+]/g,''))+'">📞 Appeler '+E(sh.nom)+'</a>':'';
+    if(!x||!x.ok){page('<p class="sb">'+E(sh?sh.nom:'Atélio')+'</p><h1 class="sh">Lien non valable</h1><p class="sm">Nous ne retrouvons pas cette réparation. Appelez la boutique, elle vous dira où elle en est.</p>'+tel);return}
+    const L=['Déposé en boutique','Diagnostic','Réparation','Prêt à récupérer','Rendu'];
+    const st=L.map((t,i)=>'<li class="'+(i<x.idx?'ok':i===x.idx?'on':'')+'"><i>'+(i<x.idx?'✓':i+1)+'</i>'+t+'</li>').join('');
+    page('<p class="sb">'+E(sh.nom)+'</p><p class="sm" style="margin:0">Fiche #'+E(x.no)+' · '+E(x.model)+'</p><h1 class="sh">'+E(x.titre)+'</h1>'+(x.etat==='annule'?'':'<ul class="st">'+st+'</ul>')+(x.due?'<div class="sd">📅 Prévu pour le <b>'+E(x.due)+'</b></div>':'')+(x.maj?'<p class="sm" style="margin:12px 0 0;font-size:13px">Mis à jour : '+E(x.maj)+'</p>':'')+(sh.adresse?'<p class="sm" style="margin:10px 0 0;font-size:13px">📍 '+E(sh.adresse)+'</p>':'')+tel)};
+  if(DEMO||p.b==='demo'){show({ok:true,shop:{nom:'DBC Rosny 2 (démo)',tel:'07 43 63 83 46',adresse:''},no:p.suivi,model:'iPhone 13',titre:'En réparation',idx:2,etat:'repa',due:'sam. 26 déc.',maj:'jeu. 24 déc. 11:02'});return}
+  const go=()=>call('suiviInfo',{b:p.b,suivi:p.suivi,t:p.t}).then(show).catch(()=>page('<h1 class="sh">Pas de connexion</h1><p class="sm">Réessayez dans un instant.</p>'));
+  go();setInterval(()=>{if(!document.hidden)go()},60000)}
 function startDemo(){DEMO=true;$('sup-box').hidden=false;supDraw({id:'demo-boutique',nom:'Boutique démo'});ROLE='Gérant';SUP=true;S.items=items;demoExtras();S.seq=1000+items.length;S.me='all';S.view='board';$('login').hidden=true;$('b-out').hidden=true;$('whoami').textContent='';setSync('DÉMO : réparations fictives, rien n’est enregistré ni envoyé',true);render();homeFirst()}
 function start(d){try{const u=JSON.parse(localStorage.getItem('atelier-ui')||'{}');if(u.view)S.view=u.view}catch(e){}
-  getLoc(loc=>{if(loc&&loc.parameter&&loc.parameter.demo){startDemo();return}
+  getLoc(loc=>{if(loc&&loc.parameter&&loc.parameter.suivi){$('login').hidden=true;try{bootOff()}catch(e){}suiviShow(loc.parameter);return}
+  if(loc&&loc.parameter&&loc.parameter.demo){startDemo();return}
   if(API&&loc&&loc.parameter&&loc.parameter.accord){$('login').hidden=true;document.body.style.visibility='hidden';call('accordHtml',loc.parameter).then(h=>{const shim='<meta name="viewport" content="width=device-width,initial-scale=1"><title>Votre réparation</title><script>window.google={script:{run:(function(){var o={},ok=function(){},ko=function(){};o.withSuccessHandler=function(f){ok=f;return o};o.withFailureHandler=function(f){ko=f;return o};o.clientAccord=function(){fetch('+JSON.stringify(API)+',{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:"clientAccord",args:[].slice.call(arguments)})}).then(function(r){return r.json()}).then(function(x){if(x.err)ko(new Error(x.err));else ok(x.ok)}).catch(function(e){ko(e)})};return o})()}}<\/script>';document.open();document.write(h.replace('<head>','<head>'+shim));document.close()}).catch(()=>{document.body.style.visibility='';document.body.innerHTML='<p style="padding:30px;font:17px system-ui">Problème de connexion. Réessayez dans un instant.</p>'});return}
   let saved=null;try{saved=JSON.parse(localStorage.getItem('atelier-tok')||'null')}catch(e){}
   if(saved&&saved.tok){bootOn(true);call('whoami',saved.tok).then(me=>{if(!me||!me.shop)throw 0;enter(saved.tok,me)}).catch(()=>{bootOff();relog()})}else showLogin()});
