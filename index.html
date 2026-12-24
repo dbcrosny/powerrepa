@@ -5,9 +5,9 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261224011104"</script>
+<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261224014124"</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2264%22%20fill%3D%22%230b0b0d%22%2F%3E%3Cg%20transform%3D%22translate(28%2028)%20scale(.78)%22%20fill%3D%22%23ffd60a%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M118%2044%20A84%2084%200%201%200%20174%20190%20L174%20212%20L222%20212%20L222%2044%20L174%2044%20L174%2066%20A84%2084%200%200%200%20118%2044%20Z%20M118%2086%20A42%2042%200%201%201%20118%20170%20A42%2042%200%201%201%20118%2086%20Z%22%2F%3E%3Crect%20x%3D%2291%22%20y%3D%22119%22%20width%3D%2254%22%20height%3D%2218%22%20rx%3D%229%22%20transform%3D%22rotate(-45%20118%20128)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('pr-theme2')||'light'}catch(e){}</script>
+<script>try{(function(){var s=localStorage.getItem('pr-theme2')||'light',B={"neon":"dark","minuit":"dark","graphite":"dark","noel":"dark","papier":"light"},h=document.documentElement;h.dataset.theme=B[s]||s;if(B[s])h.dataset.skin=s})()}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -312,7 +312,7 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
   <div id="st-stats" hidden></div>
   <div id="st-set" hidden>
     <section class="stbox"><h3>👤 Mon compte</h3><div id="sts-me" class="stsl"></div><button type="button" class="stgo" id="sts-out">⎋ Se déconnecter</button></section>
-    <section class="stbox"><h3>🎨 Apparence</h3><div class="thm" role="group" aria-label="Mode d’affichage"><button type="button" data-theme="dark">🌙 Mode sombre</button><button type="button" data-theme="light">☀️ Mode clair</button></div></section>
+    <section class="stbox"><h3>🎨 Apparence</h3><div class="thm thm7" role="group" aria-label="Apparence"><button type="button" data-theme="dark"><i class="thsw" style="--a:#000;--b:#1c1c1e;--c:#ffd60a"></i><span>Sombre</span></button><button type="button" data-theme="light"><i class="thsw" style="--a:#f2f2f7;--b:#fff;--c:#ffcc00"></i><span>Clair</span></button><button type="button" data-theme="neon"><i class="thsw" style="--a:#04040a;--b:#0b0b18;--c:#00f0ff"></i><span>Néon</span></button><button type="button" data-theme="minuit"><i class="thsw" style="--a:#0a1128;--b:#14204a;--c:#9db8ff"></i><span>Minuit</span></button><button type="button" data-theme="graphite"><i class="thsw" style="--a:#141619;--b:#25282d;--c:#ff8a1f"></i><span>Graphite</span></button><button type="button" data-theme="noel"><i class="thsw" style="--a:#0b1f16;--b:#163527;--c:#e5484d"></i><span>Noël</span></button><button type="button" data-theme="papier"><i class="thsw" style="--a:#efe7d6;--b:#fffaf0;--c:#c47f17"></i><span>Papier</span></button></div></section>
     <section class="stbox" id="sts-mgr"><h3>🔗 Connexions</h3>
       <div class="stsl"><span>PowerCount<small>prix d’achat des téléphones (lecture seule)</small></span><b id="sts-pc">…</b></div>
       <label>Lien « Mon accès IA » de PowerCount<input type="password" id="sts-pcurl" placeholder="https://…" autocomplete="off"></label><button type="button" id="sts-pcsave">Enregistrer le lien</button>
@@ -334,7 +334,7 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
 <main id="v-set"><div class="in">
   <section class="box" aria-labelledby="th-t">
     <h2 id="th-t">Apparence</h2>
-    <div class="thm" role="group" aria-label="Mode d’affichage"><button type="button" data-theme="dark">🌙 Mode sombre</button><button type="button" data-theme="light">☀️ Mode clair</button></div>
+    <div class="thm thm7" role="group" aria-label="Apparence"><button type="button" data-theme="dark"><i class="thsw" style="--a:#000;--b:#1c1c1e;--c:#ffd60a"></i><span>Sombre</span></button><button type="button" data-theme="light"><i class="thsw" style="--a:#f2f2f7;--b:#fff;--c:#ffcc00"></i><span>Clair</span></button><button type="button" data-theme="neon"><i class="thsw" style="--a:#04040a;--b:#0b0b18;--c:#00f0ff"></i><span>Néon</span></button><button type="button" data-theme="minuit"><i class="thsw" style="--a:#0a1128;--b:#14204a;--c:#9db8ff"></i><span>Minuit</span></button><button type="button" data-theme="graphite"><i class="thsw" style="--a:#141619;--b:#25282d;--c:#ff8a1f"></i><span>Graphite</span></button><button type="button" data-theme="noel"><i class="thsw" style="--a:#0b1f16;--b:#163527;--c:#e5484d"></i><span>Noël</span></button><button type="button" data-theme="papier"><i class="thsw" style="--a:#efe7d6;--b:#fffaf0;--c:#c47f17"></i><span>Papier</span></button></div>
     <p class="phnote" style="margin:0">Le choix est gardé sur cet appareil.</p>
   </section>
   <section class="box" aria-labelledby="pin-t">
@@ -1502,8 +1502,11 @@ function openCard(id){
   </div>`;
   if(!$('dlg').open)$('dlg').showModal();
 }
-function setTheme(t){try{localStorage.setItem('pr-theme2',t)}catch(e){}document.documentElement.dataset.theme=t;document.querySelectorAll('.thm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.theme===t))}
-setTheme(document.documentElement.dataset.theme||'light');
+/* v114 : apparences (demande d’Anas) : sombre, clair + néon, minuit, graphite, noël, papier (data-skin, posé sur sombre ou clair) */
+const SKINS={"neon":"dark","minuit":"dark","graphite":"dark","noel":"dark","papier":"light"};
+function curTheme(){const h=document.documentElement;return h.dataset.skin||h.dataset.theme||'light'}
+function setTheme(t){try{localStorage.setItem('pr-theme2',t)}catch(e){}const h=document.documentElement;h.dataset.theme=SKINS[t]||t;if(SKINS[t])h.dataset.skin=t;else delete h.dataset.skin;document.querySelectorAll('.thm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.theme===t))}
+setTheme(curTheme());
 const refresh=()=>{save();render();if($('dlg').open&&cur)openCard(cur.id)};window.PR_view=(v)=>{const to=v==='stock';if(to===(S.view==='stock'))return;appFx(to?'stock':'repa',()=>{S.view=v;refresh();scrollTo(0,0)})};
 /* v72 (idée d’Anas) : Atélio Repa Stock est une autre application ; on y passe avec une petite animation */
 /* v95 (Anas) : page d'accueil Atélio, avant Atélio Repa Client et Atélio Repa Stock. S'affiche à chaque ouverture de l'appli (pas après un simple rechargement
@@ -2041,7 +2044,7 @@ function partsHome(){const pi=$('parts-in'),vp=$('v-parts');if(pi&&vp&&pi.parent
 function stTab(t){{const n=$('st-pcs'),iv=$('st-inv');if(n&&iv&&n.parentNode!==iv.parentNode)iv.parentNode.insertBefore(n,iv)}{const pi=$('parts-in'),h=$('st-cmd-v');if(t==='cmd'&&pi&&h){h.appendChild(pi);S.pcan=false;S.pdone=false;S.ptab='todo';renderParts()}else partsHome()}STK.tab=t;if(t==='set')stSetDraw();if(t==='stats')stStats();['tel','pcs','inv','stats','set'].forEach(k=>{const v=$('st-'+k);if(v)v.hidden=k!==t});$('st-cmd-v').hidden=t!=='cmd';document.querySelectorAll('[data-sttab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sttab===t)));
   if(t!=='tel'&&t!=='cmd'){if(!SP.loaded&&!SP.loading)spLoad();else spDraw()}if(t==='inv')invDraw()}
 function stSetDraw(){const mgr=ME_POSTE==='gerant'||DEMO;$('sts-me').innerHTML=`<span>${esc(ME_NAME||'Démo')}<small>${esc(ROLE||'')} · ${esc(SHOP||'')}</small></span><b></b>`;
-  setTheme(document.documentElement.dataset.theme||'light');$('sts-mgr').hidden=!mgr;
+  setTheme(curTheme());$('sts-mgr').hidden=!mgr;
   const iv=$('sts-invclr');iv.hidden=!invGet();iv.dataset.sure='';iv.textContent='Effacer le comptage en cours sur ce téléphone';
   if(!mgr)return;if(DEMO){$('sts-pc').textContent='Démo';$('sts-lcd').textContent='Démo';return}
   call('pcStatus',TOKEN).then(x=>{$('sts-pc').textContent=x.set?'✓ Branché':'Pas encore de lien'}).catch(()=>{$('sts-pc').textContent='?'});
@@ -3072,6 +3075,53 @@ html[data-theme=light] #who{background:#fff!important;border-color:rgba(0,0,0,.0
 @media(max-width:700px){.whow{margin-top:8px}#who{left:0;right:auto}}
 /* bandeau démo discret */
 .sample #sync{display:inline-block}
+</style>
+
+<style id="apparences-v114">
+/* v114 : choix de l’apparence */
+.thm.thm7{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))!important;gap:10px!important}
+.thm7 button{display:grid!important;justify-items:center;gap:7px;min-width:0!important;min-height:0!important;padding:10px 6px 9px!important;border-radius:16px!important;background:var(--fill2,rgba(128,128,128,.1))!important;color:var(--pt)!important;font-size:13.5px!important;font-weight:600!important;border:2px solid transparent!important;transition:transform .25s var(--spring,ease),border-color .2s}
+.thm7 button:active{transform:scale(.95)}
+.thm7 button[aria-pressed=true]{border-color:var(--py)!important;background:var(--fill2,rgba(128,128,128,.1))!important;color:var(--pt)!important}
+.thsw{display:block;width:100%;max-width:74px;aspect-ratio:4/3;border-radius:11px;background:var(--a);position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(128,128,128,.25) inset}
+.thsw::before{content:"";position:absolute;left:14%;right:14%;top:20%;height:38%;border-radius:6px;background:var(--b);box-shadow:0 0 0 1px rgba(128,128,128,.18)}
+.thsw::after{content:"";position:absolute;left:14%;width:44%;bottom:16%;height:14%;border-radius:4px;background:var(--c)}
+html[data-skin] .k,html[data-skin] .hf-rows,html[data-skin] .card,html[data-skin] .stbox{background:var(--pc)!important}
+html[data-skin] body,html[data-skin] .home{background:var(--bg)!important}
+html[data-skin] .login{background:radial-gradient(120% 80% at 50% 0%,var(--pc) 0%,var(--bg) 65%)!important}
+
+/* Néon : noir profond, contours qui brillent */
+html[data-skin=neon]{--bg:#04040a;--pn:#08081a;--pc:#0b0b18;--pl:#1d1d3a;--pt:#f2f4ff;--pm:#8c90c4;--py:#00f0ff;--pp:#ff3df2;--ok:#3dff9a;--warn:#ffb800;--bad:#ff3d6e;--btn:#14142c;--hair:rgba(0,240,255,.16);--glass:rgba(6,6,16,.78)}
+html[data-skin=neon] .k,html[data-skin=neon] .hm-app,html[data-skin=neon] .hf-rows,html[data-skin=neon] .box{border:1px solid rgba(0,240,255,.28)!important;box-shadow:0 0 0 1px rgba(255,61,242,.08),0 0 22px -6px rgba(0,240,255,.35)!important}
+html[data-skin=neon] .yel,html[data-skin=neon] .k .ka .yel{box-shadow:0 0 18px -2px rgba(0,240,255,.7)!important;color:#00131a!important}
+html[data-skin=neon] #apph,html[data-skin=neon] .hm-hi,html[data-skin=neon] .lhead h1,html[data-skin=neon] h1,html[data-skin=neon] .hm-t b{text-shadow:0 0 12px rgba(0,240,255,.55)}
+html[data-skin=neon] body{background:radial-gradient(90% 60% at 100% 0%,rgba(255,61,242,.10),transparent 60%),radial-gradient(80% 60% at 0% 100%,rgba(0,240,255,.10),transparent 60%),#04040a!important;background-attachment:fixed!important}
+
+/* Minuit : bleu nuit doux */
+html[data-skin=minuit]{--bg:#0a1128;--pn:#0f1836;--pc:#14204a;--pl:#22305e;--pt:#e9eeff;--pm:#93a0cc;--py:#9db8ff;--pp:#ff8fb1;--ok:#6fe0b0;--warn:#ffc46b;--bad:#ff7a8a;--btn:#1c2a58;--hair:rgba(157,184,255,.12);--glass:rgba(10,17,40,.78)}
+html[data-skin=minuit] body{background:radial-gradient(120% 70% at 50% -10%,#1a2a66 0%,#0a1128 60%)!important;background-attachment:fixed!important}
+html[data-skin=minuit] .yel{color:#0a1128!important}
+
+/* Graphite : gris acier, touches orange */
+html[data-skin=graphite]{--bg:#141619;--pn:#1a1d21;--pc:#22252a;--pl:#33373e;--pt:#eceef1;--pm:#9aa0a8;--py:#ff8a1f;--pp:#ff6b5e;--ok:#4cc38a;--warn:#ffb020;--bad:#ff5a4e;--btn:#2c3036;--hair:rgba(255,255,255,.08);--glass:rgba(20,22,25,.8)}
+html[data-skin=graphite] .k,html[data-skin=graphite] .hm-app{background:linear-gradient(180deg,#262a30,#1f2226)!important}
+html[data-skin=graphite] .yel{color:#1a0d00!important}
+
+/* Noël : vert sapin, or et rouge, petite neige */
+html[data-skin=noel]{--bg:#0b1f16;--pn:#0f281d;--pc:#163527;--pl:#24503b;--pt:#f6f1e4;--pm:#a9bfae;--py:#e9c46a;--pp:#e5484d;--ok:#7ad18f;--warn:#f0a43a;--bad:#ff5d5d;--btn:#1d4231;--hair:rgba(233,196,106,.14);--glass:rgba(11,31,22,.8)}
+html[data-skin=noel] body{background:radial-gradient(100% 60% at 50% 0%,#17402c 0%,#0b1f16 65%)!important;background-attachment:fixed!important}
+html[data-skin=noel] .k{border-top:2px solid rgba(229,72,77,.55)!important}
+html[data-skin=noel] .yel{color:#2a1a00!important}
+html[data-skin=noel] body::after{content:"";position:fixed;inset:-100px 0 0;pointer-events:none;z-index:1;opacity:.55;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 90px 120px,#fff,transparent),radial-gradient(2.5px 2.5px at 160px 60px,#fff,transparent),radial-gradient(1.5px 1.5px at 230px 170px,#fff,transparent),radial-gradient(2px 2px at 300px 90px,#fff,transparent);background-size:320px 220px;animation:pr-neige 14s linear infinite}
+@keyframes pr-neige{to{background-position:60px 220px}}
+
+/* Papier : crème et encre, comme un carnet d’atelier */
+html[data-skin=papier]{--bg:#efe7d6;--pn:#f7f0e1;--pc:#fffaf0;--pl:#e2d7c0;--pt:#2b2620;--pm:#7a6d5a;--py:#d9951e;--pp:#b8323a;--ok:#2f7a45;--warn:#a85c00;--bad:#b3261e;--btn:#ece2cd;--fill:rgba(90,70,40,.10);--fill2:rgba(90,70,40,.07);--hair:rgba(90,70,40,.14);--card:#fffaf0}
+html[data-skin=papier] .k,html[data-skin=papier] .hm-app,html[data-skin=papier] .hf-rows{box-shadow:0 1px 0 rgba(90,70,40,.08),0 6px 16px -10px rgba(90,70,40,.35)!important;border:1px solid rgba(90,70,40,.12)!important}
+html[data-skin=papier] body{background:#efe7d6 radial-gradient(rgba(90,70,40,.06) 1px,transparent 1px)!important;background-size:16px 16px!important}
+html[data-skin=papier] .yel{color:#2b1a00!important}
+
+@media (prefers-reduced-motion:reduce){html[data-skin=noel] body::after{animation:none}}
 </style>
 </body>
 </html>
