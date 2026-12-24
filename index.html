@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261224025119"</script>
+<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261224025557"</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2264%22%20fill%3D%22%230b0b0d%22%2F%3E%3Cg%20transform%3D%22translate(28%2028)%20scale(.78)%22%20fill%3D%22%23ffd60a%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M118%2044%20A84%2084%200%201%200%20174%20190%20L174%20212%20L222%20212%20L222%2044%20L174%2044%20L174%2066%20A84%2084%200%200%200%20118%2044%20Z%20M118%2086%20A42%2042%200%201%201%20118%20170%20A42%2042%200%201%201%20118%2086%20Z%22%2F%3E%3Crect%20x%3D%2291%22%20y%3D%22119%22%20width%3D%2254%22%20height%3D%2218%22%20rx%3D%229%22%20transform%3D%22rotate(-45%20118%20128)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <script>try{(function(){var s=localStorage.getItem('pr-theme2')||'light',B={"neon":"dark","minuit":"dark","graphite":"dark","noel":"dark","papier":"light"},h=document.documentElement;h.dataset.theme=B[s]||s;if(B[s])h.dataset.skin=s})()}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
@@ -1744,7 +1744,7 @@ let TOKEN=null,ROLE=null,DEMO=false;const pendSave=new Set();
 let SHOPID=null,SUP=false;
 /* v107 : Atélio Test (banc de test sur le Mac) ouvert au gérant et en démo */
 /* v117 : abonnement Atélio Plus (79 €/mois, demande d’Anas) : fournisseurs à cadenas + Atélio Test. Pour l’instant : DBC Rosny 2 et la démo l’ont ; les autres demandent par mail à Anas (pas de paiement en ligne). */
-function plusOk(){try{return !!(DEMO||SUP||SHOPID==='rosny')}catch(e){return false}}
+function plusOk(){try{return !!(DEMO||SUP||SHOPID==='rosny'||(SHOPX&&SHOPX.plus))}catch(e){return false}}
 function testOk(){return plusOk()}
 /* v112 : Atélio Test marche seulement sur le MacBook : sur téléphone/tablette, tuile grisée */
 function isMob(){try{return matchMedia('(max-width:700px), (hover:none) and (pointer:coarse)').matches}catch(e){return false}}
@@ -2275,6 +2275,7 @@ function supDraw(sh){SUPSH=sh;try{fDraw(sh.id===SHOPID||DEMO?Object.assign({four
     return card(ok?'🔓':'🔒',esc(d),ok?'Débloqué · branchement bientôt':prix+' € · une seule fois'+(base===false?' · hors offre':''),right)}).join('');
   if(DEMO)h+=sxForm;
   if(rq&&!admin)h+=`<p class="stnote">📩 Demande envoyée le ${new Date(rq.at).toLocaleDateString('fr-FR')} (${rq.prix} €) : DBC Rosny 2 vous recontacte pour le paiement, puis débloque.</p>`;
+  if(admin)h=`<div class="plusadm"><span class="plus-logo" aria-hidden="true"></span><span class="supt"><b>Atélio + pour ${esc(sh.nom||'')}</b><small>79 €/mois · tous les fournisseurs + Atélio Test</small></span><label class="supck"><input type="checkbox" id="plus-ck" ${sh.plus?'checked':''}> Actif</label></div><div class="ka"><button type="button" id="plus-save">Enregistrer Atélio +</button></div>`+h;
   if(admin)h+=(rq?`<p class="stnote">📩 Demande de ${esc(rq.by||'')} le ${new Date(rq.at).toLocaleDateString('fr-FR')} : ${rq.what==='pack'?'offre':'1 fournisseur'} · ${rq.prix} €</p>`:'')+'<div class="ka"><button type="button" class="yel" id="sup-save">Enregistrer les déblocages</button></div>';
   else h+='<p class="stnote">Pas de paiement en ligne : « Débloquer » envoie votre demande à DBC Rosny 2, qui vous recontacte.</p>';
   el.innerHTML=h}
@@ -2410,7 +2411,7 @@ async function showLogin(){$('login').hidden=false;$('lerr').hidden=true;$('lpin
   $('lmsg').textContent=firstPin?'Première connexion : créez le code du gérant (4 à 8 chiffres)':'Entrez votre code';$('lpin2').hidden=!firstPin;$('lgo').textContent=firstPin?'Créer le code gérant':'Entrer';$('lgo').disabled=false;$('lpin').focus()}
 let bootT=0;function bootOn(now){const b=$('boot');if(!b)return;if(now){b.style.transition='none';b.classList.add('on');b.offsetWidth;b.style.transition=''}b.classList.add('on');clearTimeout(bootT);bootT=setTimeout(bootOff,20000)}
 function bootOff(){const b=$('boot');if(b)b.classList.remove('on');clearTimeout(bootT)}
-function enter(tok,me){SHOPMAIL=(me.shop&&me.shop.mail)||'';SHOPX={tva:(me.shop&&me.shop.tva)||'',siren:(me.shop&&me.shop.siren)||'',lcd:!!(me.shop&&(me.shop.lcd||me.shop.id==='rosny')),sups:(me.shop&&me.shop.sups)||[],supList:(me.shop&&me.shop.supList)||null,uto:!!(me.shop&&me.shop.uto),fours:(me.shop&&me.shop.fours)||[]};PRESTA=(me.shop&&me.shop.presta)||[];ME_POSTE=me.poste||'';MPOLE={pres:false,items:[],loaded:false};TOKEN=tok;TEAMSHOP=null;ROLE=me.role;ME_NAME=me.nom;SHOPID=me.shop.id;SUP=!!me.sup;SHOP=me.shop.nom;try{localStorage.setItem('atelier-tok',JSON.stringify({tok}));localStorage.setItem('pr-shop',SHOPID)}catch(e){}
+function enter(tok,me){SHOPMAIL=(me.shop&&me.shop.mail)||'';SHOPX={tva:(me.shop&&me.shop.tva)||'',siren:(me.shop&&me.shop.siren)||'',lcd:!!(me.shop&&(me.shop.lcd||me.shop.id==='rosny')),sups:(me.shop&&me.shop.sups)||[],supList:(me.shop&&me.shop.supList)||null,uto:!!(me.shop&&me.shop.uto),fours:(me.shop&&me.shop.fours)||[],plus:!!(me.shop&&me.shop.plus)};PRESTA=(me.shop&&me.shop.presta)||[];ME_POSTE=me.poste||'';MPOLE={pres:false,items:[],loaded:false};TOKEN=tok;TEAMSHOP=null;ROLE=me.role;ME_NAME=me.nom;SHOPID=me.shop.id;SUP=!!me.sup;SHOP=me.shop.nom;try{localStorage.setItem('atelier-tok',JSON.stringify({tok}));localStorage.setItem('pr-shop',SHOPID)}catch(e){}
   setTeam(me.team,me.postes);fillTechs();$('shopname').textContent=SHOP;document.title='Atélio · '+SHOP;
   for(const k of Object.keys(last))delete last[k];S.items=S.items.filter(()=>false);
   const kd=(posteOf(me.poste)||{}).kind;S.me=me.poste==='gerant'?'all':kd==='commandes'?BUYER:posteOf(me.poste)?techN(me.poste):'Atelier';if(kd==='commandes')S.view='parts';else if(me.poste!=='gerant'&&S.view==='set')S.view='board';
@@ -2420,8 +2421,9 @@ $('flog').addEventListener('submit',async e=>{e.preventDefault();const pin=$('lp
   $('lgo').disabled=true;bootOn();try{const sh=$('lshop').value||undefined;const r=await call(firstPin?'createManagerPin':'login',sh,pin);enter(r.token,await call('whoami',r.token))}catch(err){bootOff();$('lerr').textContent=String(err.message||err).replace(/^Error: /,'');$('lerr').hidden=false}$('lgo').disabled=false});
 const lerr=(id,x)=>{$(id).textContent=String(x&&x.message||x).replace(/^Error: /,'');$(id).hidden=false};
 $('lnew').addEventListener('click',()=>{$('flog').hidden=true;$('freg').hidden=false;postEd($('rg-postes'),[{nom:'Atelier réparation',kind:'repa'},{nom:'Commandes',kind:'commandes'}]);$('rg-err').hidden=true;$('rg-nom').focus()});
-$('sup-list').addEventListener('click',async e=>{const a=e.target.closest('[data-supask]'),sv=e.target.closest('#sup-save');if(!a&&!sv)return;e.stopPropagation();
+$('sup-list').addEventListener('click',async e=>{const a=e.target.closest('[data-supask]'),sv=e.target.closest('#sup-save'),ps=e.target.closest('#plus-save');if(!a&&!sv&&!ps)return;e.stopPropagation();
   if(DEMO){setSync('Démo : rien n’est envoyé.');return}
+  if(ps){ps.disabled=true;try{const on=$('plus-ck').checked;showTeam(await call('plusSet',TOKEN,SUPSH.id,on));setSync((on?'✓ Atélio + activé pour ':'Atélio + retiré pour ')+SUPSH.nom)}catch(x){terr(x)}ps.disabled=false;return}
   if(sv){sv.disabled=true;try{const ids=[...$('sup-list').querySelectorAll('[data-supset]:checked')].map(x=>x.dataset.supset);showTeam(await call('supplierSet',TOKEN,SUPSH.id,ids));setSync('✓ Fournisseurs enregistrés pour '+SUPSH.nom)}catch(x){terr(x)}sv.disabled=false;return}
   const w=a.dataset.supask,txt=w==='pack'?'l’offre':'ce fournisseur';if(a.dataset.sure!=='1'){a.dataset.sure='1';a.textContent='Confirmer la demande ?';setTimeout(()=>{if(a.isConnected){a.dataset.sure='';supDraw(SUPSH)}},5000);return}
   a.disabled=true;try{const r=await call('supplierAsk',TOKEN,w);SUPSH.supReq={at:Date.now(),what:w,prix:r.prix};supDraw(SUPSH);setSync('✓ Demande envoyée pour '+txt+' ('+r.prix+' €) : DBC Rosny 2 vous recontacte')}catch(x){terr(x);supDraw(SUPSH)}});
@@ -2452,7 +2454,7 @@ function showTeam(t){TEAMSHOP=t.shop.id;TEAMUTO=!!t.shop.uto;try{$('uto-stat').t
   if(t.shops){$('shoppick').hidden=t.shops.length<2;$('t-shop').innerHTML=t.shops.map(x=>`<option value="${esc(x.id)}" ${x.id===t.shop.id?'selected':''}>${esc(x.nom)}</option>`).join('')}
   $('pins').innerHTML=t.emps.map(e=>`<div class="emprow" data-emp="${esc(e.id)}"><input data-f="nom" value="${esc(e.nom)}" aria-label="Prénom" maxlength="30"><select data-f="poste" aria-label="Poste">${POSTES.map(([v,l])=>`<option value="${esc(v)}" ${v===e.poste?'selected':''}>${esc(l)}</option>`).join('')}</select><input data-f="pin" type="password" inputmode="numeric" maxlength="8" placeholder="${e.set?'Nouveau code (facultatif)':'Code à créer'}" aria-label="Code"><div class="ka"><button data-saveemp>Enregistrer</button>${e.id===t.me?'':'<button class="can" data-delemp>Supprimer</button>'}</div>${e.set?'':'<small style="color:var(--warn)">Pas encore de code : cette personne ne peut pas se connecter.</small>'}</div>`).join('');
   const sh=t.shop;$('s-nom').value=sh.nom;$('s-adr').value=sh.adresse;$('s-tel').value=sh.tel;$('s-mail').value=sh.mail||'';$('s-tva').value=sh.tva||'';$('s-siren').value=sh.siren||'';$('s-avis').value=sh.avis;$('s-note').value=sh.note;
-  supDraw(sh);if(sh.id===SHOPID){SHOPMAIL=sh.mail||'';SHOPX={tva:sh.tva||'',siren:sh.siren||'',lcd:!!sh.lcd,uto:!!sh.uto,sups:sh.sups||[],supList:sh.supList||SHOPX.supList||null,fours:sh.fours||[]};mailWarn();setTeam(t.emps,t.postes);fillTechs();SHOP=sh.nom;$('shopname').textContent=SHOP;render()}}
+  supDraw(sh);if(sh.id===SHOPID){SHOPMAIL=sh.mail||'';SHOPX={tva:sh.tva||'',siren:sh.siren||'',lcd:!!sh.lcd,uto:!!sh.uto,sups:sh.sups||[],supList:sh.supList||SHOPX.supList||null,fours:sh.fours||[],plus:!!sh.plus};mailWarn();setTeam(t.emps,t.postes);fillTechs();SHOP=sh.nom;$('shopname').textContent=SHOP;render()}}
 $('pins').addEventListener('click',async e=>{const row=e.target.closest('[data-emp]');if(!row)return;e.stopPropagation();const g=k=>row.querySelector(`[data-f="${k}"]`).value.trim();
   if(e.target.closest('[data-saveemp]')){try{showTeam(await call('saveEmp',TOKEN,TEAMSHOP,{id:row.dataset.emp,nom:g('nom'),poste:g('poste')},g('pin')));setSync('✓ Modifications enregistrées pour '+g('nom'))}catch(x){terr(x)}}
   const d=e.target.closest('[data-delemp]');if(d){if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Confirmer : supprimer '+g('nom');return}
@@ -3155,6 +3157,9 @@ html[data-skin=papier] .yel{color:#2b1a00!important}
 .plus-mt small{font-size:12.5px;color:var(--pm)}.plus-mini.on .plus-mt small{color:var(--ok)}
 .plus-mini .hm-go{position:static;font-size:22px;color:#636366}
 .plus{--plb:#4d9fff}
+/* v119 : case Atélio + par boutique (super gérant) */
+.plusadm{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 8px;border-radius:14px;background:rgba(77,159,255,.12);border:1px solid rgba(77,159,255,.3)}
+.plusadm .supt{flex:1;min-width:0;display:grid}.plusadm small{color:var(--pm);font-size:12.5px}
 /* v117 : Atélio Plus */
 .hm-app.lock{opacity:.7}.hm-app.lock .hm-ic{filter:grayscale(.6)}
 .plus-in{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:rgba(77,159,255,.13);color:var(--pt);font-size:13.5px}.plus-in b{color:#4d9fff}
