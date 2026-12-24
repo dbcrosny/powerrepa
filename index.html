@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261224172417"</script>
+<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261224173756"</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2264%22%20fill%3D%22%230b0b0d%22%2F%3E%3Cg%20transform%3D%22translate(28%2028)%20scale(.78)%22%20fill%3D%22%23ffd60a%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M118%2044%20A84%2084%200%201%200%20174%20190%20L174%20212%20L222%20212%20L222%2044%20L174%2044%20L174%2066%20A84%2084%200%200%200%20118%2044%20Z%20M118%2086%20A42%2042%200%201%201%20118%20170%20A42%2042%200%201%201%20118%2086%20Z%22%2F%3E%3Crect%20x%3D%2291%22%20y%3D%22119%22%20width%3D%2254%22%20height%3D%2218%22%20rx%3D%229%22%20transform%3D%22rotate(-45%20118%20128)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <script>try{(function(){var s=localStorage.getItem('pr-theme2')||'light',B={"neon":"dark","minuit":"dark","graphite":"dark","noel":"dark","papier":"light","ocean":"dark","rubis":"dark","soleil":"dark","sakura":"light","menthe":"light","anas":"dark"},h=document.documentElement;h.dataset.theme=B[s]||s;if(B[s])h.dataset.skin=s})()}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
@@ -107,6 +107,20 @@ dialog{overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y pinch-zo
 .hm-late{color:var(--bad,#ff453a)}.hm-foot{text-align:center;color:var(--pm);font-size:12px;margin:8px 0 0}
 @media(max-width:700px){.hm-grid{grid-template-columns:1fr 1fr;gap:12px}.hm-app{min-height:132px;padding:14px;border-radius:20px}.hm-app.repa,.hm-app.stock{grid-column:span 2;min-height:120px}.hm-hi h2{font-size:26px}.hm-ic{width:46px;height:46px;font-size:24px}}
 @keyframes hmIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#home{animation:none}}
+/* v131 : formules sur la page de connexion */
+.fmls{display:grid;gap:12px}
+.fml{border:1px solid rgba(127,127,127,.25);border-radius:18px;padding:16px;display:grid;gap:12px;background:rgba(127,127,127,.06);text-align:left}
+.fml-hd{display:flex;align-items:center;gap:10px}.fml-hd>div:nth-child(2){flex:1;min-width:0}
+.fml h3{margin:0;font-size:17px;font-weight:700}.fml h3 span{font-weight:600;opacity:.8}.fml h3 b{color:#4d9fff}.fml-hd p{margin:2px 0 0;font-size:12px;opacity:.7}
+.fml .fml-ic{width:30px;height:30px;flex:none}.fml .fml-ic.fml-y{background:#ffd60a}
+.fml-px{text-align:right;flex:none}.fml-px b{display:block;font-size:19px;line-height:1.1}.fml-px small{font-size:11px;opacity:.7}
+.fml-li{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13px;line-height:1.35}.fml-li li{display:flex;gap:8px}.fml-li li span{flex:1}
+.fml .lghost,.fml-go{width:100%;margin:0;min-height:48px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.fml-plus{border-color:color-mix(in srgb,#4d9fff 55%,transparent);background:color-mix(in srgb,#4d9fff 10%,transparent)}
+.fml-go{border:0;border-radius:16px;background:linear-gradient(135deg,#5aaeff,#2f7dff);color:#fff;transition:transform .25s ease}.fml-go:active,.fml .lghost:active{transform:scale(.97)}
+.fml-nt{font-size:11.5px;opacity:.7;text-align:center;margin-top:-4px}
+html[data-theme=light] .fml{background:rgba(0,0,0,.025);border-color:rgba(0,0,0,.1)}
+html[data-theme=light] .fml-plus{background:color-mix(in srgb,#4d9fff 8%,#fff);border-color:color-mix(in srgb,#4d9fff 45%,transparent)}
 </style>
 </head>
 <body>
@@ -118,8 +132,15 @@ dialog{overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y pinch-zo
 <label class="lf"><span id="lmsg">Code</span><input id="lpin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="••••" required></label>
 <input id="lpin2" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Confirmez le code" hidden>
 <button class="yel" type="submit" id="lgo">Entrer</button><p id="lerr" class="lerr" hidden></p>
-<div class="lsep"><span>Nouvelle boutique ?</span></div>
-<button type="button" class="lghost" id="lnew">Créer ma boutique</button>
+<div class="lsep"><span>Nouvelle boutique ? Choisissez votre formule</span></div>
+<div class="fmls" aria-label="Formules Atélio">
+<section class="fml"><div class="fml-hd"><span class="fml-ic plus-logo fml-y" aria-hidden="true"></span><div><h3>Atélio <span>Classique</span></h3><p>Pour gérer la boutique au quotidien</p></div><div class="fml-px"><b>Gratuit</b></div></div>
+<ul class="fml-li"><li>🔧 <span><b>Atélio Repa Client</b> : fiches, diagnostics, devis et accord du client par mail</span></li><li>📱 <span><b>Atélio Repa Stock</b> : pièces posées, stock de pièces, inventaire</span></li><li>👥 <span>Toute l’équipe, chacun avec son identifiant et son code</span></li><li>🏷️ <span>Étiquettes DYMO et QR de suivi pour vos clients</span></li><li>📊 <span>Statistiques de la boutique</span></li><li>🛒 <span>LCD Phone et Utopya avec votre propre compte</span></li></ul>
+<button type="button" class="lghost" id="lnew">Créer ma boutique gratuitement</button></section>
+<section class="fml fml-plus"><div class="fml-hd"><span class="fml-ic plus-logo" aria-hidden="true"></span><div><h3>Atélio <b>+</b></h3><p>L’abonnement qui débloque tout</p></div><div class="fml-px"><b>79 €</b><small>par mois</small></div></div>
+<ul class="fml-li"><li>✓ <span><b>Tout Atélio Classique</b></span></li><li>🔌 <span><b>Tous les fournisseurs de pièces inclus</b> (sinon 100 € chacun)</span></li><li>🧪 <span><b>Atélio Test</b> : le banc de test des téléphones, sur le MacBook de la boutique</span></li></ul>
+<button type="button" class="fml-go" id="lnewp">Choisir Atélio +</button><small class="fml-nt">Sans paiement en ligne : on vous recontacte pour l’activer.</small></section>
+</div>
 </form>
 <form id="freg" class="lbox" hidden>
 <p class="lsub">Créez le compte de votre boutique. Vous en serez le gérant et pourrez ensuite ajouter votre équipe.</p>
@@ -2498,7 +2519,9 @@ $('flog').addEventListener('submit',async e=>{e.preventDefault();const u=$('luse
   if(!u||!pin){$('lerr').textContent='Tapez votre identifiant et votre code.';$('lerr').hidden=false;(u?$('lpin'):$('luser')).focus();return}
   $('lgo').disabled=true;bootOn();try{const r=await call('loginUser',u,pin);try{localStorage.setItem('pr-user',u)}catch(x){}enter(r.token,await call('whoami',r.token))}catch(err){bootOff();$('lpin').value='';$('lerr').textContent=String(err.message||err).replace(/^Error: /,'');$('lerr').hidden=false;$('lpin').focus()}$('lgo').disabled=false});
 const lerr=(id,x)=>{$(id).textContent=String(x&&x.message||x).replace(/^Error: /,'');$(id).hidden=false};
-$('lnew').addEventListener('click',()=>{$('flog').hidden=true;$('freg').hidden=false;postEd($('rg-postes'),[{nom:'Atelier réparation',kind:'repa'},{nom:'Commandes',kind:'commandes'}]);$('rg-err').hidden=true;$('rg-nom').focus()});
+/* v131 (Anas) : 2 formules avant la connexion. Atélio + : même création, puis la page Atélio + s’ouvre pour la demander. */
+let REGPLAN='';$('lnewp').addEventListener('click',()=>{REGPLAN='plus';$('lnew').click();REGPLAN='plus'});
+$('lnew').addEventListener('click',()=>{REGPLAN='';$('flog').hidden=true;$('freg').hidden=false;postEd($('rg-postes'),[{nom:'Atelier réparation',kind:'repa'},{nom:'Commandes',kind:'commandes'}]);$('rg-err').hidden=true;$('rg-nom').focus()});
 $('sup-list').addEventListener('click',async e=>{const a=e.target.closest('[data-supask]'),sv=e.target.closest('#sup-save'),ps=e.target.closest('#plus-save');if(!a&&!sv&&!ps)return;e.stopPropagation();
   if(DEMO){setSync('Démo : rien n’est envoyé.');return}
   if(ps){ps.disabled=true;try{const on=$('plus-ck').checked;showTeam(await call('plusSet',TOKEN,SUPSH.id,on));setSync((on?'✓ Atélio + activé pour ':'Atélio + retiré pour ')+SUPSH.nom)}catch(x){terr(x)}ps.disabled=false;return}
@@ -2514,7 +2537,7 @@ $('freg').addEventListener('submit',async e=>{e.preventDefault();$('rg-err').hid
   if(!/^\d{6}$/.test($('rg-code').value.trim()))return lerr('rg-err','Touchez « Recevoir le code », puis tapez le code à 6 chiffres reçu par mail.');if(!/^\d{4,8}$/.test(pin))return lerr('rg-err','Le code doit faire 4 à 8 chiffres.');if(pin!==$('rg-pin2').value.trim())return lerr('rg-err','Les deux codes ne sont pas pareils.');
   $('rg-go').disabled=true;try{const r=await call('registerShop',{nom:$('rg-nom').value.trim(),adresse:$('rg-adr').value.trim(),tel:$('rg-tel').value.trim(),gerant:$('rg-ger').value.trim(),mail:$('rg-mail').value.trim(),code:$('rg-code').value.trim(),pin,postes:readPostes($('rg-postes')),lcdKey:$('rg-lcd').value.trim(),utoKey:$('rg-uto').value.trim()});
     ['rg-nom','rg-adr','rg-tel','rg-mail','rg-code','rg-ger','rg-pin','rg-pin2'].forEach(i=>$(i).value='');$('freg').hidden=true;$('flog').hidden=false;
-    try{if(r.u)localStorage.setItem('pr-user',r.u)}catch(x){}enter(r.token,await call('whoami',r.token));$('t-set').click();setSync('✓ Boutique créée. Votre identifiant de connexion : '+(r.u||ME_U)+' (notez-le). Ajoutez maintenant votre équipe ci-dessous.')}catch(x){lerr('rg-err',x)}$('rg-go').disabled=false});
+    try{if(r.u)localStorage.setItem('pr-user',r.u)}catch(x){}enter(r.token,await call('whoami',r.token));const idt=r.u||ME_U;if(REGPLAN==='plus'){REGPLAN='';try{homeShow();hAdm('plus')}catch(x){}setSync('✓ Boutique créée. Votre identifiant : '+idt+' (notez-le). Touchez « Passer à Atélio + » pour l’activer.')}else{$('t-set').click();setSync('✓ Boutique créée. Votre identifiant de connexion : '+idt+' (notez-le). Ajoutez maintenant votre équipe ci-dessous.')}}catch(x){lerr('rg-err',x)}$('rg-go').disabled=false});
 $('b-out').addEventListener('click',()=>{const t=TOKEN;relog();if(t)call('logout',t).catch(()=>{})});
 
 async function loadPc(){dyRelayStat();try{const s=await call('pcStatus',TOKEN);$('pc-stat').textContent=s.set?'✓ Lien enregistré':'Pas encore de lien'}catch(e){}
