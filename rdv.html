@@ -112,13 +112,13 @@ label.f span{display:block;font-size:13.5px;color:var(--mu);margin:0 0 6px}
       <p id="rtxt"></p>
     </div>
     <div id="qual"></div>
-    <label class="f" style="margin-top:16px"><span>Vous voulez ajouter un détail ? (facultatif)</span><textarea id="detail" placeholder="Ex. : il s’éteint surtout quand il fait froid"></textarea></label>
+    <label class="f" id="dwrap" style="margin-top:16px"><span>Vous voulez ajouter un détail ? (facultatif)</span><textarea id="detail" placeholder="Ex. : il s’éteint surtout quand il fait froid"></textarea></label>
   </section>
 
   <!-- 4. Créneau -->
   <section class="step" data-s="4">
     <h1>Quand passez-vous ?</h1>
-    <p class="sub">Choisissez un créneau. Le diagnostic en boutique prend environ 15 minutes.</p>
+    <p class="sub" id="dsub">Choisissez un créneau.</p>
     <div class="days" id="days"></div>
     <div class="slots" id="slots"></div>
   </section>
@@ -160,20 +160,28 @@ const MODELES=["iPhone 18 Pro Max","iPhone 18 Pro","iPhone Air","iPhone 17 Pro M
 const ECRAN={"iPhone 8":[40,null,null],"iPhone 14 Pro":[100,150,250],"iPhone X":[40,null,null],"iPhone 14 Pro Max":[110,160,270],"iPhone XS":[50,null,null],"iPhone 15":[110,150,230],"iPhone XS Max":[50,null,null],"iPhone 15 Plus":[120,160,250],"iPhone 11":[60,null,90],"iPhone 15 Pro":[140,180,280],"iPhone 11 Pro":[60,null,110],"iPhone 15 Pro Max":[140,190,300],"iPhone 11 Pro Max":[60,null,120],"iPhone 16":[140,190,250],"iPhone 12":[60,100,130],"iPhone 16E":[90,140,230],"iPhone 12 Mini":[70,100,130],"iPhone 16 Plus":[140,180,280],"iPhone 12 Pro":[60,100,130],"iPhone 16 Pro":[140,200,320],"iPhone 12 Pro Max":[80,120,160],"iPhone 16 Pro Max":[140,210,350],"iPhone 13":[70,110,150],"iPhone 17":[140,250,400],"iPhone 13 Mini":[70,110,150],"iPhone 17 Pro":[140,250,450],"iPhone 13 Pro":[80,130,180],"iPhone 17 Pro Max":[140,250,450],"iPhone 13 Pro Max":[90,130,180],"iPhone Air":[140,250,450],"iPhone 14":[80,130,210],"iPhone 18 Pro":[150,250,530],"iPhone 14 Plus":[90,130,210],"iPhone 18 Pro Max":[150,250,530]};
 const QUAL=[["Éco","Écran compatible, bon rapport qualité-prix"],["Performance","Écran OLED, couleurs proches de l’origine"],["Origine","100 % d’origine Apple"]];
 // Questions guidées : chaque réponse « oui » ajoute des points à une panne
+// Questions (demande d’Anas 25/12) : toujours « cassé ? » et « eau ? » ; on = seulement s’il s’allume, off = seulement s’il ne s’allume pas
 const QS=[
- {t:'Le téléphone s’allume-t-il ?',h:'Même si l’écran reste noir, entendez-vous un son ou une vibration ?',oui:{},non:{allumage:3,batterie:1}},
+ {t:'L’écran s’allume-t-il ?',h:'Quand vous appuyez sur le bouton d’allumage, voyez-vous quelque chose à l’écran ?',oui:{},non:{allumage:3}},
  {t:'L’écran est-il cassé ou fissuré ?',h:'Vitre fêlée, taches, lignes de couleur…',oui:{ecran:4},non:{}},
- {t:'Le tactile répond-il bien ?',h:'Quand vous touchez l’écran, tout réagit normalement ?',oui:{},non:{ecran:3}},
- {t:'S’éteint-il tout seul ou se vide-t-il vite ?',h:'Par exemple il s’éteint à 20 %, ou redémarre seul.',oui:{batterie:4},non:{}},
- {t:'Charge-t-il normalement ?',h:'Avec un câble qui marche sur un autre téléphone.',oui:{},non:{connecteur:4,batterie:1}},
- {t:'Est-il tombé dans l’eau ou a-t-il pris l’humidité ?',h:'Même un peu : pluie, évier, piscine…',oui:{oxydation:5},non:{}},
- {t:'Avez-vous un souci de son ou de micro ?',h:'On ne vous entend pas, haut-parleur faible…',oui:{son:4},non:{}},
- {t:'Un souci d’appareil photo ?',h:'Photo floue, noire, ou l’appli se ferme.',oui:{camera:4},non:{}}
+ {t:'Une autre partie est-elle cassée ?',h:'Dos en verre, lentille de l’appareil photo, cadre tordu…',oui:{casse:3},non:{}},
+ {t:'Est-il tombé dans l’eau ou a-t-il pris l’humidité ?',h:'Même un peu : pluie, évier, piscine, toilettes…',oui:{},non:{},eau:1},
+ {t:'Le téléphone vibre-t-il ou sonne-t-il quand même ?',h:'Par exemple il vibre quand on l’appelle, ou fait un bruit en le branchant, mais l’écran reste noir.',oui:{noir:6},non:{},off:1},
+ {t:'Quand vous le branchez, se passe-t-il quelque chose ?',h:'Logo de charge, éclair, petite vibration… (avec un câble qui marche sur un autre téléphone)',oui:{batterie:3},non:{connecteur:4,carte:2},off:1},
+ {t:'S’est-il éteint d’un coup après une chute ou un choc ?',h:'Ou bien il s’est éteint petit à petit, batterie vide ?',oui:{carte:3},non:{},off:1},
+ {t:'Le tactile répond-il bien ?',h:'Quand vous touchez l’écran, tout réagit normalement ?',oui:{},non:{ecran:3},on:1},
+ {t:'S’éteint-il tout seul ou se vide-t-il vite ?',h:'Par exemple il s’éteint à 20 %, ou redémarre seul.',oui:{batterie:4},non:{},on:1},
+ {t:'Charge-t-il normalement ?',h:'Avec un câble qui marche sur un autre téléphone.',oui:{},non:{connecteur:4,batterie:1},on:1},
+ {t:'Avez-vous un souci de son ou de micro ?',h:'On ne vous entend pas, haut-parleur faible…',oui:{son:4},non:{},on:1},
+ {t:'Un souci d’appareil photo ?',h:'Photo floue, noire, ou l’appli se ferme.',oui:{camera:4},non:{},on:1}
 ];
 const PANNES={
  ecran:{n:'Écran à remplacer',p:'Écran',txt:'Vitre ou dalle abîmée. Le prix dépend de la qualité choisie (Éco, Performance, Origine).'},
  batterie:{n:'Batterie usée',p:'Batterie',txt:'Une batterie fatiguée fait s’éteindre le téléphone ou le vide vite. La boutique vérifie sa santé en quelques minutes.'},
- connecteur:{n:'Connecteur de charge',p:'Connecteur',txt:'Souvent de la poussière ou une prise abîmée. Parfois un simple nettoyage suffit.'},
+ connecteur:{n:'Connecteur de charge',p:'Connecteur',txt:'Souvent le téléphone ne charge plus (poussière ou prise abîmée), donc il est simplement déchargé. Parfois un simple nettoyage suffit.'},
+ noir:{n:'Écran qui n’affiche plus',p:'Écran',txt:'Le téléphone marche (il vibre ou sonne) mais l’écran reste noir : c’est souvent l’écran à changer, pas une panne d’allumage.'},
+ casse:{n:'Pièce cassée',p:'Dos, caméra ou cadre',txt:'La boutique regarde la pièce abîmée et vous donne le prix.'},
+ carte:{n:'Batterie ou carte mère',p:'Diagnostic complet',txt:'Après un choc, ou s’il ne réagit pas du tout au chargeur, ça peut venir de la batterie ou de la carte mère. Un diagnostic en boutique est nécessaire.'},
  allumage:{n:'Ne s’allume plus',p:'Diagnostic complet',txt:'Plusieurs causes possibles (batterie, écran, carte mère). Un diagnostic en boutique est nécessaire.'},
  oxydation:{n:'Téléphone oxydé',p:'Nettoyage + diagnostic',txt:'Après un contact avec l’eau, plus vite on l’ouvre, mieux c’est. Ne le chargez pas en attendant.'},
  son:{n:'Haut-parleur ou micro',p:'Son',txt:'Souvent un haut-parleur ou une grille encrassée.'},
@@ -182,7 +190,8 @@ const PANNES={
 };
 const DOMS=['gmail.com','hotmail.fr','hotmail.com','outlook.fr','icloud.com','yahoo.fr','orange.fr'];
 
-const S={step:1,model:'',qi:0,rep:[],day:null,slot:null};
+const S={step:1,model:'',qi:0,rep:[],hist:[],eau:false,day:null,slot:null};
+const TEL_BOUTIQUE='07 43 63 83 46';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -199,26 +208,30 @@ function showModels(q){q=(q||'').toLowerCase().replace(/\s+/g,'');
   const l=MODELES.filter(m=>!q||m.toLowerCase().replace(/\s+/g,'').includes(q)||m==='Autre appareil').slice(0,12);
   $('mlist').innerHTML=l.map(m=>`<button class="opt${m===S.model?' sel':''}" data-m="${esc(m)}"><span class="ic">${m.startsWith('iPad')?'📲':m==='Autre appareil'?'➕':'📱'}</span><span><b>${esc(m)}</b></span></button>`).join('')}
 $('msearch').addEventListener('input',e=>showModels(e.target.value));
-$('mlist').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.model=b.dataset.m;showModels($('msearch').value);check();setTimeout(()=>{S.qi=0;S.rep=[];go(2)},180)});
+$('mlist').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.model=b.dataset.m;showModels($('msearch').value);check();setTimeout(()=>{S.qi=0;S.rep=[];S.hist=[];S.eau=false;go(2)},180)});
 
 // 2. Questions
-function showQ(){const q=QS[S.qi];$('qcount').textContent=`${S.model} · question ${S.qi+1} sur ${QS.length}`;$('qtxt').textContent=q.t;$('qhelp').textContent=q.h;
-  $('bar').style.width=(1+S.qi/QS.length)/5*100+'%';
-  $('qans').innerHTML=`<div class="yn"><button class="opt" data-a="oui">Oui</button><button class="opt" data-a="non">Non</button></div><div class="list"><button class="opt" data-a="nsp"><span class="ic">🤷</span><span><b>Je ne sais pas</b></span></button>${S.qi?'<button class="opt" data-a="prev"><span class="ic">‹</span><span><b>Question précédente</b></span></button>':''}</div>`}
+const okQ=i=>{const q=QS[i],off=S.rep[0]==='non';return !(q.on&&off)&&!(q.off&&!off)};
+const nextQ=i=>{for(let j=i+1;j<QS.length;j++)if(okQ(j))return j;return -1};
+function showQ(){const q=QS[S.qi];const tot=QS.filter((x,i)=>okQ(i)).length;$('qcount').textContent=`${S.model} · question ${S.hist.length+1} sur ${tot}`;$('qtxt').textContent=q.t;$('qhelp').textContent=q.h;
+  $('bar').style.width=(1+S.hist.length/tot)/5*100+'%';
+  $('qans').innerHTML=`<div class="yn"><button class="opt" data-a="oui">Oui</button><button class="opt" data-a="non">Non</button></div><div class="list"><button class="opt" data-a="nsp"><span class="ic">🤷</span><span><b>Je ne sais pas</b></span></button>${S.hist.length?'<button class="opt" data-a="prev"><span class="ic">‹</span><span><b>Question précédente</b></span></button>':''}</div>`}
 $('qans').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
-  if(a==='prev'){S.rep.pop();S.qi--;return showQ()}
-  S.rep[S.qi]=a;
-  if(S.qi===0&&a==='non'){S.rep.length=1;return go(3)} // ne s'allume pas : pas besoin du reste
-  if(++S.qi<QS.length)showQ();else go(3)});
+  if(a==='prev'){S.qi=S.hist.pop();delete S.rep[S.qi];return showQ()}
+  S.rep[S.qi]=a;S.hist.push(S.qi);
+  if(QS[S.qi].eau&&a==='oui'){S.eau=true;return go(3)} // tombé dans l’eau : la boutique ne répare pas
+  S.eau=false;const n=nextQ(S.qi);if(n<0)return go(3);S.qi=n;showQ()});
 
 // 3. Résultat
 function score(){const sc={};S.rep.forEach((a,i)=>{const pts=a==='oui'?QS[i].oui:a==='non'?QS[i].non:{};for(const k in pts)sc[k]=(sc[k]||0)+pts[k]});
   return Object.entries(sc).sort((a,b)=>b[1]-a[1])}
-function showRes(){const s=score();const top=s.length?s[0][0]:'rien';const P=PANNES[top];
+function showRes(){$('next').parentElement.parentElement.hidden=!!S.eau;$('dwrap').style.display=S.eau?'none':'';
+  if(S.eau){$('rpanne').textContent='Nous ne réparons pas ce téléphone';$('rpills').innerHTML='<span class="pill">📱 '+esc(S.model)+'</span><span class="pill">💧 Tombé dans l’eau</span>';$('rtxt').innerHTML='Un téléphone qui a pris l’eau s’abîme de l’intérieur (oxydation) : même réparé, d’autres pannes reviennent souvent. <b>Nous vous déconseillons de le faire réparer</b> et nous ne travaillons pas sur ces téléphones.<br><br>Si besoin, appelez la boutique : <a href="tel:'+TEL_BOUTIQUE.replace(/ /g,'')+'" style="color:var(--py);font-weight:700">'+TEL_BOUTIQUE+'</a>.<br><br><button class="btn ghost" type="button" data-a2="edit" style="width:100%">‹ Modifier mes réponses</button>';$('qual').innerHTML='';S.panne='Tombé dans l’eau';return}
+  const s=score();const top=s.length?s[0][0]:'rien';const P=PANNES[top];
   $('rpanne').textContent=P.n;$('rtxt').textContent=P.txt;
   const autres=s.slice(1,3).filter(x=>x[1]>=3).map(x=>PANNES[x[0]].n);
   $('rpills').innerHTML=`<span class="pill">📱 ${esc(S.model)}</span><span class="pill">🔧 ${esc(P.p)}</span>`+autres.map(a=>`<span class="pill">+ ${esc(a)}</span>`).join('');
-  S.panne=P.n;S.autres=autres;S.qual=null;S.ecran=top==='ecran'||s.some(x=>x[0]==='ecran'&&x[1]>=4);showQual()}
+  S.panne=P.n;S.autres=autres;S.qual=null;S.ecran=top==='ecran'||top==='noir'||s.some(x=>(x[0]==='ecran'||x[0]==='noir')&&x[1]>=4);S.top=top;S.duree=(top==='ecran'||top==='noir'||top==='batterie')?25:60;showQual()}
 function prixEcran(m){const k=Object.keys(ECRAN).find(x=>x.toLowerCase()===String(m).toLowerCase());return k?ECRAN[k]:null}
 function showQual(){const b=$('qual');if(!S.ecran){b.innerHTML='';return}const P=prixEcran(S.model);
   if(!P){b.innerHTML='<div class="res" style="margin-top:14px;padding:14px"><div class="k">Prix de l’écran</div><p style="margin-top:6px">Pour ce modèle, la boutique vous donne le prix exact après vérification.</p></div>';return}
@@ -228,7 +241,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#qual [data-q]')
 // 4. Créneaux
 const JOURS=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
 function hm(s){const[a,b]=s.split(':');return +a*60+ +b}
-function showDays(){const d0=new Date();d0.setHours(0,0,0,0);let h='';
+function showDays(){$('dsub').innerHTML=S.duree===25?'Choisissez un créneau. La réparation prend environ <b>20 à 25 minutes</b>.':'Un diagnostic prend environ <b>1 heure</b> : merci de venir plutôt tôt. Les derniers créneaux de la journée sont réservés aux réparations rapides.';const d0=new Date();d0.setHours(0,0,0,0);let h='';
   for(let i=0;i<10;i++){const d=new Date(d0);d.setDate(d.getDate()+i);const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const off=SHOP.fermeLe.includes(d.getDay());
     if(S.day===null&&!off&&slotsOf(d).some(x=>!x.full))S.day=k;
     h+=`<button class="day${S.day===k?' sel':''}" data-d="${k}"${off?' disabled':''}><small>${i===0?'auj.':i===1?'demain':JOURS[d.getDay()]}</small><b>${d.getDate()}</b><small>${off?'fermé':d.toLocaleDateString('fr-FR',{month:'short'})}</small></button>`}
@@ -236,7 +249,7 @@ function showDays(){const d0=new Date();d0.setHours(0,0,0,0);let h='';
 function slotsOf(d){const now=new Date();const out=[];
   const H=SHOP.h[d.getDay()];for(let m=hm(H[0]);m+SHOP.pas<=hm(H[1]);m+=SHOP.pas){const t=new Date(d);t.setHours(0,m,0,0);
     const fake=(d.getDate()*7+m)%5===0; // maquette : quelques créneaux déjà pris
-    out.push({lab:String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),full:t<new Date(now.getTime()+30*60000)||fake})}
+    out.push({lab:String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),full:t<new Date(now.getTime()+30*60000)||fake||(S.duree===60&&m>hm(H[1])-120)})}
   return out}
 function showSlots(){if(!S.day){$('slots').innerHTML='';return}const d=new Date(S.day+'T00:00:00');
   $('slots').innerHTML=slotsOf(d).map(s=>`<button class="slot${S.slot===S.day+' '+s.lab?' sel':''}" data-t="${s.lab}"${s.full?' disabled':''}>${s.lab}</button>`).join('')}
@@ -248,21 +261,22 @@ $('chips').innerHTML=DOMS.map(d=>`<button type="button" data-dom="${d}">@${d}</b
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-dom]');if(!b)return;e.preventDefault();const n=$('mail').value.trim().split('@')[0];$('mail').value=n+'@'+b.dataset.dom;if(!n)$('mail').focus()});
 ['nom','tel'].forEach(id=>$(id).addEventListener('input',check));
 function quand(){if(!S.slot)return'';const[d,t]=S.slot.split(' ');return new Date(d+'T00:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' à '+t.replace(':','h')}
-function recapHtml(){return `<div><span>Téléphone</span><b>${esc(S.model)}</b></div><div><span>Panne probable</span><b>${esc(S.panne||'')}</b></div>${S.qual?`<div><span>Écran choisi</span><b>${esc(S.qual.n)} · ${S.qual.p} €</b></div>`:''}<div><span>Rendez-vous</span><b>${esc(quand())}</b></div><div><span>Boutique</span><b>${esc(SHOP.nom)}</b></div>`}
+function recapHtml(){return `<div><span>Téléphone</span><b>${esc(S.model)}</b></div><div><span>Panne probable</span><b>${esc(S.panne||'')}</b></div>${S.qual?`<div><span>Écran choisi</span><b>${esc(S.qual.n)} · ${S.qual.p} €</b></div>`:''}<div><span>Rendez-vous</span><b>${esc(quand())}</b></div><div><span>Durée prévue</span><b>${S.duree===25?'20 à 25 min':'environ 1 h (diagnostic)'}</b></div><div><span>Boutique</span><b>${esc(SHOP.nom)}</b></div>`}
 function showRecap(){$('recap').innerHTML=recapHtml()}
 
 // Boutons bas
 $('next').addEventListener('click',()=>{if($('next').disabled)return;
   if(S.step===1)return go(2);if(S.step===3)return go(4);if(S.step===4)return go(5);
   if(S.step===5){saveResa();$('fin').textContent=`Merci ${$('nom').value.trim().split(' ')[0]} ! ${SHOP.nom} va vérifier votre diagnostic.`;$('recap2').innerHTML=recapHtml();return go(6)}});
-$('back').addEventListener('click',()=>{if(S.step===3){S.qi=Math.max(0,S.rep.length-1);S.rep.pop();return go(2)}go(Math.max(1,S.step-1))});
+$('back').addEventListener('click',()=>{if(S.step===3){S.qi=S.hist.pop();delete S.rep[S.qi];S.eau=false;return go(2)}go(Math.max(1,S.step-1))});
+document.addEventListener('click',e=>{if(e.target.closest('[data-a2="edit"]')){S.qi=S.hist.pop();delete S.rep[S.qi];S.eau=false;go(2)}});
 
 // Maquette : la demande est gardée dans ce navigateur (même adresse qu’Atélio), la vue « boutique » d’Atélio Résa la voit
 const RK='pr-resa-demo';
 function saveResa(){let L=[];try{L=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}
-  const rep=S.rep.map((a,i)=>({q:QS[i].t,a:a==='oui'?'Oui':a==='non'?'Non':'Je ne sais pas'}));
+  const rep=S.rep.map((a,i)=>a?{q:QS[i].t,a:a==='oui'?'Oui':a==='non'?'Non':'Je ne sais pas'}:null).filter(Boolean);
   S.id='R'+Date.now().toString(36);
-  L.unshift({id:S.id,at:Date.now(),model:S.model,panne:S.panne,autres:S.autres||[],detail:$('detail').value.trim(),rep,qual:S.qual,slot:S.slot,quand:quand(),nom:$('nom').value.trim(),tel:$('tel').value.trim(),mail:$('mail').value.trim(),st:'new'});
+  L.unshift({id:S.id,at:Date.now(),model:S.model,panne:S.panne,autres:S.autres||[],detail:$('detail').value.trim(),rep,qual:S.qual,duree:S.duree,slot:S.slot,quand:quand(),nom:$('nom').value.trim(),tel:$('tel').value.trim(),mail:$('mail').value.trim(),st:'new'});
   try{localStorage.setItem(RK,JSON.stringify(L.slice(0,30)))}catch(e){}watchResa()}
 function watchResa(){const draw=()=>{let L=[];try{L=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}const x=L.find(y=>y.id===S.id);if(!x)return;
   const n=document.querySelector('#v-done .note')||document.querySelector('[data-s="6"] .note');
