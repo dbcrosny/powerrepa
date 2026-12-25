@@ -156,7 +156,7 @@ label.f span{display:block;font-size:13.5px;color:var(--mu);margin:0 0 6px}
 <script>
 // ---------- Réglages de la boutique (maquette) ----------
 const SHOP={nom:'DBC Rosny 2',pas:30,parCreneau:2,fermeLe:[],h:{0:['10:00','20:00'],1:['10:00','20:30'],2:['10:00','20:30'],3:['10:00','20:30'],4:['10:00','20:30'],5:['10:00','20:30'],6:['10:00','20:30']}}; // 0 = dimanche (horaires d’Anas, 25/12/2026)
-const MODELES=["iPhone 18 Pro Max","iPhone 18 Pro","iPhone Air","iPhone 17 Pro Max","iPhone 17 Pro","iPhone 17","iPhone 16 Pro Max","iPhone 16 Plus","iPhone 16 Pro","iPhone 16E","iPhone 16","iPhone 15 Pro Max","iPhone 15 Plus","iPhone 15 Pro","iPhone 15","iPhone 14 Pro Max","iPhone 14 Plus","iPhone 14 Pro","iPhone 14","iPhone 13 Pro Max","iPhone 13 Mini","iPhone 13 Pro","iPhone 13","iPhone 12 Pro Max","iPhone 12 Mini","iPhone 12 Pro","iPhone 12","iPhone 11 Pro Max","iPhone 11 Pro","iPhone 11","iPhone XS Max","iPhone XS","iPhone X","iPhone 8","iPhone XR","iPhone SE (2022)","iPhone SE (2020)","Galaxy S24 Ultra","Galaxy S24","Galaxy S23","Galaxy A55","Galaxy A54","Galaxy A35","Galaxy A15","Redmi Note 13","Redmi Note 12","Pixel 8","Pixel 7","iPad (10e génération)","Autre appareil"];
+const MODELES=["iPhone 18 Pro Max","iPhone 18 Pro","iPhone Air","iPhone 17 Pro Max","iPhone 17 Pro","iPhone 17","iPhone 16 Pro Max","iPhone 16 Plus","iPhone 16 Pro","iPhone 16E","iPhone 16","iPhone 15 Pro Max","iPhone 15 Plus","iPhone 15 Pro","iPhone 15","iPhone 14 Pro Max","iPhone 14 Plus","iPhone 14 Pro","iPhone 14","iPhone 13 Pro Max","iPhone 13 Mini","iPhone 13 Pro","iPhone 13","iPhone 12 Pro Max","iPhone 12 Mini","iPhone 12 Pro","iPhone 12","iPhone 11 Pro Max","iPhone 11 Pro","iPhone 11","iPhone XS Max","iPhone XS","iPhone X","iPhone 8","iPhone XR","iPhone SE (2022)","iPhone SE (2020)","Galaxy S24 Ultra","Galaxy S24","Galaxy S23","Galaxy A55","Galaxy A54","Galaxy A35","Galaxy A15","Redmi Note 13","Redmi Note 12","Pixel 8","Pixel 7","iPad (10e génération)","iPad (9e génération)","iPad (8e génération)","iPad (7e génération)","iPad Air","iPad mini","iPad Pro","Autre appareil"];
 // Prix écran de la grille DBC (Éco, Performance, Origine ; null = pas proposé), même grille qu’Atélio Repa
 const ECRAN={"iPhone 8":[40,null,null],"iPhone 14 Pro":[100,150,250],"iPhone X":[40,null,null],"iPhone 14 Pro Max":[110,160,270],"iPhone XS":[50,null,null],"iPhone 15":[110,150,230],"iPhone XS Max":[50,null,null],"iPhone 15 Plus":[120,160,250],"iPhone 11":[60,null,90],"iPhone 15 Pro":[140,180,280],"iPhone 11 Pro":[60,null,110],"iPhone 15 Pro Max":[140,190,300],"iPhone 11 Pro Max":[60,null,120],"iPhone 16":[140,190,250],"iPhone 12":[60,100,130],"iPhone 16E":[90,140,230],"iPhone 12 Mini":[70,100,130],"iPhone 16 Plus":[140,180,280],"iPhone 12 Pro":[60,100,130],"iPhone 16 Pro":[140,200,320],"iPhone 12 Pro Max":[80,120,160],"iPhone 16 Pro Max":[140,210,350],"iPhone 13":[70,110,150],"iPhone 17":[140,250,400],"iPhone 13 Mini":[70,110,150],"iPhone 17 Pro":[140,250,450],"iPhone 13 Pro":[80,130,180],"iPhone 17 Pro Max":[140,250,450],"iPhone 13 Pro Max":[90,130,180],"iPhone Air":[140,250,450],"iPhone 14":[80,130,210],"iPhone 18 Pro":[150,250,530],"iPhone 14 Plus":[90,130,210],"iPhone 18 Pro Max":[150,250,530]};
 const QUAL=[["Éco","Écran compatible, bon rapport qualité-prix"],["Performance","Écran OLED, couleurs proches de l’origine"],["Origine","100 % d’origine Apple"]];
@@ -174,7 +174,16 @@ const QS=[
  {t:'S’éteint-il tout seul ou se vide-t-il vite ?',h:'Par exemple il s’éteint à 20 %, ou redémarre seul.',oui:{batterie:4},non:{},on:1},
  {t:'Charge-t-il normalement ?',h:'Avec un câble qui marche sur un autre téléphone.',oui:{},non:{connecteur:4,batterie:1},on:1},
  {t:'Avez-vous un souci de son ou de micro ?',h:'On ne vous entend pas, haut-parleur faible…',oui:{son:4},non:{},on:1},
- {t:'Un souci d’appareil photo ?',h:'Photo floue, noire, ou l’appli se ferme.',oui:{camera:4},non:{},on:1}
+ {t:'Un souci d’appareil photo ?',h:'Photo floue, noire, ou l’appli se ferme.',oui:{camera:4},non:{},on:1},
+ {t:'L’écran devient-il violet juste avant de s’éteindre ?',h:'Un écran violet ou rose pendant une seconde, puis le téléphone redémarre.',oui:{violet:8},non:{},x:1,stop:'oui'},
+ {t:'S’éteint-il même quand il est branché au chargeur ?',h:'S’il ne s’éteint que lorsque la batterie baisse, répondez Non.',oui:{carte:4},non:{batterie:4},x:1},
+ {t:'L’image s’affiche-t-elle normalement sous les fissures ?',h:'Pas de taches noires, de lignes de couleur ni de zone qui reste éteinte : seule la vitre est fissurée.',oui:{vitre:12},non:{ecran:2},x:1,ipad:1},
+ {t:'En haut-parleur, vous entend-on bien ?',h:'Pendant un appel, activez le haut-parleur : votre correspondant vous entend-il normalement ?',oui:{microbas:9},non:{carte:6},x:1},
+ {t:'Le logo de charge apparaît-il quand vous le branchez ?',h:'L’éclair ou la pile qui se remplit, avec un câble qui marche sur un autre téléphone.',oui:{batterie:6},non:{connecteur:3},x:1},
+ {t:'Charge-t-il sur un chargeur à induction (sans fil) ?',h:'Posé sur un chargeur sans fil, le téléphone se met-il à charger ?',oui:{connecteur:5},non:{connecteur:-5,carte:4,batterie:4},x:1,nsp:'Je n’ai pas de chargeur à induction'},
+ {t:'Le logo de charge apparaît-il quand vous le mettez à charger ?',h:'L’éclair ou la pile rouge à l’écran. Si rien n’apparaît du tout (téléphone complètement mort), répondez Non.',oui:{batterie:6},non:{connecteur:3,carte:3},x:1,stop:'oui'},
+ {t:'L’avez-vous laissé à charger plus de 5 minutes ?',h:'Avec un câble et un chargeur qui marchent sur un autre téléphone. Une batterie complètement vide met parfois quelques minutes avant de redémarrer.',oui:{},non:{},x:1,ch5:1,nsp:'Je n’ai pas de chargeur qui marche'},
+ {t:'Après la charge, le téléphone vibre-t-il ou sonne-t-il ?',h:'Par exemple : il vibre quand on l’appelle, ou quand vous le branchez, mais l’écran reste noir. Si oui, le téléphone marche : c’est juste l’écran qui n’affiche plus rien.',oui:{noir:6},non:{},x:1}
 ];
 const PANNES={
  ecran:{n:'Écran à remplacer',p:'Écran',txt:'Vitre ou dalle abîmée. Le prix dépend de la qualité choisie (Éco, Performance, Origine).'},
@@ -187,8 +196,42 @@ const PANNES={
  oxydation:{n:'Téléphone oxydé',p:'Nettoyage + diagnostic',txt:'Après un contact avec l’eau, plus vite on l’ouvre, mieux c’est. Ne le chargez pas en attendant.'},
  son:{n:'Haut-parleur ou micro',p:'Son',txt:'Souvent un haut-parleur ou une grille encrassée.'},
  camera:{n:'Appareil photo',p:'Caméra',txt:'Lentille cassée ou module à remplacer.'},
+ arriere:{n:'Vitre arrière à remplacer',p:'Vitre arrière',txt:'Le dos en verre est cassé : la boutique le remplace et vous donne le prix.'},
+ bouton:{n:'Bouton à réparer',p:'Bouton',txt:'Bouton d’allumage, de volume ou silencieux qui ne répond plus ou est cassé.'},
+ micro:{n:'Micro',p:'Micro',txt:'On ne vous entend pas bien : souvent le micro ou sa grille encrassée.'},
+ ecouteur:{n:'Écouteur interne',p:'Écouteur',txt:'Vous entendez mal pendant les appels : souvent l’écouteur du haut ou sa grille encrassée.'},
+ violet:{n:'Capteur de proximité ou connecteur',p:'Nappe à changer',txt:'Un écran qui devient violet juste avant de s’éteindre, c’est presque toujours la nappe du capteur de proximité (en haut) ou le connecteur de charge. La boutique vérifie lequel et le change.'},
+ vitre:{n:'Vitre tactile à remplacer',p:'Vitre tactile',txt:'Sur cet iPad, la vitre tactile est séparée de l’écran : si l’image est normale, on change seulement la vitre fissurée. C’est moins cher que l’écran entier. Prix donné en boutique.'},
+ microbas:{n:'Micro du bas (connecteur de charge)',p:'Nappe du connecteur',txt:'En appel normal, le téléphone utilise le micro du bas, qui est sur la nappe du connecteur de charge. En haut-parleur, il utilise un autre micro. Si on vous entend en haut-parleur, c’est donc le micro du bas : on change la nappe du connecteur de charge.'},
  rien:{n:'À vérifier en boutique',p:'Diagnostic',txt:'Vos réponses ne montrent pas de panne évidente : la boutique fait un diagnostic rapide sur place.'}
 };
+// Le client choisit d’abord sa panne (demande d’Anas), puis seulement les questions qui la concernent
+// b = points de départ, q = questions posées (n° dans QS), diag = pas devinable à distance → diagnostic
+const CHOIX=[
+ {id:'ecran',ic:'💥',n:'Écran cassé ou fissuré',b:{ecran:6},q:[14,2,7]},
+ {id:'noir',ic:'⬛',n:'Écran noir, mais il vibre ou sonne',b:{noir:6},q:[1,2]},
+ {id:'lignes',ic:'🌈',n:'Lignes, taches ou couleurs à l’écran',b:{ecran:6},q:[1,2]},
+ {id:'tactile',ic:'👆',n:'Le tactile ne répond plus',b:{ecran:5},q:[1,2]},
+ {id:'off',ic:'🔌',n:'Ne s’allume plus',b:{},q:[19,18,20],off:1},
+ {id:'batterie',ic:'🔋',n:'Batterie qui se vide vite',b:{batterie:6},q:[2]},
+ {id:'charge',ic:'⚡',n:'Ne charge plus',b:{connecteur:5},q:[16,17]},
+ {id:'arriere',ic:'🪟',n:'Vitre arrière cassée',b:{arriere:6},q:[1]},
+ {id:'camera',ic:'📷',n:'Appareil photo (flou, noir, lentille cassée)',b:{camera:6},q:[1,2]},
+ {id:'avant',ic:'🤳',n:'Caméra avant ou Face ID',q:[1],diag:['Caméra avant','Capteur Face ID (souvent après un choc ou l’eau)']},
+ {id:'hp',ic:'🔊',n:'Haut-parleur : son faible ou qui grésille',b:{son:6},q:[2]},
+ {id:'micro',ic:'🎙️',n:'On ne m’entend pas en appel (micro)',b:{micro:6},q:[15]},
+ {id:'ecouteur',ic:'📞',n:'J’entends mal pendant les appels',b:{ecouteur:6},q:[]},
+ {id:'bouton',ic:'🔘',n:'Bouton cassé (volume, allumage, silencieux)',b:{bouton:6},q:[2]},
+ {id:'reseau',ic:'📶',n:'Pas de réseau ou carte SIM non détectée',q:[1],diag:['Lecteur de carte SIM','Antenne','Carte mère']},
+ {id:'wifi',ic:'🛜',n:'Wi-Fi ou Bluetooth ne marche pas',q:[],diag:['Antenne Wi-Fi / Bluetooth','Carte mère']},
+ {id:'eteint',ic:'🔁',n:'S’éteint et se rallume tout seul',b:{},q:[12,13]},
+ {id:'boucle',ic:'🔄',n:'Redémarre en boucle ou bloqué sur le logo',q:[1],diag:['Logiciel (mise à jour ratée)','Batterie','Carte mère']},
+ {id:'chauffe',ic:'🔥',n:'Le téléphone chauffe beaucoup',q:[],diag:['Batterie','Carte mère']},
+ {id:'eau',ic:'💧',n:'Tombé dans l’eau',eau:1},
+ {id:'autre',ic:'➕',n:'Autre panne',autre:1,q:[0,1,2]}
+];
+const vitreSep=()=>/^iPad \(/.test(S.model||'');
+const choixOf=()=>CHOIX.find(c=>c.id===S.fault);
 const DOMS=['gmail.com','hotmail.fr','hotmail.com','outlook.fr','icloud.com','yahoo.fr','orange.fr'];
 
 const S={step:1,model:'',qi:0,rep:[],hist:[],eau:false,day:null,slot:null};
@@ -209,31 +252,47 @@ function showModels(q){q=(q||'').toLowerCase().replace(/\s+/g,'');
   const l=MODELES.filter(m=>!q||m.toLowerCase().replace(/\s+/g,'').includes(q)||m==='Autre appareil').slice(0,12);
   $('mlist').innerHTML=l.map(m=>`<button class="opt${m===S.model?' sel':''}" data-m="${esc(m)}"><span class="ic">${m.startsWith('iPad')?'📲':m==='Autre appareil'?'➕':'📱'}</span><span><b>${esc(m)}</b></span></button>`).join('')}
 $('msearch').addEventListener('input',e=>showModels(e.target.value));
-$('mlist').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.model=b.dataset.m;showModels($('msearch').value);check();setTimeout(()=>{S.qi=0;S.rep=[];S.hist=[];S.eau=false;go(2)},180)});
+$('mlist').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.model=b.dataset.m;showModels($('msearch').value);check();setTimeout(()=>{S.fault=null;S.qi=0;S.rep=[];S.hist=[];S.eau=false;go(2)},180)});
 
 // 2. Questions
-const okQ=i=>{const q=QS[i],off=S.rep[0]==='non';return !(q.on&&off)&&!(q.off&&!off)};
-const nextQ=i=>{for(let j=i+1;j<QS.length;j++)if(okQ(j))return j;return -1};
-function showQ(){const q=QS[S.qi];const tot=QS.filter((x,i)=>okQ(i)).length;$('qcount').textContent=`${S.model} · question ${S.hist.length+1} sur ${tot}`;$('qtxt').textContent=q.t;$('qhelp').textContent=q.h;
+const isOff=()=>{const c=choixOf();return c&&!c.autre?!!c.off:S.rep[0]==='non'};
+const okQ=i=>{const c=choixOf();if(c&&c.q)return c.q.includes(i)&&(!QS[i].ipad||vitreSep());const q=QS[i],off=S.rep[0]==='non';return !q.x&&!(q.on&&off)&&!(q.off&&!off)};
+const ordre=()=>{const c=choixOf();return c&&c.q?c.q.filter(okQ):QS.map((x,i)=>i).filter(okQ)};
+const nextQ=i=>{const o=ordre(),k=o.indexOf(i);return k>=0&&k+1<o.length?o[k+1]:-1};
+function firstQ(){const o=ordre();return o.length?o[0]:-1}
+function showChoix(){$('qcount').textContent=S.model;$('qtxt').textContent='Quelle est la panne ?';$('qhelp').textContent='Choisissez ce qui ressemble le plus à votre problème. Si vous ne trouvez pas, touchez « Autre panne ».';$('bar').style.width='20%';
+  if(S.fault==='autre'&&S.autreEdit){$('qans').innerHTML='<label class="f" style="margin-top:10px"><span>Décrivez la panne</span><textarea id="autretxt" placeholder="Ex. : l’écran clignote quand je joue">'+esc(S.autreTxt||'')+'</textarea></label><button class="btn" type="button" id="autrego" style="width:100%;margin-top:10px">Continuer</button><div class="list"><button class="opt" data-a="choix"><span class="ic">‹</span><span><b>Revenir à la liste des pannes</b></span></button></div>';return}
+  $('qans').innerHTML='<div class="list">'+CHOIX.map(c=>'<button class="opt'+(S.fault===c.id?' sel':'')+'" data-f="'+c.id+'"><span class="ic">'+c.ic+'</span><span><b>'+esc(c.n)+'</b></span></button>').join('')+'</div>'}
+function showQ(){if(!S.fault||S.autreEdit)return showChoix();const q=QS[S.qi];const tot=QS.filter((x,i)=>okQ(i)).length;$('qcount').textContent=`${S.model} · question ${S.hist.length+1} sur ${tot}`;$('qtxt').textContent=q.t;$('qhelp').textContent=q.h;
   $('bar').style.width=(1+S.hist.length/tot)/5*100+'%';
-  $('qans').innerHTML=`<div class="yn"><button class="opt" data-a="oui">Oui</button><button class="opt" data-a="non">Non</button></div><div class="list"><button class="opt" data-a="nsp"><span class="ic">🤷</span><span><b>Je ne sais pas</b></span></button>${S.hist.length?'<button class="opt" data-a="prev"><span class="ic">‹</span><span><b>Question précédente</b></span></button>':''}</div>`}
-$('qans').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  $('qans').innerHTML=`<div class="yn"><button class="opt" data-a="oui">Oui</button><button class="opt" data-a="non">Non</button></div><div class="list"><button class="opt" data-a="nsp"><span class="ic">🤷</span><span><b>${esc(q.nsp||'Je ne sais pas')}</b></span></button>${S.hist.length?'<button class="opt" data-a="prev"><span class="ic">‹</span><span><b>Question précédente</b></span></button>':'<button class="opt" data-a="choix"><span class="ic">‹</span><span><b>Changer de panne</b></span></button>'}</div>`}
+function startQ(){S.qi=firstQ();S.rep=[];S.hist=[];S.eau=false;if(S.qi<0)return go(3);showQ()}
+$('qans').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){S.fault=f.dataset.f;const c=choixOf();
+    if(c.eau){S.rep=[];S.hist=[];S.eau=true;return go(3)}
+    if(c.autre){S.autreEdit=true;return showChoix()}
+    S.autreEdit=false;return startQ()}
+  if(e.target.closest('#autrego')){const t=$('autretxt').value.trim();if(t.length<3){$('autretxt').focus();return}S.autreTxt=t;S.autreEdit=false;return startQ()}
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='choix'){S.fault=null;S.autreEdit=false;S.rep=[];S.hist=[];return showChoix()}
   if(a==='prev'){S.qi=S.hist.pop();delete S.rep[S.qi];return showQ()}
+  if(QS[S.qi].ch5&&a==='non'){$('qtxt').textContent='Mettez-le à charger 5 minutes';$('qhelp').textContent='Branchez-le maintenant avec un câble qui marche sur un autre téléphone, attendez au moins 5 minutes, puis revenez ici. Souvent, il redémarre tout seul.';
+    $('qans').innerHTML='<div class="list"><button class="opt" data-a="oui"><span class="ic">✓</span><span><b>C’est fait, il a chargé 5 minutes</b></span></button><button class="opt" data-a="nsp"><span class="ic">🤷</span><span><b>Je ne peux pas le charger</b></span></button><button class="opt" data-a="back5"><span class="ic">‹</span><span><b>Retour à la question</b></span></button></div>';return}
+  if(a==='back5')return showQ();
   S.rep[S.qi]=a;S.hist.push(S.qi);
   if(QS[S.qi].eau&&a==='oui'){S.eau=true;return go(3)} // tombé dans l’eau : la boutique ne répare pas
-  S.eau=false;const n=nextQ(S.qi);if(n<0)return go(3);S.qi=n;showQ()});
+  S.eau=false;if(QS[S.qi].stop===a)return go(3);const n=nextQ(S.qi);if(n<0)return go(3);S.qi=n;showQ()});
 
 // 3. Résultat
-function score(){const sc={};S.rep.forEach((a,i)=>{const pts=a==='oui'?QS[i].oui:a==='non'?QS[i].non:{};for(const k in pts)sc[k]=(sc[k]||0)+pts[k]});
+function score(){const sc={},c=choixOf();if(c&&c.b)for(const k in c.b)sc[k]=c.b[k];S.rep.forEach((a,i)=>{const pts=a==='oui'?QS[i].oui:a==='non'?QS[i].non:{};for(const k in pts)sc[k]=(sc[k]||0)+pts[k]});
   return Object.entries(sc).sort((a,b)=>b[1]-a[1])}
 function showRes(){$('next').parentElement.parentElement.hidden=!!S.eau;$('dwrap').style.display=S.eau?'none':'';$('phwrap').style.display=S.eau?'none':'';
   if(S.eau){$('rpanne').textContent='Nous ne réparons pas ce téléphone';$('rpills').innerHTML='<span class="pill">📱 '+esc(S.model)+'</span><span class="pill">💧 Tombé dans l’eau</span>';$('rtxt').innerHTML='Un téléphone qui a pris l’eau s’abîme de l’intérieur (oxydation) : même réparé, d’autres pannes reviennent souvent. <b>Nous vous déconseillons de le faire réparer</b> et nous ne travaillons pas sur ces téléphones.<br><br>Si besoin, appelez la boutique : <a href="tel:'+TEL_BOUTIQUE.replace(/ /g,'')+'" style="color:var(--py);font-weight:700">'+TEL_BOUTIQUE+'</a>.<br><br><button class="btn ghost" type="button" data-a2="edit" style="width:100%">‹ Modifier mes réponses</button>';$('qual').innerHTML='';S.panne='Tombé dans l’eau';return}
   const s=score();const top=s.length?s[0][0]:'rien';const P=PANNES[top];
   const kl=$('rpanne').previousElementSibling;kl.textContent='Panne probable';
   // Pas sûr (demande d’Anas) : pas de panne probable, rendez-vous de diagnostic uniquement
-  const off=S.rep[0]==='non',tie=s.length>1&&s[1][1]>=s[0][1];
-  if((off&&top!=='noir'&&top!=='ecran')||['rien','carte','allumage'].includes(top)||tie){
-    const pos=off?['Connecteur de charge (il ne charge plus, donc il est déchargé)','Batterie','Écran qui n’affiche plus','Carte mère']:s.filter(x=>x[1]>=3).map(x=>PANNES[x[0]].n);
+  const off=isOff(),tie=s.length>1&&s[1][1]>=s[0][1],cc=choixOf();
+  if((cc&&cc.diag)||(off&&!['noir','ecran','batterie'].includes(top))||['rien','carte','allumage'].includes(top)||tie){
+    const pos=cc&&cc.diag?cc.diag:off?['Connecteur de charge (il ne charge plus, donc il est déchargé)','Batterie','Écran qui n’affiche plus','Carte mère']:s.filter(x=>x[1]>=3).map(x=>PANNES[x[0]].n);
     kl.textContent='À faire en boutique';$('rpanne').textContent='Diagnostic du téléphone';
     $('rtxt').innerHTML='On ne peut pas savoir la panne à distance : plusieurs causes sont possibles. Un technicien vérifie votre téléphone en boutique (environ <b>1 heure</b>), puis vous donne la panne et le prix avant de réparer.'+(pos.length?'<br><br>Causes possibles :<br>• '+pos.map(esc).join('<br>• '):'')+'<br><br>Diagnostic <b>30 €</b>, déduit si vous faites la réparation chez nous.';
     $('rpills').innerHTML='<span class="pill">📱 '+esc(S.model)+'</span><span class="pill">🔍 Diagnostic · 1 h</span>';
@@ -241,7 +300,7 @@ function showRes(){$('next').parentElement.parentElement.hidden=!!S.eau;$('dwrap
   $('rpanne').textContent=P.n;$('rtxt').textContent=P.txt;
   const autres=s.slice(1,3).filter(x=>x[1]>=3).map(x=>PANNES[x[0]].n);
   $('rpills').innerHTML=`<span class="pill">📱 ${esc(S.model)}</span><span class="pill">🔧 ${esc(P.p)}</span>`+autres.map(a=>`<span class="pill">+ ${esc(a)}</span>`).join('');
-  S.panne=P.n;S.autres=autres;S.qual=null;S.cmd=false;S.ecran=top==='ecran'||top==='noir'||s.some(x=>(x[0]==='ecran'||x[0]==='noir')&&x[1]>=4);S.top=top;S.duree=(top==='ecran'||top==='noir'||top==='batterie')?25:60;showQual()}
+  S.panne=P.n;S.autres=autres;S.qual=null;S.cmd=false;S.ecran=top!=='vitre'&&(top==='ecran'||top==='noir'||s.some(x=>(x[0]==='ecran'||x[0]==='noir')&&x[1]>=4));S.top=top;S.duree=(top==='ecran'||top==='noir'||top==='batterie')?25:60;showQual()}
 function prixEcran(m){const k=Object.keys(ECRAN).find(x=>x.toLowerCase()===String(m).toLowerCase());return k?ECRAN[k]:null}
 function showQual(){const b=$('qual');if(!S.ecran){b.innerHTML='';return}const P=prixEcran(S.model);
   if(!P){b.innerHTML='<div class="res" style="margin-top:14px;padding:14px"><div class="k">Prix de l’écran</div><p style="margin-top:6px">Pour ce modèle, la boutique vous donne le prix exact après vérification.</p></div>';return}
@@ -252,7 +311,7 @@ const acompte=()=>S.qual?Math.ceil(S.qual.p/2):0;
 // 4. Créneaux
 const JOURS=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
 function hm(s){const[a,b]=s.split(':');return +a*60+ +b}
-function showDays(){$('dsub').innerHTML=S.cmd?'Votre écran est commandé dès la réservation : rendez-vous <b>à partir de 2 jours</b>. La réparation prend environ <b>20 à 25 minutes</b>.':S.duree===25?'Choisissez un créneau. La réparation prend environ <b>20 à 25 minutes</b>.':'Un diagnostic prend environ <b>1 heure</b> : merci de venir plutôt tôt. Les derniers créneaux de la journée sont réservés aux réparations rapides.';const d0=new Date();d0.setHours(0,0,0,0);let h='';
+function showDays(){$('dsub').innerHTML=S.cmd?'Votre écran est commandé dès la réservation : rendez-vous <b>à partir de 2 jours</b>. La réparation prend environ <b>20 à 25 minutes</b>.':S.duree===25?'Choisissez un créneau. La réparation prend environ <b>20 à 25 minutes</b>.':S.top!=='diag'?'La réparation prend environ <b>1 heure</b> : merci de venir plutôt tôt dans la journée.':'Un diagnostic prend environ <b>1 heure</b> : merci de venir plutôt tôt. Les derniers créneaux de la journée sont réservés aux réparations rapides.';const d0=new Date();d0.setHours(0,0,0,0);let h='';
   for(let i=0;i<10;i++){const d=new Date(d0);d.setDate(d.getDate()+i);const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const off=SHOP.fermeLe.includes(d.getDay()),wait=S.cmd&&i<2;
     if(S.day===null&&!off&&!wait&&slotsOf(d).some(x=>!x.full))S.day=k;
     h+=`<button class="day${S.day===k?' sel':''}" data-d="${k}"${off||wait?' disabled':''}><small>${i===0?'auj.':i===1?'demain':JOURS[d.getDay()]}</small><b>${d.getDate()}</b><small>${off?'fermé':wait?'pièce':d.toLocaleDateString('fr-FR',{month:'short'})}</small></button>`}
@@ -272,7 +331,7 @@ $('chips').innerHTML=DOMS.map(d=>`<button type="button" data-dom="${d}">@${d}</b
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-dom]');if(!b)return;e.preventDefault();const n=$('mail').value.trim().split('@')[0];$('mail').value=n+'@'+b.dataset.dom;if(!n)$('mail').focus()});
 ['nom','tel'].forEach(id=>$(id).addEventListener('input',check));
 function quand(){if(!S.slot)return'';const[d,t]=S.slot.split(' ');return new Date(d+'T00:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' à '+t.replace(':','h')}
-function recapHtml(){return `<div><span>Téléphone</span><b>${esc(S.model)}</b></div><div><span>${S.top==='diag'?'Rendez-vous pour':'Panne probable'}</span><b>${esc(S.panne||'')}</b></div>${S.qual?`<div><span>Écran choisi</span><b>${esc(S.qual.n)} · ${S.qual.p} €</b></div>`:''}<div><span>Rendez-vous</span><b>${esc(quand())}</b></div>${S.cmd?`<div><span>Acompte (50 %)</span><b>${acompte()} € · en ligne</b></div>`:''}<div><span>Durée prévue</span><b>${S.duree===25?'20 à 25 min':'environ 1 h (diagnostic)'}</b></div><div><span>Boutique</span><b>${esc(SHOP.nom)}</b></div>`}
+function recapHtml(){return `<div><span>Téléphone</span><b>${esc(S.model)}</b></div>${choixOf()?`<div><span>Panne indiquée</span><b>${esc(S.fault==='autre'?(S.autreTxt||'Autre panne'):choixOf().n)}</b></div>`:''}<div><span>${S.top==='diag'?'Rendez-vous pour':'Panne probable'}</span><b>${esc(S.panne||'')}</b></div>${S.qual?`<div><span>Écran choisi</span><b>${esc(S.qual.n)} · ${S.qual.p} €</b></div>`:''}<div><span>Rendez-vous</span><b>${esc(quand())}</b></div>${S.cmd?`<div><span>Acompte (50 %)</span><b>${acompte()} € · en ligne</b></div>`:''}<div><span>Durée prévue</span><b>${S.duree===25?'20 à 25 min':'environ 1 h'+(S.top==='diag'?' (diagnostic)':'')}</b></div><div><span>Boutique</span><b>${esc(SHOP.nom)}</b></div>`}
 function showRecap(){$('recap').innerHTML=recapHtml()}
 
 // Boutons bas
@@ -280,8 +339,8 @@ $('next').addEventListener('click',()=>{if($('next').disabled)return;
   if(S.step===1)return go(2);if(S.step===3)return go(4);if(S.step===4)return go(5);
   if(S.step===5&&S.cmd&&!S.paid){return payOpen()}
   if(S.step===5){saveResa();$('fin').textContent=`Merci ${$('nom').value.trim().split(' ')[0]} ! `+(S.cmd?`Acompte reçu : ${SHOP.nom} commande votre écran.`:`${SHOP.nom} va vérifier votre diagnostic.`);$('recap2').innerHTML=recapHtml();return go(6)}});
-$('back').addEventListener('click',()=>{if(S.step===3){S.qi=S.hist.pop();delete S.rep[S.qi];S.eau=false;return go(2)}go(Math.max(1,S.step-1))});
-document.addEventListener('click',e=>{if(e.target.closest('[data-a2="edit"]')){S.qi=S.hist.pop();delete S.rep[S.qi];S.eau=false;go(2)}});
+$('back').addEventListener('click',()=>{if(S.step===3){if(!S.hist.length){S.fault=null;S.eau=false;return go(2)}S.qi=S.hist.pop();delete S.rep[S.qi];S.eau=false;return go(2)}go(Math.max(1,S.step-1))});
+document.addEventListener('click',e=>{if(e.target.closest('[data-a2="edit"]')){if(!S.hist.length){S.fault=null;S.eau=false;return go(2)}S.qi=S.hist.pop();delete S.rep[S.qi];S.eau=false;go(2)}});
 
 // Photos du client : réduites dans le téléphone (1000 px, JPEG) avant d’être gardées
 S.photos=[];
@@ -293,7 +352,7 @@ const RK='pr-resa-demo';
 function saveResa(){let L=[];try{L=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}
   const rep=S.rep.map((a,i)=>a?{q:QS[i].t,a:a==='oui'?'Oui':a==='non'?'Non':'Je ne sais pas'}:null).filter(Boolean);
   S.id='R'+Date.now().toString(36);
-  L.unshift({id:S.id,at:Date.now(),model:S.model,panne:S.panne,autres:S.autres||[],detail:$('detail').value.trim(),photos:S.photos.slice(0,3),rep,qual:S.qual,duree:S.duree,acompte:S.cmd&&S.paid?acompte():0,piece:S.cmd?'cmd':'',slot:S.slot,quand:quand(),nom:$('nom').value.trim(),tel:$('tel').value.trim(),mail:$('mail').value.trim(),st:'new'});
+  L.unshift({id:S.id,at:Date.now(),model:S.model,choix:(choixOf()||{}).n||'',autreTxt:S.fault==='autre'?(S.autreTxt||''):'',panne:S.panne,autres:S.autres||[],detail:$('detail').value.trim(),photos:S.photos.slice(0,3),rep,qual:S.qual,duree:S.duree,acompte:S.cmd&&S.paid?acompte():0,piece:S.cmd?'cmd':'',slot:S.slot,quand:quand(),nom:$('nom').value.trim(),tel:$('tel').value.trim(),mail:$('mail').value.trim(),st:'new'});
   try{localStorage.setItem(RK,JSON.stringify(L.slice(0,30)))}catch(e){try{L.forEach((y,i)=>{if(i)delete y.photos});localStorage.setItem(RK,JSON.stringify(L.slice(0,10)))}catch(e2){}}watchResa()}
 function watchResa(){const draw=()=>{let L=[];try{L=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}const x=L.find(y=>y.id===S.id);if(!x)return;
   const n=document.querySelector('#v-done .note')||document.querySelector('[data-s="6"] .note');
