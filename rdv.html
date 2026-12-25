@@ -141,7 +141,7 @@ label.f span{display:block;font-size:13.5px;color:var(--mu);margin:0 0 6px}
       <h1>Demande envoyée !</h1>
       <p class="sub" id="fin"></p>
       <div class="recap" id="recap2" style="text-align:left"></div>
-      <p class="note">Vous recevrez un message dès que la boutique a confirmé le diagnostic et le prix.</p>
+      <div id="suivi"></div><p class="note">Vous recevrez un message dès que la boutique a confirmé le diagnostic et le prix.</p>
     </div>
   </section>
   <div class="credit">Atélio Résa · créé par Anas</div>
@@ -197,11 +197,11 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 function go(n){S.step=n;document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
   $('bar').style.width=(Math.min(n,6)-1)/5*100+'%';$('back').hidden=n===1||n===6;
-  $('next').textContent=n===5?'Envoyer ma demande':n===6?'Terminé':'Continuer';
+  $('next').textContent=n===5?(S.cmd?'Payer l’acompte '+acompte()+' € et réserver':'Envoyer ma demande'):n===6?'Terminé':'Continuer';
   $('next').parentElement.parentElement.hidden=n===2||n===6;
   if(n===2)showQ();if(n===3)showRes();if(n===4)showDays();if(n===5)showRecap();
   check();window.scrollTo({top:0,behavior:'smooth'})}
-function check(){const ok={1:!!S.model,3:true,4:!!S.slot,5:$('nom').value.trim().length>1&&$('tel').value.replace(/\D/g,'').length>=10}[S.step];$('next').disabled=!ok}
+function check(){const ok={1:!!S.model,3:!S.eau&&!(S.ecran&&prixEcran(S.model)&&!S.qual),4:!!S.slot,5:$('nom').value.trim().length>1&&$('tel').value.replace(/\D/g,'').length>=10}[S.step];$('next').disabled=!ok}
 
 // 1. Modèles
 function showModels(q){q=(q||'').toLowerCase().replace(/\s+/g,'');
@@ -236,24 +236,25 @@ function showRes(){$('next').parentElement.parentElement.hidden=!!S.eau;$('dwrap
     kl.textContent='À faire en boutique';$('rpanne').textContent='Diagnostic du téléphone';
     $('rtxt').innerHTML='On ne peut pas savoir la panne à distance : plusieurs causes sont possibles. Un technicien vérifie votre téléphone en boutique (environ <b>1 heure</b>), puis vous donne la panne et le prix avant de réparer.'+(pos.length?'<br><br>Causes possibles :<br>• '+pos.map(esc).join('<br>• '):'')+'<br><br>Diagnostic <b>30 €</b>, déduit si vous faites la réparation chez nous.';
     $('rpills').innerHTML='<span class="pill">📱 '+esc(S.model)+'</span><span class="pill">🔍 Diagnostic · 1 h</span>';
-    S.panne='Diagnostic à faire';S.autres=pos.map(x=>x.replace(/ \(.*\)$/,''));S.qual=null;S.ecran=false;S.top='diag';S.duree=60;showQual();return}
+    S.panne='Diagnostic à faire';S.autres=pos.map(x=>x.replace(/ \(.*\)$/,''));S.qual=null;S.cmd=false;S.ecran=false;S.top='diag';S.duree=60;showQual();return}
   $('rpanne').textContent=P.n;$('rtxt').textContent=P.txt;
   const autres=s.slice(1,3).filter(x=>x[1]>=3).map(x=>PANNES[x[0]].n);
   $('rpills').innerHTML=`<span class="pill">📱 ${esc(S.model)}</span><span class="pill">🔧 ${esc(P.p)}</span>`+autres.map(a=>`<span class="pill">+ ${esc(a)}</span>`).join('');
-  S.panne=P.n;S.autres=autres;S.qual=null;S.ecran=top==='ecran'||top==='noir'||s.some(x=>(x[0]==='ecran'||x[0]==='noir')&&x[1]>=4);S.top=top;S.duree=(top==='ecran'||top==='noir'||top==='batterie')?25:60;showQual()}
+  S.panne=P.n;S.autres=autres;S.qual=null;S.cmd=false;S.ecran=top==='ecran'||top==='noir'||s.some(x=>(x[0]==='ecran'||x[0]==='noir')&&x[1]>=4);S.top=top;S.duree=(top==='ecran'||top==='noir'||top==='batterie')?25:60;showQual()}
 function prixEcran(m){const k=Object.keys(ECRAN).find(x=>x.toLowerCase()===String(m).toLowerCase());return k?ECRAN[k]:null}
 function showQual(){const b=$('qual');if(!S.ecran){b.innerHTML='';return}const P=prixEcran(S.model);
   if(!P){b.innerHTML='<div class="res" style="margin-top:14px;padding:14px"><div class="k">Prix de l’écran</div><p style="margin-top:6px">Pour ce modèle, la boutique vous donne le prix exact après vérification.</p></div>';return}
-  b.innerHTML='<p class="q" style="font-size:18px;margin-top:18px">Choisissez la qualité de l’écran</p><div class="list">'+QUAL.map((q,i)=>P[i]==null?'<button class="opt" disabled style="opacity:.4"><span class="ic">—</span><span><b>'+q[0]+'</b><small>Pas proposé pour ce modèle</small></span></button>':'<button class="opt'+(S.qual&&S.qual.n===q[0]?' sel':'')+'" data-q="'+i+'"><span class="ic">'+(i===0?'🟢':i===1?'🔵':'🟣')+'</span><span style="flex:1"><b>'+q[0]+'</b><small>'+q[1]+'</small></span><b style="font-size:19px">'+P[i]+' €</b></button>').join('')+'</div><p class="qh" style="margin-top:8px">Pose comprise. La boutique confirme le prix au rendez-vous.</p>'}
-document.addEventListener('click',e=>{const b=e.target.closest('#qual [data-q]');if(!b)return;const i=+b.dataset.q,P=prixEcran(S.model);S.qual={n:QUAL[i][0],p:P[i]};showQual()});
+  b.innerHTML='<p class="q" style="font-size:18px;margin-top:18px">Choisissez la qualité de l’écran</p><div class="list">'+QUAL.map((q,i)=>P[i]==null?'<button class="opt" disabled style="opacity:.4"><span class="ic">—</span><span><b>'+q[0]+'</b><small>Pas proposé pour ce modèle</small></span></button>':'<button class="opt'+(S.qual&&S.qual.n===q[0]?' sel':'')+'" data-q="'+i+'"><span class="ic">'+(i===0?'🟢':i===1?'🔵':'🟣')+'</span><span style="flex:1"><b>'+q[0]+'</b><small>'+q[1]+'</small></span><b style="font-size:19px">'+P[i]+' €</b></button>').join('')+'</div><p class="qh" style="margin-top:8px">Pose comprise.</p><div class="res" style="margin-top:12px;padding:14px"><div class="k">📦 Pièce commandée pour vous</div><p style="margin-top:6px">Nous n’avons pas ces écrans en stock : on le commande dès votre réservation. <b>Acompte de 50 % à payer en ligne</b>'+(S.qual?' (<b>'+acompte()+' €</b>)':'')+', rendez-vous possible <b>à partir de 2 jours</b>. Vous suivez l’arrivée de votre pièce.</p></div>'}
+document.addEventListener('click',e=>{const b=e.target.closest('#qual [data-q]');if(!b)return;const i=+b.dataset.q,P=prixEcran(S.model);S.qual={n:QUAL[i][0],p:P[i]};S.cmd=true;showQual();check()});
 
+const acompte=()=>S.qual?Math.ceil(S.qual.p/2):0;
 // 4. Créneaux
 const JOURS=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
 function hm(s){const[a,b]=s.split(':');return +a*60+ +b}
-function showDays(){$('dsub').innerHTML=S.duree===25?'Choisissez un créneau. La réparation prend environ <b>20 à 25 minutes</b>.':'Un diagnostic prend environ <b>1 heure</b> : merci de venir plutôt tôt. Les derniers créneaux de la journée sont réservés aux réparations rapides.';const d0=new Date();d0.setHours(0,0,0,0);let h='';
-  for(let i=0;i<10;i++){const d=new Date(d0);d.setDate(d.getDate()+i);const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const off=SHOP.fermeLe.includes(d.getDay());
-    if(S.day===null&&!off&&slotsOf(d).some(x=>!x.full))S.day=k;
-    h+=`<button class="day${S.day===k?' sel':''}" data-d="${k}"${off?' disabled':''}><small>${i===0?'auj.':i===1?'demain':JOURS[d.getDay()]}</small><b>${d.getDate()}</b><small>${off?'fermé':d.toLocaleDateString('fr-FR',{month:'short'})}</small></button>`}
+function showDays(){$('dsub').innerHTML=S.cmd?'Votre écran est commandé dès la réservation : rendez-vous <b>à partir de 2 jours</b>. La réparation prend environ <b>20 à 25 minutes</b>.':S.duree===25?'Choisissez un créneau. La réparation prend environ <b>20 à 25 minutes</b>.':'Un diagnostic prend environ <b>1 heure</b> : merci de venir plutôt tôt. Les derniers créneaux de la journée sont réservés aux réparations rapides.';const d0=new Date();d0.setHours(0,0,0,0);let h='';
+  for(let i=0;i<10;i++){const d=new Date(d0);d.setDate(d.getDate()+i);const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const off=SHOP.fermeLe.includes(d.getDay()),wait=S.cmd&&i<2;
+    if(S.day===null&&!off&&!wait&&slotsOf(d).some(x=>!x.full))S.day=k;
+    h+=`<button class="day${S.day===k?' sel':''}" data-d="${k}"${off||wait?' disabled':''}><small>${i===0?'auj.':i===1?'demain':JOURS[d.getDay()]}</small><b>${d.getDate()}</b><small>${off?'fermé':wait?'pièce':d.toLocaleDateString('fr-FR',{month:'short'})}</small></button>`}
   $('days').innerHTML=h;showSlots()}
 function slotsOf(d){const now=new Date();const out=[];
   const H=SHOP.h[d.getDay()];for(let m=hm(H[0]);m+SHOP.pas<=hm(H[1]);m+=SHOP.pas){const t=new Date(d);t.setHours(0,m,0,0);
@@ -270,13 +271,14 @@ $('chips').innerHTML=DOMS.map(d=>`<button type="button" data-dom="${d}">@${d}</b
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-dom]');if(!b)return;e.preventDefault();const n=$('mail').value.trim().split('@')[0];$('mail').value=n+'@'+b.dataset.dom;if(!n)$('mail').focus()});
 ['nom','tel'].forEach(id=>$(id).addEventListener('input',check));
 function quand(){if(!S.slot)return'';const[d,t]=S.slot.split(' ');return new Date(d+'T00:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' à '+t.replace(':','h')}
-function recapHtml(){return `<div><span>Téléphone</span><b>${esc(S.model)}</b></div><div><span>${S.top==='diag'?'Rendez-vous pour':'Panne probable'}</span><b>${esc(S.panne||'')}</b></div>${S.qual?`<div><span>Écran choisi</span><b>${esc(S.qual.n)} · ${S.qual.p} €</b></div>`:''}<div><span>Rendez-vous</span><b>${esc(quand())}</b></div><div><span>Durée prévue</span><b>${S.duree===25?'20 à 25 min':'environ 1 h (diagnostic)'}</b></div><div><span>Boutique</span><b>${esc(SHOP.nom)}</b></div>`}
+function recapHtml(){return `<div><span>Téléphone</span><b>${esc(S.model)}</b></div><div><span>${S.top==='diag'?'Rendez-vous pour':'Panne probable'}</span><b>${esc(S.panne||'')}</b></div>${S.qual?`<div><span>Écran choisi</span><b>${esc(S.qual.n)} · ${S.qual.p} €</b></div>`:''}<div><span>Rendez-vous</span><b>${esc(quand())}</b></div>${S.cmd?`<div><span>Acompte (50 %)</span><b>${acompte()} € · en ligne</b></div>`:''}<div><span>Durée prévue</span><b>${S.duree===25?'20 à 25 min':'environ 1 h (diagnostic)'}</b></div><div><span>Boutique</span><b>${esc(SHOP.nom)}</b></div>`}
 function showRecap(){$('recap').innerHTML=recapHtml()}
 
 // Boutons bas
 $('next').addEventListener('click',()=>{if($('next').disabled)return;
   if(S.step===1)return go(2);if(S.step===3)return go(4);if(S.step===4)return go(5);
-  if(S.step===5){saveResa();$('fin').textContent=`Merci ${$('nom').value.trim().split(' ')[0]} ! ${SHOP.nom} va vérifier votre diagnostic.`;$('recap2').innerHTML=recapHtml();return go(6)}});
+  if(S.step===5&&S.cmd&&!S.paid){return payOpen()}
+  if(S.step===5){saveResa();$('fin').textContent=`Merci ${$('nom').value.trim().split(' ')[0]} ! `+(S.cmd?`Acompte reçu : ${SHOP.nom} commande votre écran.`:`${SHOP.nom} va vérifier votre diagnostic.`);$('recap2').innerHTML=recapHtml();return go(6)}});
 $('back').addEventListener('click',()=>{if(S.step===3){S.qi=S.hist.pop();delete S.rep[S.qi];S.eau=false;return go(2)}go(Math.max(1,S.step-1))});
 document.addEventListener('click',e=>{if(e.target.closest('[data-a2="edit"]')){S.qi=S.hist.pop();delete S.rep[S.qi];S.eau=false;go(2)}});
 
@@ -285,13 +287,18 @@ const RK='pr-resa-demo';
 function saveResa(){let L=[];try{L=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}
   const rep=S.rep.map((a,i)=>a?{q:QS[i].t,a:a==='oui'?'Oui':a==='non'?'Non':'Je ne sais pas'}:null).filter(Boolean);
   S.id='R'+Date.now().toString(36);
-  L.unshift({id:S.id,at:Date.now(),model:S.model,panne:S.panne,autres:S.autres||[],detail:$('detail').value.trim(),rep,qual:S.qual,duree:S.duree,slot:S.slot,quand:quand(),nom:$('nom').value.trim(),tel:$('tel').value.trim(),mail:$('mail').value.trim(),st:'new'});
+  L.unshift({id:S.id,at:Date.now(),model:S.model,panne:S.panne,autres:S.autres||[],detail:$('detail').value.trim(),rep,qual:S.qual,duree:S.duree,acompte:S.cmd&&S.paid?acompte():0,piece:S.cmd?'cmd':'',slot:S.slot,quand:quand(),nom:$('nom').value.trim(),tel:$('tel').value.trim(),mail:$('mail').value.trim(),st:'new'});
   try{localStorage.setItem(RK,JSON.stringify(L.slice(0,30)))}catch(e){}watchResa()}
 function watchResa(){const draw=()=>{let L=[];try{L=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}const x=L.find(y=>y.id===S.id);if(!x)return;
   const n=document.querySelector('#v-done .note')||document.querySelector('[data-s="6"] .note');
+  const sv=$('suivi');if(x.piece){const st=[['💳','Acompte payé',x.acompte+' €',true],['📦','Écran commandé',x.qual?('Écran '+x.qual.n):'',true],['✅','Écran reçu en boutique',x.piece==='recue'?'Il vous attend, réservé à votre nom':'En cours de livraison',x.piece==='recue'],['🔧','Réparation',x.quand,false]];
+    sv.innerHTML='<div class="res" style="text-align:left;margin-top:16px"><div class="k">Suivi de votre pièce</div>'+st.map(s=>'<div style="display:flex;gap:10px;align-items:center;margin-top:10px;opacity:'+(s[3]?1:.45)+'"><span style="font-size:20px">'+s[0]+'</span><span><b>'+s[1]+'</b><br><small style="color:var(--mu)">'+esc(s[2])+'</small></span>'+(s[3]?'<span style="margin-left:auto;color:var(--ok);font-weight:800">✓</span>':'')+'</div>').join('')+(x.piece==='recue'?'<p style="margin-top:12px"><b>Votre écran est arrivé : vous pouvez venir dès maintenant.</b></p>':'')+'</div>';n.textContent='Vous serez prévenu dès que votre écran arrive en boutique.';if(x.st!=='no')return}
   if(x.st==='ok'){n.innerHTML='<b style="color:var(--ok)">✓ Confirmé par la boutique</b><br>'+esc(x.diag||x.panne)+(x.prix?' · <b>'+esc(x.prix)+' €</b>':'')+'<br>Rendez-vous '+esc(x.quand)+(x.msg?'<br>« '+esc(x.msg)+' »':'')}
   else if(x.st==='no'){n.innerHTML='<b style="color:#ff6b6b">La boutique ne peut pas vous recevoir sur ce créneau</b>'+(x.msg?'<br>« '+esc(x.msg)+' »':'')}};
   draw();addEventListener('storage',draw);setInterval(draw,3000)}
+function payOpen(){let m=$('pay');if(!m){m=document.createElement('div');m.id='pay';m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:end center;z-index:50';document.body.appendChild(m)}
+  m.innerHTML='<div style="background:var(--card);border:1px solid var(--ln);border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:520px"><div class="k" style="font-size:12px;color:var(--mu);font-weight:700;text-transform:uppercase">Paiement de l’acompte</div><div style="font-size:30px;font-weight:800;margin:6px 0">'+acompte()+' €</div><p class="qh">50 % de '+S.qual.p+' € · Écran '+esc(S.qual.n)+' · '+esc(S.model)+'</p><p class="demo" style="margin:14px 0">SIMULATION : aucun paiement réel, aucune carte demandée</p><button class="btn" id="pay-ok" style="width:100%">Payer '+acompte()+' €</button><button class="btn ghost" id="pay-no" style="width:100%;margin-top:8px">Annuler</button></div>';m.style.display="grid";
+  $('pay-no').onclick=()=>{m.style.display="none"};$('pay-ok').onclick=()=>{S.paid=true;m.style.display="none";$('next').click()}}
 showModels('');go(1);
 </script>
 </body>
