@@ -228,6 +228,15 @@ function score(){const sc={};S.rep.forEach((a,i)=>{const pts=a==='oui'?QS[i].oui
 function showRes(){$('next').parentElement.parentElement.hidden=!!S.eau;$('dwrap').style.display=S.eau?'none':'';
   if(S.eau){$('rpanne').textContent='Nous ne réparons pas ce téléphone';$('rpills').innerHTML='<span class="pill">📱 '+esc(S.model)+'</span><span class="pill">💧 Tombé dans l’eau</span>';$('rtxt').innerHTML='Un téléphone qui a pris l’eau s’abîme de l’intérieur (oxydation) : même réparé, d’autres pannes reviennent souvent. <b>Nous vous déconseillons de le faire réparer</b> et nous ne travaillons pas sur ces téléphones.<br><br>Si besoin, appelez la boutique : <a href="tel:'+TEL_BOUTIQUE.replace(/ /g,'')+'" style="color:var(--py);font-weight:700">'+TEL_BOUTIQUE+'</a>.<br><br><button class="btn ghost" type="button" data-a2="edit" style="width:100%">‹ Modifier mes réponses</button>';$('qual').innerHTML='';S.panne='Tombé dans l’eau';return}
   const s=score();const top=s.length?s[0][0]:'rien';const P=PANNES[top];
+  const kl=$('rpanne').previousElementSibling;kl.textContent='Panne probable';
+  // Pas sûr (demande d’Anas) : pas de panne probable, rendez-vous de diagnostic uniquement
+  const off=S.rep[0]==='non',tie=s.length>1&&s[1][1]>=s[0][1];
+  if((off&&top!=='noir'&&top!=='ecran')||['rien','carte','allumage'].includes(top)||tie){
+    const pos=off?['Connecteur de charge (il ne charge plus, donc il est déchargé)','Batterie','Écran qui n’affiche plus','Carte mère']:s.filter(x=>x[1]>=3).map(x=>PANNES[x[0]].n);
+    kl.textContent='À faire en boutique';$('rpanne').textContent='Diagnostic du téléphone';
+    $('rtxt').innerHTML='On ne peut pas savoir la panne à distance : plusieurs causes sont possibles. Un technicien vérifie votre téléphone en boutique (environ <b>1 heure</b>), puis vous donne la panne et le prix avant de réparer.'+(pos.length?'<br><br>Causes possibles :<br>• '+pos.map(esc).join('<br>• '):'')+'<br><br>Diagnostic <b>30 €</b>, déduit si vous faites la réparation chez nous.';
+    $('rpills').innerHTML='<span class="pill">📱 '+esc(S.model)+'</span><span class="pill">🔍 Diagnostic · 1 h</span>';
+    S.panne='Diagnostic à faire';S.autres=pos.map(x=>x.replace(/ \(.*\)$/,''));S.qual=null;S.ecran=false;S.top='diag';S.duree=60;showQual();return}
   $('rpanne').textContent=P.n;$('rtxt').textContent=P.txt;
   const autres=s.slice(1,3).filter(x=>x[1]>=3).map(x=>PANNES[x[0]].n);
   $('rpills').innerHTML=`<span class="pill">📱 ${esc(S.model)}</span><span class="pill">🔧 ${esc(P.p)}</span>`+autres.map(a=>`<span class="pill">+ ${esc(a)}</span>`).join('');
@@ -261,7 +270,7 @@ $('chips').innerHTML=DOMS.map(d=>`<button type="button" data-dom="${d}">@${d}</b
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-dom]');if(!b)return;e.preventDefault();const n=$('mail').value.trim().split('@')[0];$('mail').value=n+'@'+b.dataset.dom;if(!n)$('mail').focus()});
 ['nom','tel'].forEach(id=>$(id).addEventListener('input',check));
 function quand(){if(!S.slot)return'';const[d,t]=S.slot.split(' ');return new Date(d+'T00:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' à '+t.replace(':','h')}
-function recapHtml(){return `<div><span>Téléphone</span><b>${esc(S.model)}</b></div><div><span>Panne probable</span><b>${esc(S.panne||'')}</b></div>${S.qual?`<div><span>Écran choisi</span><b>${esc(S.qual.n)} · ${S.qual.p} €</b></div>`:''}<div><span>Rendez-vous</span><b>${esc(quand())}</b></div><div><span>Durée prévue</span><b>${S.duree===25?'20 à 25 min':'environ 1 h (diagnostic)'}</b></div><div><span>Boutique</span><b>${esc(SHOP.nom)}</b></div>`}
+function recapHtml(){return `<div><span>Téléphone</span><b>${esc(S.model)}</b></div><div><span>${S.top==='diag'?'Rendez-vous pour':'Panne probable'}</span><b>${esc(S.panne||'')}</b></div>${S.qual?`<div><span>Écran choisi</span><b>${esc(S.qual.n)} · ${S.qual.p} €</b></div>`:''}<div><span>Rendez-vous</span><b>${esc(quand())}</b></div><div><span>Durée prévue</span><b>${S.duree===25?'20 à 25 min':'environ 1 h (diagnostic)'}</b></div><div><span>Boutique</span><b>${esc(SHOP.nom)}</b></div>`}
 function showRecap(){$('recap').innerHTML=recapHtml()}
 
 // Boutons bas
