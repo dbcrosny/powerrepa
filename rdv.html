@@ -113,6 +113,7 @@ label.f span{display:block;font-size:13.5px;color:var(--mu);margin:0 0 6px}
     </div>
     <div id="qual"></div>
     <label class="f" id="dwrap" style="margin-top:16px"><span>Vous voulez ajouter un détail ? (facultatif)</span><textarea id="detail" placeholder="Ex. : il s’éteint surtout quand il fait froid"></textarea></label>
+    <div id="phwrap" style="margin-top:14px"><span style="display:block;font-size:13px;color:var(--mu);font-weight:600;margin-bottom:8px">📷 Photos de l’appareil (facultatif, 3 au plus)</span><div id="phs" style="display:flex;gap:8px;flex-wrap:wrap"></div><label class="btn ghost" style="display:inline-flex;align-items:center;gap:8px;margin-top:8px;cursor:pointer">📷 Prendre ou ajouter une photo<input type="file" id="phin" accept="image/*" capture="environment" hidden></label></div>
   </section>
 
   <!-- 4. Créneau -->
@@ -225,7 +226,7 @@ $('qans').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!
 // 3. Résultat
 function score(){const sc={};S.rep.forEach((a,i)=>{const pts=a==='oui'?QS[i].oui:a==='non'?QS[i].non:{};for(const k in pts)sc[k]=(sc[k]||0)+pts[k]});
   return Object.entries(sc).sort((a,b)=>b[1]-a[1])}
-function showRes(){$('next').parentElement.parentElement.hidden=!!S.eau;$('dwrap').style.display=S.eau?'none':'';
+function showRes(){$('next').parentElement.parentElement.hidden=!!S.eau;$('dwrap').style.display=S.eau?'none':'';$('phwrap').style.display=S.eau?'none':'';
   if(S.eau){$('rpanne').textContent='Nous ne réparons pas ce téléphone';$('rpills').innerHTML='<span class="pill">📱 '+esc(S.model)+'</span><span class="pill">💧 Tombé dans l’eau</span>';$('rtxt').innerHTML='Un téléphone qui a pris l’eau s’abîme de l’intérieur (oxydation) : même réparé, d’autres pannes reviennent souvent. <b>Nous vous déconseillons de le faire réparer</b> et nous ne travaillons pas sur ces téléphones.<br><br>Si besoin, appelez la boutique : <a href="tel:'+TEL_BOUTIQUE.replace(/ /g,'')+'" style="color:var(--py);font-weight:700">'+TEL_BOUTIQUE+'</a>.<br><br><button class="btn ghost" type="button" data-a2="edit" style="width:100%">‹ Modifier mes réponses</button>';$('qual').innerHTML='';S.panne='Tombé dans l’eau';return}
   const s=score();const top=s.length?s[0][0]:'rien';const P=PANNES[top];
   const kl=$('rpanne').previousElementSibling;kl.textContent='Panne probable';
@@ -282,13 +283,18 @@ $('next').addEventListener('click',()=>{if($('next').disabled)return;
 $('back').addEventListener('click',()=>{if(S.step===3){S.qi=S.hist.pop();delete S.rep[S.qi];S.eau=false;return go(2)}go(Math.max(1,S.step-1))});
 document.addEventListener('click',e=>{if(e.target.closest('[data-a2="edit"]')){S.qi=S.hist.pop();delete S.rep[S.qi];S.eau=false;go(2)}});
 
+// Photos du client : réduites dans le téléphone (1000 px, JPEG) avant d’être gardées
+S.photos=[];
+function phDraw(){$('phs').innerHTML=S.photos.map((p,i)=>'<span style="position:relative"><img src="'+p+'" alt="Photo '+(i+1)+'" style="width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid var(--ln)"><button type="button" data-phdel="'+i+'" aria-label="Retirer la photo" style="position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:#ff6b6b;color:#fff;font-weight:800">×</button></span>').join('');document.querySelector('#phwrap label').style.display=S.photos.length>=3?'none':''}
+$('phin').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);S.photos.push(c.toDataURL('image/jpeg',.7));phDraw()};im.src=u});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-phdel]');if(b){S.photos.splice(+b.dataset.phdel,1);phDraw()}});
 // Maquette : la demande est gardée dans ce navigateur (même adresse qu’Atélio), la vue « boutique » d’Atélio Résa la voit
 const RK='pr-resa-demo';
 function saveResa(){let L=[];try{L=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}
   const rep=S.rep.map((a,i)=>a?{q:QS[i].t,a:a==='oui'?'Oui':a==='non'?'Non':'Je ne sais pas'}:null).filter(Boolean);
   S.id='R'+Date.now().toString(36);
-  L.unshift({id:S.id,at:Date.now(),model:S.model,panne:S.panne,autres:S.autres||[],detail:$('detail').value.trim(),rep,qual:S.qual,duree:S.duree,acompte:S.cmd&&S.paid?acompte():0,piece:S.cmd?'cmd':'',slot:S.slot,quand:quand(),nom:$('nom').value.trim(),tel:$('tel').value.trim(),mail:$('mail').value.trim(),st:'new'});
-  try{localStorage.setItem(RK,JSON.stringify(L.slice(0,30)))}catch(e){}watchResa()}
+  L.unshift({id:S.id,at:Date.now(),model:S.model,panne:S.panne,autres:S.autres||[],detail:$('detail').value.trim(),photos:S.photos.slice(0,3),rep,qual:S.qual,duree:S.duree,acompte:S.cmd&&S.paid?acompte():0,piece:S.cmd?'cmd':'',slot:S.slot,quand:quand(),nom:$('nom').value.trim(),tel:$('tel').value.trim(),mail:$('mail').value.trim(),st:'new'});
+  try{localStorage.setItem(RK,JSON.stringify(L.slice(0,30)))}catch(e){try{L.forEach((y,i)=>{if(i)delete y.photos});localStorage.setItem(RK,JSON.stringify(L.slice(0,10)))}catch(e2){}}watchResa()}
 function watchResa(){const draw=()=>{let L=[];try{L=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}const x=L.find(y=>y.id===S.id);if(!x)return;
   const n=document.querySelector('#v-done .note')||document.querySelector('[data-s="6"] .note');
   const sv=$('suivi');if(x.piece){const st=[['💳','Acompte payé',x.acompte+' €',true],['📦','Écran commandé',x.qual?('Écran '+x.qual.n):'',true],['✅','Écran reçu en boutique',x.piece==='recue'?'Il vous attend, réservé à votre nom':'En cours de livraison',x.piece==='recue'],['🔧','Réparation',x.quand,false]];
