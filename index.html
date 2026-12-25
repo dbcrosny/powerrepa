@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261224173756"</script>
+<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261225021951"</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2264%22%20fill%3D%22%230b0b0d%22%2F%3E%3Cg%20transform%3D%22translate(28%2028)%20scale(.78)%22%20fill%3D%22%23ffd60a%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M118%2044%20A84%2084%200%201%200%20174%20190%20L174%20212%20L222%20212%20L222%2044%20L174%2044%20L174%2066%20A84%2084%200%200%200%20118%2044%20Z%20M118%2086%20A42%2042%200%201%201%20118%20170%20A42%2042%200%201%201%20118%2086%20Z%22%2F%3E%3Crect%20x%3D%2291%22%20y%3D%22119%22%20width%3D%2254%22%20height%3D%2218%22%20rx%3D%229%22%20transform%3D%22rotate(-45%20118%20128)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <script>try{(function(){var s=localStorage.getItem('pr-theme2')||'light',B={"neon":"dark","minuit":"dark","graphite":"dark","noel":"dark","papier":"light","ocean":"dark","rubis":"dark","soleil":"dark","sakura":"light","menthe":"light","anas":"dark"},h=document.documentElement;h.dataset.theme=B[s]||s;if(B[s])h.dataset.skin=s})()}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
@@ -547,7 +547,7 @@ label input,label select,label textarea{min-height:44px;border:1px solid var(--p
     <label id="l-buy" hidden><span id="l-buyt">Date d'achat chez nous</span><input id="n-buy" type="date"></label><label id="l-orig" hidden>N° de la réparation d’origine (facultatif)<input id="n-orig" inputmode="numeric" placeholder="Ex. : 1042"></label>
     <label>Nom du client<input id="n-name" required placeholder="Nom et prénom"></label>
     <label>Téléphone du client<input id="n-tel" required inputmode="tel" placeholder="06 …"></label>
-    <label>Mail du client (pour le suivi)<input id="n-mail" type="email" placeholder="client@exemple.fr"></label>
+    <label>Mail du client (pour le suivi)<input id="n-mail" type="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="client@exemple.fr"><span class="mdom" data-mdomfor="n-mail"></span></label>
     <label class="full msrch">Appareil<input id="n-msearch" type="search" autocomplete="off" required placeholder="🔍 Tapez le modèle : 13 pro, A55, Redmi Note 13…" aria-label="Rechercher le modèle"><select id="n-model" hidden tabindex="-1" aria-hidden="true"></select><div id="n-mres" class="mres" role="listbox" hidden></div></label>
     <label id="l-modelx" hidden>Quel appareil ?<input id="n-modelx" autocomplete="off" placeholder="Ex. : Nintendo Switch, PS5, iPad 9"></label>
     <label class="full">Panne décrite par le client<select id="n-sym"></select></label>
@@ -1748,7 +1748,7 @@ $('dlg').addEventListener('click',e=>{const r=cur;if(!r)return;
       <div class="ka" style="margin-top:8px"><button type="button" class="can" data-cancelok="1">Confirmer l’annulation</button><button type="button" data-cancelno="1">Retour</button></div></div>`;$('d-cancel').scrollIntoView({block:'nearest'});return}
   if(e.target.closest('[data-cancelno]')){if($('x-open'))$('dlg').close();else $('d-cancel').innerHTML='';return}
   if(e.target.closest('[data-cancelok]')){const xd=$('x-diag')?Math.max(0,Math.round(+$('x-diag').value||0)):null;if(xd!=null){r.repPrice=r.price;r.price=xd;r.diagOnly=true}const ref=r.dep>0?Math.min(r.dep,Math.max(0,Math.round(+$('x-ref').value||0))):0;r.cancel={why:$('x-why').value,refund:ref,at:now2()};if(r.ps==='todo'||r.ps==='ordered')r.ps='cancelled';r.step=r.away?6:5;stamp(r,`Réparation annulée : ${r.cancel.why.toLowerCase()} · ${xd?`diagnostic à payer ${xd} € · `:''}${ref>0?`acompte rendu ${ref} €`:r.dep>0?'acompte gardé':'pas d’acompte'}${r.away?'':' · téléphone à rendre au client'}`);save();render();$('dlg').close();return}
-  if(e.target.closest('[data-editcli]')){$('d-cli').innerHTML=`<div class="cliedit"><label>Nom<input id="d-cn" class="dsel" autocomplete="off" value="${esc(r.name)}"></label><label>Téléphone<input id="d-ct" class="dsel" type="tel" inputmode="tel" autocomplete="off" value="${esc(r.tel)}"></label><label>Mail<input id="d-cm" class="dsel" type="email" autocomplete="off" value="${esc(r.mail||'')}" placeholder="pas de mail"></label><div class="ka"><button type="button" class="yel" data-clisave="1">Enregistrer</button><button type="button" data-clicancel="1">Annuler</button></div></div>`;$('d-ct').focus();return}
+  if(e.target.closest('[data-editcli]')){$('d-cli').innerHTML=`<div class="cliedit"><label>Nom<input id="d-cn" class="dsel" autocomplete="off" value="${esc(r.name)}"></label><label>Téléphone<input id="d-ct" class="dsel" type="tel" inputmode="tel" autocomplete="off" value="${esc(r.tel)}"></label><label>Mail<input id="d-cm" class="dsel" type="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" value="${esc(r.mail||'')}" placeholder="pas de mail"><span class="mdom" data-mdomfor="d-cm"></span></label><div class="ka"><button type="button" class="yel" data-clisave="1">Enregistrer</button><button type="button" data-clicancel="1">Annuler</button></div></div>`;$('d-ct').focus();return}
   if(e.target.closest('[data-clicancel]')){openCard(r.id);return}
   if(e.target.closest('[data-clisave]')){const n=$('d-cn').value.trim(),t=$('d-ct').value.trim(),m=$('d-cm').value.trim();if(!n){$('d-cn').focus();return}if(!t){$('d-ct').focus();return}if(m&&!$('d-cm').checkValidity()){$('d-cm').reportValidity();return}const ch=[];if(n!==r.name){ch.push(`nom : ${r.name} → ${n}`);r.name=n}if(t!==r.tel){ch.push(`téléphone : ${r.tel} → ${t}`);r.tel=t}if(m!==(r.mail||'')){ch.push(`mail : ${r.mail||'aucun'} → ${m||'aucun'}`);r.mail=m;if(m&&(r.mails||[]).length)RESEND=r.id}if(ch.length){stamp(r,'Coordonnées modifiées · '+ch.join(' · '));save();render()}openCard(r.id);return}
   if(e.target.closest('[data-editimei]')){$('d-imei').innerHTML=`<div class="codebox"><span class="scrow"><input id="d-inew" class="dsel" inputmode="numeric" autocomplete="off" value="${esc(r.imei||'')}" placeholder="15 chiffres"><button type="button" class="scanb" data-scan="d-inew" aria-label="Scanner l’IMEI avec la caméra">📷 Scanner</button></span><div class="ka"><button type="button" class="yel" data-imeisave="1">Enregistrer</button><button type="button" data-imeino="1">Annuler</button></div></div>`;$('d-inew').focus();return}
@@ -3415,5 +3415,39 @@ html[data-skin=anas] #apph::before,html[data-skin=anas] .lhead h1::before,html[d
 html[data-skin=anas] ::selection{background:rgba(232,195,90,.35)}
 @media (prefers-reduced-motion:reduce){html[data-skin=anas] .sig,html[data-skin=anas] .credit,html[data-skin=anas] .slogan,html[data-skin=anas] #apph,html[data-skin=anas] .hm-brand{animation:none}}
 </style>
+<!-- v132 : fin d'adresse mail en un toucher -->
+<style id="mail-rapide-v132">
+.mdom{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.mdom button{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:6px 10px;border-radius:999px;background:color-mix(in srgb,var(--py,#ffd60a) 14%,transparent);border:1px solid color-mix(in srgb,var(--py,#ffd60a) 35%,transparent);color:inherit;line-height:1.1;-webkit-tap-highlight-color:transparent}
+.mdom button:active{transform:scale(.95)}
+.mdom button.on{background:var(--py,#ffd60a);color:#111;border-color:transparent}
+</style>
+<script>
+(function(){
+  var DOMS=['gmail.com','hotmail.fr','hotmail.com','outlook.fr','icloud.com','yahoo.fr','orange.fr','live.fr','sfr.fr','free.fr'];
+  function fill(box){
+    if(box.dataset.ok)return;box.dataset.ok='1';
+    box.innerHTML=DOMS.map(function(d){return '<button type="button" data-mdom="'+d+'">@'+d+'</button>'}).join('');
+    var inp=document.getElementById(box.dataset.mdomfor);if(inp)inp.addEventListener('input',function(){mark(box,inp)});
+    mark(box,inp);
+  }
+  function mark(box,inp){
+    if(!inp)return;var d=(inp.value.split('@')[1]||'').toLowerCase();
+    box.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.mdom===d)});
+  }
+  function scan(){document.querySelectorAll('.mdom[data-mdomfor]').forEach(fill)}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-mdom]');if(!b)return;
+    e.preventDefault();e.stopPropagation();
+    var box=b.closest('.mdom');var inp=document.getElementById(box.dataset.mdomfor);if(!inp)return;
+    var nom=inp.value.trim().split('@')[0].replace(/\s+/g,'');
+    inp.value=nom+'@'+b.dataset.mdom;
+    inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));
+    if(!nom){inp.focus();try{inp.setSelectionRange(0,0)}catch(_){}}
+    mark(box,inp);
+  },true);
+  scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
