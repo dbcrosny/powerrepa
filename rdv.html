@@ -111,6 +111,7 @@ label.f span{display:block;font-size:13.5px;color:var(--mu);margin:0 0 6px}
       <div id="rpills"></div>
       <p id="rtxt"></p>
     </div>
+    <div id="qual"></div>
     <label class="f" style="margin-top:16px"><span>Vous voulez ajouter un détail ? (facultatif)</span><textarea id="detail" placeholder="Ex. : il s’éteint surtout quand il fait froid"></textarea></label>
   </section>
 
@@ -154,7 +155,10 @@ label.f span{display:block;font-size:13.5px;color:var(--mu);margin:0 0 6px}
 <script>
 // ---------- Réglages de la boutique (maquette) ----------
 const SHOP={nom:'DBC Rosny 2',pas:30,parCreneau:2,fermeLe:[],h:{0:['10:00','20:00'],1:['10:00','20:30'],2:['10:00','20:30'],3:['10:00','20:30'],4:['10:00','20:30'],5:['10:00','20:30'],6:['10:00','20:30']}}; // 0 = dimanche (horaires d’Anas, 25/12/2026)
-const MODELES=['iPhone 16 Pro Max','iPhone 16 Pro','iPhone 16','iPhone 15 Pro Max','iPhone 15 Pro','iPhone 15','iPhone 14 Pro Max','iPhone 14 Pro','iPhone 14','iPhone 13 Pro Max','iPhone 13 Pro','iPhone 13','iPhone 13 mini','iPhone 12 Pro Max','iPhone 12 Pro','iPhone 12','iPhone 11 Pro Max','iPhone 11 Pro','iPhone 11','iPhone XR','iPhone XS','iPhone SE (2022)','iPhone SE (2020)','Galaxy S24 Ultra','Galaxy S24','Galaxy S23','Galaxy A55','Galaxy A54','Galaxy A35','Galaxy A15','Redmi Note 13','Redmi Note 12','Pixel 8','Pixel 7','iPad (10e génération)','Autre appareil'];
+const MODELES=["iPhone 18 Pro Max","iPhone 18 Pro","iPhone Air","iPhone 17 Pro Max","iPhone 17 Pro","iPhone 17","iPhone 16 Pro Max","iPhone 16 Plus","iPhone 16 Pro","iPhone 16E","iPhone 16","iPhone 15 Pro Max","iPhone 15 Plus","iPhone 15 Pro","iPhone 15","iPhone 14 Pro Max","iPhone 14 Plus","iPhone 14 Pro","iPhone 14","iPhone 13 Pro Max","iPhone 13 Mini","iPhone 13 Pro","iPhone 13","iPhone 12 Pro Max","iPhone 12 Mini","iPhone 12 Pro","iPhone 12","iPhone 11 Pro Max","iPhone 11 Pro","iPhone 11","iPhone XS Max","iPhone XS","iPhone X","iPhone 8","iPhone XR","iPhone SE (2022)","iPhone SE (2020)","Galaxy S24 Ultra","Galaxy S24","Galaxy S23","Galaxy A55","Galaxy A54","Galaxy A35","Galaxy A15","Redmi Note 13","Redmi Note 12","Pixel 8","Pixel 7","iPad (10e génération)","Autre appareil"];
+// Prix écran de la grille DBC (Éco, Performance, Origine ; null = pas proposé), même grille qu’Atélio Repa
+const ECRAN={"iPhone 8":[40,null,null],"iPhone 14 Pro":[100,150,250],"iPhone X":[40,null,null],"iPhone 14 Pro Max":[110,160,270],"iPhone XS":[50,null,null],"iPhone 15":[110,150,230],"iPhone XS Max":[50,null,null],"iPhone 15 Plus":[120,160,250],"iPhone 11":[60,null,90],"iPhone 15 Pro":[140,180,280],"iPhone 11 Pro":[60,null,110],"iPhone 15 Pro Max":[140,190,300],"iPhone 11 Pro Max":[60,null,120],"iPhone 16":[140,190,250],"iPhone 12":[60,100,130],"iPhone 16E":[90,140,230],"iPhone 12 Mini":[70,100,130],"iPhone 16 Plus":[140,180,280],"iPhone 12 Pro":[60,100,130],"iPhone 16 Pro":[140,200,320],"iPhone 12 Pro Max":[80,120,160],"iPhone 16 Pro Max":[140,210,350],"iPhone 13":[70,110,150],"iPhone 17":[140,250,400],"iPhone 13 Mini":[70,110,150],"iPhone 17 Pro":[140,250,450],"iPhone 13 Pro":[80,130,180],"iPhone 17 Pro Max":[140,250,450],"iPhone 13 Pro Max":[90,130,180],"iPhone Air":[140,250,450],"iPhone 14":[80,130,210],"iPhone 18 Pro":[150,250,530],"iPhone 14 Plus":[90,130,210],"iPhone 18 Pro Max":[150,250,530]};
+const QUAL=[["Éco","Écran compatible, bon rapport qualité-prix"],["Performance","Écran OLED, couleurs proches de l’origine"],["Origine","100 % d’origine Apple"]];
 // Questions guidées : chaque réponse « oui » ajoute des points à une panne
 const QS=[
  {t:'Le téléphone s’allume-t-il ?',h:'Même si l’écran reste noir, entendez-vous un son ou une vibration ?',oui:{},non:{allumage:3,batterie:1}},
@@ -214,7 +218,12 @@ function showRes(){const s=score();const top=s.length?s[0][0]:'rien';const P=PAN
   $('rpanne').textContent=P.n;$('rtxt').textContent=P.txt;
   const autres=s.slice(1,3).filter(x=>x[1]>=3).map(x=>PANNES[x[0]].n);
   $('rpills').innerHTML=`<span class="pill">📱 ${esc(S.model)}</span><span class="pill">🔧 ${esc(P.p)}</span>`+autres.map(a=>`<span class="pill">+ ${esc(a)}</span>`).join('');
-  S.panne=P.n;S.autres=autres}
+  S.panne=P.n;S.autres=autres;S.qual=null;S.ecran=top==='ecran'||s.some(x=>x[0]==='ecran'&&x[1]>=4);showQual()}
+function prixEcran(m){const k=Object.keys(ECRAN).find(x=>x.toLowerCase()===String(m).toLowerCase());return k?ECRAN[k]:null}
+function showQual(){const b=$('qual');if(!S.ecran){b.innerHTML='';return}const P=prixEcran(S.model);
+  if(!P){b.innerHTML='<div class="res" style="margin-top:14px;padding:14px"><div class="k">Prix de l’écran</div><p style="margin-top:6px">Pour ce modèle, la boutique vous donne le prix exact après vérification.</p></div>';return}
+  b.innerHTML='<p class="q" style="font-size:18px;margin-top:18px">Choisissez la qualité de l’écran</p><div class="list">'+QUAL.map((q,i)=>P[i]==null?'<button class="opt" disabled style="opacity:.4"><span class="ic">—</span><span><b>'+q[0]+'</b><small>Pas proposé pour ce modèle</small></span></button>':'<button class="opt'+(S.qual&&S.qual.n===q[0]?' sel':'')+'" data-q="'+i+'"><span class="ic">'+(i===0?'🟢':i===1?'🔵':'🟣')+'</span><span style="flex:1"><b>'+q[0]+'</b><small>'+q[1]+'</small></span><b style="font-size:19px">'+P[i]+' €</b></button>').join('')+'</div><p class="qh" style="margin-top:8px">Pose comprise. La boutique confirme le prix au rendez-vous.</p>'}
+document.addEventListener('click',e=>{const b=e.target.closest('#qual [data-q]');if(!b)return;const i=+b.dataset.q,P=prixEcran(S.model);S.qual={n:QUAL[i][0],p:P[i]};showQual()});
 
 // 4. Créneaux
 const JOURS=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
@@ -239,7 +248,7 @@ $('chips').innerHTML=DOMS.map(d=>`<button type="button" data-dom="${d}">@${d}</b
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-dom]');if(!b)return;e.preventDefault();const n=$('mail').value.trim().split('@')[0];$('mail').value=n+'@'+b.dataset.dom;if(!n)$('mail').focus()});
 ['nom','tel'].forEach(id=>$(id).addEventListener('input',check));
 function quand(){if(!S.slot)return'';const[d,t]=S.slot.split(' ');return new Date(d+'T00:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' à '+t.replace(':','h')}
-function recapHtml(){return `<div><span>Téléphone</span><b>${esc(S.model)}</b></div><div><span>Panne probable</span><b>${esc(S.panne||'')}</b></div><div><span>Rendez-vous</span><b>${esc(quand())}</b></div><div><span>Boutique</span><b>${esc(SHOP.nom)}</b></div>`}
+function recapHtml(){return `<div><span>Téléphone</span><b>${esc(S.model)}</b></div><div><span>Panne probable</span><b>${esc(S.panne||'')}</b></div>${S.qual?`<div><span>Écran choisi</span><b>${esc(S.qual.n)} · ${S.qual.p} €</b></div>`:''}<div><span>Rendez-vous</span><b>${esc(quand())}</b></div><div><span>Boutique</span><b>${esc(SHOP.nom)}</b></div>`}
 function showRecap(){$('recap').innerHTML=recapHtml()}
 
 // Boutons bas
@@ -253,7 +262,7 @@ const RK='pr-resa-demo';
 function saveResa(){let L=[];try{L=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}
   const rep=S.rep.map((a,i)=>({q:QS[i].t,a:a==='oui'?'Oui':a==='non'?'Non':'Je ne sais pas'}));
   S.id='R'+Date.now().toString(36);
-  L.unshift({id:S.id,at:Date.now(),model:S.model,panne:S.panne,autres:S.autres||[],detail:$('detail').value.trim(),rep,slot:S.slot,quand:quand(),nom:$('nom').value.trim(),tel:$('tel').value.trim(),mail:$('mail').value.trim(),st:'new'});
+  L.unshift({id:S.id,at:Date.now(),model:S.model,panne:S.panne,autres:S.autres||[],detail:$('detail').value.trim(),rep,qual:S.qual,slot:S.slot,quand:quand(),nom:$('nom').value.trim(),tel:$('tel').value.trim(),mail:$('mail').value.trim(),st:'new'});
   try{localStorage.setItem(RK,JSON.stringify(L.slice(0,30)))}catch(e){}watchResa()}
 function watchResa(){const draw=()=>{let L=[];try{L=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}const x=L.find(y=>y.id===S.id);if(!x)return;
   const n=document.querySelector('#v-done .note')||document.querySelector('[data-s="6"] .note');
