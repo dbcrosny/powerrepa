@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261225231705"</script>
+<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261225232215"</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2264%22%20fill%3D%22%230b0b0d%22%2F%3E%3Cg%20transform%3D%22translate(28%2028)%20scale(.78)%22%20fill%3D%22%23ffd60a%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M118%2044%20A84%2084%200%201%200%20174%20190%20L174%20212%20L222%20212%20L222%2044%20L174%2044%20L174%2066%20A84%2084%200%200%200%20118%2044%20Z%20M118%2086%20A42%2042%200%201%201%20118%20170%20A42%2042%200%201%201%20118%2086%20Z%22%2F%3E%3Crect%20x%3D%2291%22%20y%3D%22119%22%20width%3D%2254%22%20height%3D%2218%22%20rx%3D%229%22%20transform%3D%22rotate(-45%20118%20128)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <script>try{(function(){var s=localStorage.getItem('pr-theme2')||'light',B={"neon":"dark","minuit":"dark","graphite":"dark","noel":"dark","papier":"light","ocean":"dark","rubis":"dark","soleil":"dark","sakura":"light","menthe":"light","anas":"dark"},h=document.documentElement;h.dataset.theme=B[s]||s;if(B[s])h.dataset.skin=s})()}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
@@ -658,6 +658,7 @@ header h1{font-size:clamp(26px,3.2vw,34px);font-weight:700;letter-spacing:-.03em
 .why{background:rgba(255,69,58,.16);color:#ff8a80}
 .pt{background:var(--fill2);color:var(--pm)}
 .away{background:rgba(10,132,255,.16);color:#64b5ff}
+.away.liv{background:#ffd60a!important;color:#1a1300!important;font-weight:700}
 .sav.savr{background:rgba(48,209,88,.18)!important;color:#5fd98a!important}
 .ka{gap:8px}
 .ka button{border-radius:var(--r-s);min-height:42px}
@@ -1068,6 +1069,12 @@ function renderTeam(){
     <div class="load">${[[late,'var(--bad)'],[urg,'var(--warn)'],[okk,'var(--ok)']].map(([n,c])=>`<i style="width:${n/max*100}%;background:${c}"></i>`).join('')}</div>
     <div class="nums"><span><b>${mine.length}</b>en cours</span><span class="r"><b>${late}</b>en retard</span><span class="o"><b>${urg}</b>urgentes</span></div></${tag}>`}).join('');
 }
+/* v148 (Anas) : colis LCD Phone livré → « à vérifier » sur la fiche. Rien ne change tout seul : on ouvre le colis, puis « Pièce reçue » prévient le client. */
+let LIV={},livAt=0;
+const livOf=r=>(r.ps==='todo'||r.ps==='ordered')&&r.step<5&&!r.cancel&&r.lcdc?LIV[r.id]||null:null;
+const livTag=r=>{const x=livOf(r);if(!x)return '';const d=x.le?new Date(x.le):null;return `<span class="away liv">📦 Colis livré${d&&!isNaN(d)?' le '+esc(d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})):''}, à vérifier${x.n?' · commande '+esc(x.n):''}</span>`};
+async function livLoad(){if(DEMO||!TOKEN||!cartRosny()||Date.now()-livAt<6e5||!S.items.some(r=>r.lcdc&&(r.ps==='todo'||r.ps==='ordered')&&r.step<5))return;livAt=Date.now();const tk=TOKEN;
+  try{const x=await call('lcdLivres',tk);if(tk!==TOKEN)return;const k=JSON.stringify(LIV);LIV=x.items||{};if(JSON.stringify(LIV)!==k)render()}catch(e){}}
 const telHref=t=>'tel:'+String(t||'').replace(/[^\d+]/g,'');
 function card(r,top){
   const B=([a,l,c])=>`<button class="${c||''}" data-act="${a}" data-id="${r.id}">${l}</button>`,[pa,...ra]=action(r);
@@ -1078,7 +1085,7 @@ function card(r,top){
     
     <div class="kh"><span>${r.sav?(r.savr?'<span class="sav savr">SAV répa</span>':'<span class="sav">SAV</span>'):'<span class="cli">Client</span>'}#${r.id}${S.me==='all'?' · '+esc(postName(r.tech)):''}</span><span class="due">${esc(dueTxt(r))}</span></div>
     <b>${esc(short(r.model))} · ${esc(what(r))}</b>
-    ${r.away?'<span class="away">📱 Téléphone pas encore déposé</span>':''}${r.ext&&r.step<6?`<span class="away" style="background:rgba(191,90,242,.16);color:#d29bff">🔧 Chez ${esc(r.ext.who)} depuis le ${esc(mts(r.ext.at))}</span>`:''}${r.off&&!r.imei&&r.step<6?'<span class="away" style="background:rgba(255,159,10,.16);color:#ffb340">🔌 Ne s’allumait pas · IMEI à noter</span>':''}
+    ${livTag(r)}${r.away?'<span class="away">📱 Téléphone pas encore déposé</span>':''}${r.ext&&r.step<6?`<span class="away" style="background:rgba(191,90,242,.16);color:#d29bff">🔧 Chez ${esc(r.ext.who)} depuis le ${esc(mts(r.ext.at))}</span>`:''}${r.off&&!r.imei&&r.step<6?'<span class="away" style="background:rgba(255,159,10,.16);color:#ffb340">🔌 Ne s’allumait pas · IMEI à noter</span>':''}
     <span class="sub">${esc(r.name)} · ${r.sav?`garantie, ${r.savr?'réparé':'acheté'} le ${esc(fmt(r.buy))}`:esc(pTxt(r))}</span>
     ${why?`<span class="why">${esc(why)}</span>`:pt?`<span class="pt">${esc(pt)}</span>`:''}
     ${r.backs&&r.backs.length&&r.step<5&&r.backs.at(-1).to===colOf(r)?`<span class="pt">↩ Revenue en arrière : ${esc(r.backs.at(-1).why.toLowerCase())}</span>`:''}${(r.gestes||[]).length?`<span class="pt" style="color:var(--ok)">🎁 ${esc(r.gestes.map(gTxt).join(' · '))}</span>`:''}
@@ -1123,7 +1130,7 @@ function renderBoard(){
   const SH={diag:'À diag.',accord:'Accord',part:'Pièce',repair:'À réparer',ready:'Prêt'};if(!S.mcol)S.mcol=(COLS.find(([k])=>sc.some(r=>colOf(r)===k))||COLS[0])[0];
   $('jump').innerHTML=COLS.map(([k,l])=>{const n=sc.filter(r=>colOf(r)===k).length,lt=sc.filter(r=>colOf(r)===k&&lateOf(r)).length;return `<button data-jump="${k}" aria-pressed="${S.mcol===k}">${SH[k]} <b>${n}</b>${lt?`<i>${lt}</i>`:''}</button>`}).join('');
   $('board').innerHTML=COLS.map(([k,l])=>{
-    const rows=sc.filter(r=>colOf(r)===k).sort((a,b)=>k==='ready'?parse(a.due)-parse(b.due):prio(a)-prio(b));
+    const rows=sc.filter(r=>colOf(r)===k).sort((a,b)=>k==='ready'?parse(a.due)-parse(b.due):(k==='part'?!!livOf(b)-!!livOf(a):0)||prio(a)-prio(b));
     const lim=showAll[k]?rows.length:6;
     return `<section class="col${S.mcol===k?' on':''}" data-col="${k}" id="col-${k}"><div class="colh">${l}<span>${rows.length}</span></div><div class="cards">
       ${rows.slice(0,lim).map((r,i)=>card(r,i===0&&k!=='ready')).join('')||'<p class="empty">Rien ici</p>'}
@@ -1160,7 +1167,7 @@ function renderParts(){
   $('p-total').textContent=`${sc.length} au total`;
   const nst=stockCmds().length;$('ptabs').innerHTML=PT.map(([k,l])=>`<button data-pt="${k}" aria-pressed="${!S.pcan&&!S.pdone&&S.ptab===k}">${l} (${sc.filter(r=>r.ps===k&&r.step<6).length+(k==='todo'?nst:0)})</button>`).join('');
   $('p-can').setAttribute('aria-pressed',S.pcan);$('p-fact').setAttribute('aria-pressed',S.pdone);
-  const rows=sc.filter(vis).sort((a,b)=>prio(a)-prio(b)).slice(0,40);renderStockCmds(!S.pcan&&!S.pdone&&S.ptab==='todo');
+  const rows=sc.filter(vis).sort((a,b)=>!!livOf(b)-!!livOf(a)||prio(a)-prio(b)).slice(0,40);renderStockCmds(!S.pcan&&!S.pdone&&S.ptab==='todo');
   const st={todo:'À commander',ordered:'Commandé',received:'Reçu',cancelled:'Annulé'};
   $('plist').innerHTML=rows.length?rows.map(r=>{const rest=r.price-r.dep,b=best(r),sup=suppliers(r.model,r.fault,r.id);
     const pay=r.dep>0?`<span class="pay ok">Payé ${r.dep.toFixed(2)}€<br>Reste ${rest.toFixed(2)}€</span>`:'<span class="pay no">Non payé</span>';
@@ -1179,7 +1186,7 @@ function renderParts(){
       <div class="money"><div><span>Total</span><b>${r.price.toFixed(2)}€</b></div><div><span>Acompte</span><b>${r.dep.toFixed(2)}€</b></div><div style="margin-left:auto">${pay}</div></div>
       <div class="ch"><span>Créé le ${esc(r.hist[0].split(' · ')[0])} · à rendre le ${esc(fmt(r.due))}</span><span style="color:${color(r)};font-weight:700">${esc(dueTxt(r))}</span></div>
       ${r.note?`<div class="note">${esc(r.note)}</div>`:''}
-      <div class="lbl">PIÈCE</div>
+      <div class="lbl">PIÈCE</div>${livTag(r)}
       <div class="prod"><b>${esc(isMicro(r.fault)?'Composant carte mère':what(r))} · ${esc(r.model)}</b><span>${r.part?`${esc(r.part.n)}${r.part.p!=null?' · '+r.part.p+' € HT':''} · ${r.ps==='received'?'reçue':'arrivée prévue '+esc(fmt(r.part.arr))}`:'Pas encore commandée'}</span></div>
       ${acts}</article>`}).join(''):'<p class="empty">Rien ici pour le moment.</p>';
 }
@@ -2258,7 +2265,7 @@ function spAddDraw(){const box=$('sp-add');if(!box)return;const A=SP.add;if(!A){
     :(()=>{A.sel=A.sel||{};const todo=A.orders.filter(o=>!o.imp),n=todo.filter(o=>A.sel[o.id]).length;
       return '<p class="stnote">Vos commandes LCD Phone des 60 derniers jours, la plus récente en haut (annulées et pas encore payées cachées). Cochez celles arrivées, puis « Entrer dans le stock » : toutes leurs pièces sont ajoutées d’un coup, avec le prix payé. Une commande n’entre qu’une seule fois.</p>'
       +(todo.length>1?`<button type="button" class="spall" data-spall>${n===todo.length?'☐ Tout décocher':'☑ Tout cocher ('+todo.length+')'}</button>`:'')
-      +A.orders.map(o=>`<label class="spord${o.imp?' done':''}${A.sel[o.id]&&!o.imp?' on':''}">${o.imp?'':`<input type="checkbox" data-spsel="${esc(o.id)}" ${A.sel[o.id]?'checked':''} aria-label="Choisir la commande ${esc(o.n)}">`}<span><b>Commande ${esc(o.n)} <small>· ${esc(o.le.split('-').reverse().join('/'))}</small></b><small>${o.lignes.map(l=>l.qte+' × '+esc(l.nom)+(l.prix!=null?' ('+eur(l.prix)+')':'')).join('<br>')}</small>${o.imp?'<small>✓ Déjà dans le stock</small>':''}</span></label>`).join('')
+      +A.orders.map(o=>`<label class="spord${o.imp?' done':''}${A.sel[o.id]&&!o.imp?' on':''}">${o.imp?'':`<input type="checkbox" data-spsel="${esc(o.id)}" ${A.sel[o.id]?'checked':''} aria-label="Choisir la commande ${esc(o.n)}">`}<span><b>Commande ${esc(o.n)} <small>· ${esc(o.le.split('-').reverse().join('/'))}${({delivered:' · 📦 Livrée',shipped:' · 🚚 Expédiée',in_preparation:' · En préparation',confirmed:' · Confirmée'})[o.statut]||''}</small></b><small>${o.lignes.map(l=>l.qte+' × '+esc(l.nom)+(l.prix!=null?' ('+eur(l.prix)+')':'')).join('<br>')}</small>${o.imp?'<small>✓ Déjà dans le stock</small>':''}</span></label>`).join('')
       +(todo.length?`<button type="button" class="yel spgo" id="sp-ordgo" ${n&&!A.busy?'':'disabled'}>${A.busy?esc(A.busy):'📦 Entrer dans le stock'+(n?' ('+n+' commande'+(n>1?'s':'')+')':'')}</button>`:'<p class="stnote">Toutes vos commandes récentes sont déjà dans le stock.</p>')})();return}
   if(A.loading){box.innerHTML=`<p class="stnote">${esc(A.loading)}</p>`;return}
   const scan=A.way==='scan'?`<div class="codebox"><span class="scrow"><input id="sp-code" autocomplete="off" placeholder="Numéro de la boîte" aria-label="Numéro de la boîte"><button type="button" class="scanb" data-scancode="sp-code" aria-label="Scanner le code de la boîte">🏷️ Scanner</button></span></div><p class="stnote" id="sp-cmsg">${esc(A.msg||'')}</p>`:'';
@@ -2533,12 +2540,12 @@ async function pull(){if(!TOKEN||busy)return;busy=true;
   try{const rows=await call('listRepairs',TOKEN);let ch=false;
     for(const j of rows){let r;try{r=fixTech(JSON.parse(j))}catch(e){continue}if(pendSave.has(r.id))continue;const k=JSON.stringify(r);if(last[r.id]===k)continue;last[r.id]=k;ch=true;
       const cur0=S.items.find(x=>x.id===r.id);if(cur0){for(const q of Object.keys(cur0))delete cur0[q];Object.assign(cur0,r)}else S.items.push(r)}
-    setSync(`✓ À jour · ${S.items.filter(r=>r.step<6).length} en cours`);pullMicro();if(ch){const dl=$('dlg').open,dn=$('dnew').open;render();if(dl&&cur&&!$('dcontent').querySelector('form'))openCard(cur.id)}}
+    setSync(`✓ À jour · ${S.items.filter(r=>r.step<6).length} en cours`);livLoad();pullMicro();if(ch){const dl=$('dlg').open,dn=$('dnew').open;render();if(dl&&cur&&!$('dcontent').querySelector('form'))openCard(cur.id)}}
   catch(err){setSync('⚠ Pas de connexion, nouvel essai dans 20 s',true);if(String(err).includes('SESSION'))relog()}
   busy=false}
 /* v124 (Anas : « trop long à arriver après l’accord ») : tant qu’une fiche attend l’accord du client, le tableau se relit toutes les 4 s (au lieu de 20 s). */
 setInterval(()=>{try{if(TOKEN&&!DEMO&&!document.hidden&&S.items.some(r=>r.acc&&r.step<5))pull()}catch(e){}},4000);
-function relog(){TOKEN=null;try{if($('hm-adm')&&!$('hm-adm').hidden)hAdmClose()}catch(e){}try{sessionStorage.removeItem('pr-home')}catch(e){}if($('home')){$('home').hidden=true;document.body.classList.remove('at-home')}document.querySelectorAll('dialog[open]').forEach(d=>d.close());try{localStorage.removeItem('atelier-tok')}catch(e){}showLogin()}
+function relog(){TOKEN=null;LIV={};livAt=0;try{if($('hm-adm')&&!$('hm-adm').hidden)hAdmClose()}catch(e){}try{sessionStorage.removeItem('pr-home')}catch(e){}if($('home')){$('home').hidden=true;document.body.classList.remove('at-home')}document.querySelectorAll('dialog[open]').forEach(d=>d.close());try{localStorage.removeItem('atelier-tok')}catch(e){}showLogin()}
 /* v130 (Anas) : connexion = identifiant personnel + code, plus de liste des boutiques. L’identifiant est retenu sur ce téléphone (pr-user). */
 async function showLogin(){$('login').hidden=false;$('lerr').hidden=true;$('lpin').value='';$('lpin2').value='';$('lpin2').hidden=true;$('lgo').disabled=false;$('lgo').textContent='Entrer';$('lmsg').textContent='Code';
   let u='';try{u=localStorage.getItem('pr-user')||''}catch(e){}$('luser').value=u;setTimeout(()=>{try{(u?$('lpin'):$('luser')).focus()}catch(e){}},50)}
@@ -2724,7 +2731,7 @@ function suiviShow(p){document.title='Ma réparation';document.body.style.visibi
   if(canPush&&pushed())swReg().catch(()=>{});
   const go=()=>call('suiviInfo',{b:p.b,suivi:p.suivi,t:p.t}).then(show).catch(()=>page('<div class="sc"><h1 class="sh">Pas de connexion</h1><p class="sm">Réessayez dans un instant.</p></div>'));
   go();setInterval(()=>{if(!document.hidden&&!BUSY)go()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!BUSY)go()})}
-function startDemo(){DEMO=true;$('sup-box').hidden=false;supDraw({id:'demo-boutique',nom:'Boutique démo'});ROLE='Gérant';SUP=true;S.items=items;demoExtras();S.seq=1000+items.length;S.me='all';S.view='board';$('login').hidden=true;$('b-out').hidden=true;$('whoami').textContent='';setSync('DÉMO : réparations fictives, rien n’est enregistré ni envoyé',true);render();homeFirst()}
+function startDemo(){DEMO=true;{const L=items.filter(r=>(r.ps==='todo'||r.ps==='ordered')&&r.step<5&&!r.sav).slice(-2);L.forEach((r,i)=>{r.lcdc=r.lcdc||{at:Date.now(),vid:'demo1',nom:r.fault+' '+short(r.model)+' (démo)',url:'https://lcd-phone.com/fr/panier?action=show'};LIV[r.id]={n:'C-13'+(10+i),le:new Date(Date.now()-i*864e5).toISOString()}})}$('sup-box').hidden=false;supDraw({id:'demo-boutique',nom:'Boutique démo'});ROLE='Gérant';SUP=true;S.items=items;demoExtras();S.seq=1000+items.length;S.me='all';S.view='board';$('login').hidden=true;$('b-out').hidden=true;$('whoami').textContent='';setSync('DÉMO : réparations fictives, rien n’est enregistré ni envoyé',true);render();homeFirst()}
 function start(d){try{const u=JSON.parse(localStorage.getItem('atelier-ui')||'{}');if(u.view)S.view=u.view}catch(e){}
   getLoc(loc=>{if(loc&&loc.parameter&&loc.parameter.suivi){$('login').hidden=true;try{bootOff()}catch(e){}suiviShow(loc.parameter);return}
   if(loc&&loc.parameter&&loc.parameter.demo){startDemo();return}
