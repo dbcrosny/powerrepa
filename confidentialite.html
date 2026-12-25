@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Anas">
+<title>Atélio · Politique de confidentialité</title>
+<style>
+  :root{--bg:#0b0b0d;--card:#16161a;--tx:#ececf0;--mu:#9a9aa6;--py:#ffd60a;--ln:#26262c}
+  @media (prefers-color-scheme:light){:root{--bg:#f6f6f8;--card:#fff;--tx:#17171b;--mu:#5d5d68;--py:#b38f00;--ln:#e3e3e8}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+  main{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+  h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+  h1 span{color:var(--py)}
+  .maj{color:var(--mu);font-size:14px;margin:0 0 28px}
+  .resume{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px 20px;margin-bottom:28px}
+  .resume ul{margin:8px 0 0;padding-left:20px}
+  h2{font-size:20px;margin:34px 0 8px;padding-top:6px;border-top:1px solid var(--ln)}
+  h3{font-size:16px;margin:18px 0 4px}
+  ul{padding-left:22px}
+  li{margin:3px 0}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--ln);vertical-align:top}
+  th{color:var(--mu);font-weight:600}
+  a{color:var(--py)}
+  footer{margin-top:44px;color:var(--mu);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>Politique de confidentialité d’<span>Atélio</span></h1>
+<p class="maj">Dernière mise à jour : 25 décembre 2026</p>
+
+<div class="resume">
+  <strong>En bref</strong>
+  <ul>
+    <li>Atélio est un logiciel de suivi des réparations pour les boutiques de réparation de téléphones.</li>
+    <li>Il garde seulement ce qu’il faut pour suivre une réparation : aucune publicité, aucun pistage, aucune revente de données.</li>
+    <li>Les données d’une boutique ne sont visibles que par l’équipe de cette boutique.</li>
+    <li>Vous pouvez à tout moment demander à voir, corriger ou effacer vos données : <a href="mailto:moutanianas@gmail.com">moutanianas@gmail.com</a>.</li>
+  </ul>
+</div>
+
+<h2>1. Qui est responsable de vos données ?</h2>
+<p>L’application Atélio est éditée par <strong>Anas Moutani</strong>, développeur indépendant (contact : <a href="mailto:moutanianas@gmail.com">moutanianas@gmail.com</a>).</p>
+<p>Chaque boutique qui utilise Atélio reste <strong>responsable des fiches de ses propres clients</strong> : c’est elle qui les crée et qui décide de leur usage. Pour ces données, Atélio agit comme sous-traitant : il les garde et les traite seulement pour le compte de la boutique.</p>
+
+<h2>2. Quelles données sont gardées, et pourquoi ?</h2>
+
+<h3>Membres de l’équipe d’une boutique</h3>
+<table>
+  <tr><th>Donnée</th><th>Pourquoi</th></tr>
+  <tr><td>Prénom, poste, identifiant de connexion</td><td>Se connecter, savoir qui a fait quoi sur une fiche, classement de l’équipe</td></tr>
+  <tr><td>Code d’accès</td><td>Connexion. Il est gardé <strong>sous forme chiffrée (haché)</strong> : personne ne peut le relire, pas même nous</td></tr>
+  <tr><td>Essais de connexion ratés</td><td>Bloquer un identifiant après plusieurs erreurs, pour vous protéger (effacé après 6 heures au plus)</td></tr>
+</table>
+
+<h3>Boutique</h3>
+<table>
+  <tr><th>Donnée</th><th>Pourquoi</th></tr>
+  <tr><td>Nom, adresse, téléphone, adresse mail, n° de TVA et SIREN (facultatifs), lien vers les avis Google</td><td>Afficher la boutique sur les mails et la page de suivi des clients, répondre aux clients</td></tr>
+  <tr><td>Clés d’accès aux comptes fournisseurs (LCD Phone, Utopya…)</td><td>Voir les prix des pièces et les mettre dans le panier de la boutique. Ces clés restent sur le serveur et ne sont jamais affichées dans l’application</td></tr>
+</table>
+
+<h3>Clients des boutiques (fiches de réparation)</h3>
+<table>
+  <tr><th>Donnée</th><th>Pourquoi</th></tr>
+  <tr><td>Nom, téléphone, adresse mail (facultative)</td><td>Prévenir le client (devis, réparation prête, retard), l’appeler</td></tr>
+  <tr><td>Modèle, IMEI, panne décrite, pièces, prix, acompte, dates</td><td>Suivre la réparation, la garantie et le service après-vente</td></tr>
+  <tr><td>Code ou schéma de déverrouillage du téléphone (facultatif)</td><td>Tester le téléphone pendant la réparation. Il n’apparaît <strong>jamais</strong> dans les mails, sur l’étiquette ni sur la page de suivi</td></tr>
+  <tr><td>Photos de l’état du téléphone</td><td>Prouver l’état à l’arrivée (rayures, casse, oxydation)</td></tr>
+  <tr><td>Réponse au devis (oui / non)</td><td>Savoir si la réparation peut commencer</td></tr>
+</table>
+
+<h3>Page de suivi « Ma réparation »</h3>
+<p>Le client peut suivre sa réparation en scannant un QR code. Cette page affiche seulement l’étape, la date prévue et le nom de la boutique : <strong>jamais le nom, le téléphone, le mail, le code ou le prix du client</strong>. Elle est protégée par un lien secret propre à chaque fiche.</p>
+<p>Si le client active les notifications, l’adresse technique d’abonnement fournie par son téléphone (Apple, Google ou Mozilla) est gardée avec la fiche, seulement pour lui envoyer les changements d’étape. Il peut les couper à tout moment dans les réglages de son téléphone.</p>
+
+<h2>3. Ce que nous ne faisons pas</h2>
+<ul>
+  <li>Pas de publicité, pas de pistage, pas d’outils de mesure d’audience.</li>
+  <li>Pas de vente ni de location de données, à qui que ce soit.</li>
+  <li>Pas de mélange entre boutiques : une boutique ne voit jamais les clients d’une autre.</li>
+  <li>Aucune commande ni aucun paiement passé chez un fournisseur à votre place : Atélio peut seulement remplir le panier, la boutique valide elle-même.</li>
+</ul>
+
+<h2>4. Où sont gardées les données ?</h2>
+<p>Les fiches, photos et réglages sont gardés sur les services de <strong>Google</strong> (Google Sheets et Google Drive, sur un compte réservé à Atélio). Les mails aux clients partent par Gmail. Google agit comme hébergeur, selon ses propres règles de protection des données.</p>
+<p>Sur votre téléphone ou ordinateur, Atélio garde seulement de quoi rester connecté et vos préférences (apparence, identifiant retenu, comptage d’inventaire en cours). Rien de plus.</p>
+
+<h2>5. Avec qui les données sont-elles partagées ?</h2>
+<table>
+  <tr><th>Service</th><th>Ce qui lui est envoyé</th></tr>
+  <tr><td>Google (hébergement, mails)</td><td>Les données décrites ci-dessus</td></tr>
+  <tr><td>LCD Phone, Utopya et autres fournisseurs choisis par la boutique</td><td>Le modèle du téléphone et la pièce recherchée, jamais les données du client</td></tr>
+  <tr><td>PowerCount (logiciel de caisse DBC, si la boutique l’a relié)</td><td>L’IMEI, pour vérifier une vente ou une garantie</td></tr>
+  <tr><td>Apple, Google, Mozilla (notifications)</td><td>Le changement d’étape de la réparation, sans nom ni coordonnées</td></tr>
+  <tr><td>jsDelivr (téléchargement des outils de lecture de code-barres)</td><td>Rien sur vous : la lecture de l’IMEI par la caméra se fait sur votre appareil</td></tr>
+</table>
+<p>Aucune donnée n’est transmise à d’autres personnes, sauf si la loi l’exige.</p>
+
+<h2>6. Caméra et photos</h2>
+<p>Atélio utilise la caméra seulement quand vous le demandez : pour scanner un IMEI ou une boîte de pièce, ou pour photographier un téléphone. Les images servant au scan sont lues sur l’appareil et ne sont pas gardées. Les photos prises pour une fiche sont gardées avec cette fiche.</p>
+
+<h2>7. Combien de temps ?</h2>
+<ul>
+  <li>Fiches de réparation : tant que la boutique utilise Atélio, pour suivre la garantie et le service après-vente. La boutique peut demander leur effacement à tout moment.</li>
+  <li>Membre de l’équipe retiré par son gérant : son accès est supprimé aussitôt ; son prénom reste dans l’historique des fiches qu’il a traitées.</li>
+  <li>Boutique qui arrête Atélio : ses données sont effacées sur simple demande.</li>
+  <li>Abonnements aux notifications : retirés dès que le téléphone du client les refuse.</li>
+</ul>
+
+<h2>8. Sécurité</h2>
+<ul>
+  <li>Connexion par identifiant personnel et code, codes gardés chiffrés.</li>
+  <li>Blocage automatique après plusieurs erreurs, et mail d’alerte au gérant.</li>
+  <li>Échanges chiffrés (HTTPS).</li>
+  <li>Chaque personne ne voit que ce que son poste permet.</li>
+</ul>
+
+<h2>9. Vos droits</h2>
+<p>Selon le Règlement général sur la protection des données (RGPD), vous pouvez demander à <strong>voir</strong>, <strong>corriger</strong>, <strong>effacer</strong> ou <strong>recevoir une copie</strong> de vos données, et vous opposer à leur utilisation.</p>
+<ul>
+  <li>Vous êtes client d’une boutique : adressez-vous d’abord à cette boutique, ou écrivez-nous et nous transmettrons.</li>
+  <li>Vous êtes membre d’une équipe ou gérant : écrivez à <a href="mailto:moutanianas@gmail.com">moutanianas@gmail.com</a>.</li>
+</ul>
+<p>Nous répondons dans un délai d’un mois. Si vous n’êtes pas satisfait, vous pouvez vous adresser à la CNIL (<a href="https://www.cnil.fr">cnil.fr</a>).</p>
+
+<h2>10. Enfants</h2>
+<p>Atélio est un outil professionnel réservé aux boutiques. Il ne s’adresse pas aux enfants.</p>
+
+<h2>11. Changements</h2>
+<p>Si cette politique change, la date en haut de la page sera mise à jour. En cas de changement important, les gérants des boutiques seront prévenus.</p>
+
+<footer>Atélio · créé par Anas</footer>
+</main>
+</body>
+</html>
