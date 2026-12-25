@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Anas">
+<meta name="theme-color" content="#0b0b0d">
+<title>Atélio Résa · DBC Rosny 2</title>
+<!-- Atélio Résa · créé par Anas · MAQUETTE : rien n'est envoyé -->
+<style>
+:root{--bg:#0b0b0d;--card:#16161a;--card2:#1d1d22;--ln:#2a2a31;--tx:#f1f1f4;--mu:#9b9ba8;--py:#ffd60a;--ok:#34c759}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 110px}
+header{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--py);display:grid;place-items:center;color:#111;font-weight:800;font-size:17px}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.2px}
+.brand small{font-weight:600;color:var(--mu);font-size:12px;margin-left:4px}
+.shop{margin-left:auto;font-size:12.5px;color:var(--mu);text-align:right}
+.bar{height:5px;border-radius:9px;background:var(--card2);overflow:hidden;margin:6px 0 20px}
+.bar i{display:block;height:100%;background:var(--py);width:0;transition:width .35s}
+h1{font-size:25px;line-height:1.2;margin:0 0 6px;letter-spacing:-.3px}
+.sub{color:var(--mu);margin:0 0 18px}
+.step{display:none;animation:in .3s ease}
+.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+input[type=text],input[type=tel],input[type=email],input[type=search],textarea{width:100%;background:var(--card);border:1px solid var(--ln);color:var(--tx);border-radius:14px;padding:14px 15px;font:inherit;outline:none}
+input:focus,textarea:focus{border-color:var(--py)}
+textarea{min-height:90px;resize:vertical}
+label.f{display:block;margin:0 0 12px}
+label.f span{display:block;font-size:13.5px;color:var(--mu);margin:0 0 6px}
+.list{display:grid;gap:8px;margin-top:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--ln);color:var(--tx);border-radius:16px;padding:14px 15px;font:inherit;cursor:pointer}
+.opt:active{transform:scale(.985)}
+.opt .ic{font-size:22px;width:30px;text-align:center}
+.opt b{display:block;font-weight:650}
+.opt small{color:var(--mu);font-size:13px}
+.opt.sel{border-color:var(--py);background:color-mix(in srgb,var(--py) 10%,var(--card))}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.yn .opt{justify-content:center;font-weight:700;font-size:17px;padding:18px}
+.q{font-size:21px;font-weight:750;margin:6px 0 4px;letter-spacing:-.2px}
+.qh{color:var(--mu);font-size:14px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:6px 10px;border-radius:999px;background:color-mix(in srgb,var(--py) 14%,transparent);border:1px solid color-mix(in srgb,var(--py) 35%,transparent)}
+.res{background:linear-gradient(160deg,color-mix(in srgb,var(--py) 16%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--py) 40%,transparent);border-radius:20px;padding:18px}
+.res .k{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--mu);font-weight:700}
+.res .v{font-size:22px;font-weight:800;margin:4px 0 8px}
+.res p{margin:6px 0 0;color:var(--mu);font-size:14px}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--card2);margin:4px 4px 0 0}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 auto;min-width:64px;text-align:center;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:9px 8px;cursor:pointer;color:var(--tx);font:inherit}
+.day b{display:block;font-size:19px}
+.day small{color:var(--mu);font-size:12px}
+.day.sel{background:var(--py);color:#111;border-color:transparent}.day.sel small{color:#333}
+.day[disabled]{opacity:.35;cursor:default}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:11px 0;text-align:center;font-weight:650;cursor:pointer;color:var(--tx);font:inherit}
+.slot.sel{background:var(--py);color:#111;border-color:transparent}
+.slot[disabled]{opacity:.3;text-decoration:line-through;cursor:default}
+.foot{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.foot .in{max-width:520px;margin:0 auto;display:flex;gap:10px}
+.btn{flex:1;border:0;border-radius:16px;padding:16px;font:inherit;font-weight:750;font-size:17px;background:var(--py);color:#111;cursor:pointer}
+.btn[disabled]{opacity:.35}
+.btn.ghost{flex:0 0 auto;background:var(--card2);color:var(--tx);padding:16px 18px}
+.recap{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:4px 16px;margin-top:6px}
+.recap div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.recap div:last-child{border:0}
+.recap span{color:var(--mu)}
+.recap b{text-align:right}
+.done{text-align:center;padding-top:30px}
+.done .big{font-size:64px}
+.note{font-size:13px;color:var(--mu);margin-top:14px;text-align:center}
+.demo{font-size:12px;text-align:center;color:#111;background:var(--py);border-radius:10px;padding:6px;margin-bottom:12px;font-weight:700}
+.credit{text-align:center;color:var(--mu);font-size:12px;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="demo">MAQUETTE · rien n’est envoyé</div>
+  <header>
+    <div class="logo">a</div>
+    <div class="brand">Atélio Résa<small>by Anas</small></div>
+    <div class="shop">DBC Rosny 2<br>Rosny-sous-Bois</div>
+  </header>
+  <div class="bar"><i id="bar"></i></div>
+
+  <!-- 1. Modèle -->
+  <section class="step on" data-s="1">
+    <h1>Quel est votre téléphone ?</h1>
+    <p class="sub">On fait un premier diagnostic avant votre venue : vous savez quoi réparer et combien ça coûte.</p>
+    <input id="msearch" type="search" placeholder="🔍 Ex. : iPhone 13, Galaxy A55…" autocomplete="off">
+    <div class="list" id="mlist"></div>
+  </section>
+
+  <!-- 2. Questions -->
+  <section class="step" data-s="2">
+    <p class="qh" id="qcount"></p>
+    <div class="q" id="qtxt"></div>
+    <p class="qh" id="qhelp"></p>
+    <div id="qans"></div>
+  </section>
+
+  <!-- 3. Résultat -->
+  <section class="step" data-s="3">
+    <h1>Premier diagnostic</h1>
+    <p class="sub">D’après vos réponses. La boutique le vérifie et vous confirme le prix.</p>
+    <div class="res">
+      <div class="k">Panne probable</div>
+      <div class="v" id="rpanne"></div>
+      <div id="rpills"></div>
+      <p id="rtxt"></p>
+    </div>
+    <label class="f" style="margin-top:16px"><span>Vous voulez ajouter un détail ? (facultatif)</span><textarea id="detail" placeholder="Ex. : il s’éteint surtout quand il fait froid"></textarea></label>
+  </section>
+
+  <!-- 4. Créneau -->
+  <section class="step" data-s="4">
+    <h1>Quand passez-vous ?</h1>
+    <p class="sub">Choisissez un créneau. Le diagnostic en boutique prend environ 15 minutes.</p>
+    <div class="days" id="days"></div>
+    <div class="slots" id="slots"></div>
+  </section>
+
+  <!-- 5. Coordonnées -->
+  <section class="step" data-s="5">
+    <h1>Vos coordonnées</h1>
+    <p class="sub">Pour vous confirmer le rendez-vous et le prix.</p>
+    <label class="f"><span>Nom et prénom</span><input id="nom" type="text" autocomplete="name"></label>
+    <label class="f"><span>Téléphone</span><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 …"></label>
+    <label class="f"><span>Mail (facultatif)</span><input id="mail" type="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="vous@exemple.fr">
+      <div class="chips" id="chips"></div></label>
+    <div class="recap" id="recap"></div>
+  </section>
+
+  <!-- 6. Fini -->
+  <section class="step" data-s="6">
+    <div class="done">
+      <div class="big">✅</div>
+      <h1>Demande envoyée !</h1>
+      <p class="sub" id="fin"></p>
+      <div class="recap" id="recap2" style="text-align:left"></div>
+      <p class="note">Vous recevrez un message dès que la boutique a confirmé le diagnostic et le prix.</p>
+    </div>
+  </section>
+  <div class="credit">Atélio Résa · créé par Anas</div>
+</div>
+
+<div class="foot"><div class="in">
+  <button class="btn ghost" id="back" hidden>‹</button>
+  <button class="btn" id="next" disabled>Continuer</button>
+</div></div>
+
+<script>
+// ---------- Réglages de la boutique (maquette) ----------
+const SHOP={nom:'DBC Rosny 2',pas:30,parCreneau:2,fermeLe:[],h:{0:['10:00','20:00'],1:['10:00','20:30'],2:['10:00','20:30'],3:['10:00','20:30'],4:['10:00','20:30'],5:['10:00','20:30'],6:['10:00','20:30']}}; // 0 = dimanche (horaires d’Anas, 25/12/2026)
+const MODELES=['iPhone 16 Pro Max','iPhone 16 Pro','iPhone 16','iPhone 15 Pro Max','iPhone 15 Pro','iPhone 15','iPhone 14 Pro Max','iPhone 14 Pro','iPhone 14','iPhone 13 Pro Max','iPhone 13 Pro','iPhone 13','iPhone 13 mini','iPhone 12 Pro Max','iPhone 12 Pro','iPhone 12','iPhone 11 Pro Max','iPhone 11 Pro','iPhone 11','iPhone XR','iPhone XS','iPhone SE (2022)','iPhone SE (2020)','Galaxy S24 Ultra','Galaxy S24','Galaxy S23','Galaxy A55','Galaxy A54','Galaxy A35','Galaxy A15','Redmi Note 13','Redmi Note 12','Pixel 8','Pixel 7','iPad (10e génération)','Autre appareil'];
+// Questions guidées : chaque réponse « oui » ajoute des points à une panne
+const QS=[
+ {t:'Le téléphone s’allume-t-il ?',h:'Même si l’écran reste noir, entendez-vous un son ou une vibration ?',oui:{},non:{allumage:3,batterie:1}},
+ {t:'L’écran est-il cassé ou fissuré ?',h:'Vitre fêlée, taches, lignes de couleur…',oui:{ecran:4},non:{}},
+ {t:'Le tactile répond-il bien ?',h:'Quand vous touchez l’écran, tout réagit normalement ?',oui:{},non:{ecran:3}},
+ {t:'S’éteint-il tout seul ou se vide-t-il vite ?',h:'Par exemple il s’éteint à 20 %, ou redémarre seul.',oui:{batterie:4},non:{}},
+ {t:'Charge-t-il normalement ?',h:'Avec un câble qui marche sur un autre téléphone.',oui:{},non:{connecteur:4,batterie:1}},
+ {t:'Est-il tombé dans l’eau ou a-t-il pris l’humidité ?',h:'Même un peu : pluie, évier, piscine…',oui:{oxydation:5},non:{}},
+ {t:'Avez-vous un souci de son ou de micro ?',h:'On ne vous entend pas, haut-parleur faible…',oui:{son:4},non:{}},
+ {t:'Un souci d’appareil photo ?',h:'Photo floue, noire, ou l’appli se ferme.',oui:{camera:4},non:{}}
+];
+const PANNES={
+ ecran:{n:'Écran à remplacer',p:'Écran',txt:'Vitre ou dalle abîmée. Le prix dépend de la qualité choisie (Éco, Performance, Origine).'},
+ batterie:{n:'Batterie usée',p:'Batterie',txt:'Une batterie fatiguée fait s’éteindre le téléphone ou le vide vite. La boutique vérifie sa santé en quelques minutes.'},
+ connecteur:{n:'Connecteur de charge',p:'Connecteur',txt:'Souvent de la poussière ou une prise abîmée. Parfois un simple nettoyage suffit.'},
+ allumage:{n:'Ne s’allume plus',p:'Diagnostic complet',txt:'Plusieurs causes possibles (batterie, écran, carte mère). Un diagnostic en boutique est nécessaire.'},
+ oxydation:{n:'Téléphone oxydé',p:'Nettoyage + diagnostic',txt:'Après un contact avec l’eau, plus vite on l’ouvre, mieux c’est. Ne le chargez pas en attendant.'},
+ son:{n:'Haut-parleur ou micro',p:'Son',txt:'Souvent un haut-parleur ou une grille encrassée.'},
+ camera:{n:'Appareil photo',p:'Caméra',txt:'Lentille cassée ou module à remplacer.'},
+ rien:{n:'À vérifier en boutique',p:'Diagnostic',txt:'Vos réponses ne montrent pas de panne évidente : la boutique fait un diagnostic rapide sur place.'}
+};
+const DOMS=['gmail.com','hotmail.fr','hotmail.com','outlook.fr','icloud.com','yahoo.fr','orange.fr'];
+
+const S={step:1,model:'',qi:0,rep:[],day:null,slot:null};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function go(n){S.step=n;document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
+  $('bar').style.width=(Math.min(n,6)-1)/5*100+'%';$('back').hidden=n===1||n===6;
+  $('next').textContent=n===5?'Envoyer ma demande':n===6?'Terminé':'Continuer';
+  $('next').parentElement.parentElement.hidden=n===2||n===6;
+  if(n===2)showQ();if(n===3)showRes();if(n===4)showDays();if(n===5)showRecap();
+  check();window.scrollTo({top:0,behavior:'smooth'})}
+function check(){const ok={1:!!S.model,3:true,4:!!S.slot,5:$('nom').value.trim().length>1&&$('tel').value.replace(/\D/g,'').length>=10}[S.step];$('next').disabled=!ok}
+
+// 1. Modèles
+function showModels(q){q=(q||'').toLowerCase().replace(/\s+/g,'');
+  const l=MODELES.filter(m=>!q||m.toLowerCase().replace(/\s+/g,'').includes(q)||m==='Autre appareil').slice(0,12);
+  $('mlist').innerHTML=l.map(m=>`<button class="opt${m===S.model?' sel':''}" data-m="${esc(m)}"><span class="ic">${m.startsWith('iPad')?'📲':m==='Autre appareil'?'➕':'📱'}</span><span><b>${esc(m)}</b></span></button>`).join('')}
+$('msearch').addEventListener('input',e=>showModels(e.target.value));
+$('mlist').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.model=b.dataset.m;showModels($('msearch').value);check();setTimeout(()=>{S.qi=0;S.rep=[];go(2)},180)});
+
+// 2. Questions
+function showQ(){const q=QS[S.qi];$('qcount').textContent=`${S.model} · question ${S.qi+1} sur ${QS.length}`;$('qtxt').textContent=q.t;$('qhelp').textContent=q.h;
+  $('bar').style.width=(1+S.qi/QS.length)/5*100+'%';
+  $('qans').innerHTML=`<div class="yn"><button class="opt" data-a="oui">Oui</button><button class="opt" data-a="non">Non</button></div><div class="list"><button class="opt" data-a="nsp"><span class="ic">🤷</span><span><b>Je ne sais pas</b></span></button>${S.qi?'<button class="opt" data-a="prev"><span class="ic">‹</span><span><b>Question précédente</b></span></button>':''}</div>`}
+$('qans').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='prev'){S.rep.pop();S.qi--;return showQ()}
+  S.rep[S.qi]=a;
+  if(S.qi===0&&a==='non'){S.rep.length=1;return go(3)} // ne s'allume pas : pas besoin du reste
+  if(++S.qi<QS.length)showQ();else go(3)});
+
+// 3. Résultat
+function score(){const sc={};S.rep.forEach((a,i)=>{const pts=a==='oui'?QS[i].oui:a==='non'?QS[i].non:{};for(const k in pts)sc[k]=(sc[k]||0)+pts[k]});
+  return Object.entries(sc).sort((a,b)=>b[1]-a[1])}
+function showRes(){const s=score();const top=s.length?s[0][0]:'rien';const P=PANNES[top];
+  $('rpanne').textContent=P.n;$('rtxt').textContent=P.txt;
+  const autres=s.slice(1,3).filter(x=>x[1]>=3).map(x=>PANNES[x[0]].n);
+  $('rpills').innerHTML=`<span class="pill">📱 ${esc(S.model)}</span><span class="pill">🔧 ${esc(P.p)}</span>`+autres.map(a=>`<span class="pill">+ ${esc(a)}</span>`).join('');
+  S.panne=P.n;S.autres=autres}
+
+// 4. Créneaux
+const JOURS=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
+function hm(s){const[a,b]=s.split(':');return +a*60+ +b}
+function showDays(){const d0=new Date();d0.setHours(0,0,0,0);let h='';
+  for(let i=0;i<10;i++){const d=new Date(d0);d.setDate(d.getDate()+i);const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const off=SHOP.fermeLe.includes(d.getDay());
+    if(S.day===null&&!off&&slotsOf(d).some(x=>!x.full))S.day=k;
+    h+=`<button class="day${S.day===k?' sel':''}" data-d="${k}"${off?' disabled':''}><small>${i===0?'auj.':i===1?'demain':JOURS[d.getDay()]}</small><b>${d.getDate()}</b><small>${off?'fermé':d.toLocaleDateString('fr-FR',{month:'short'})}</small></button>`}
+  $('days').innerHTML=h;showSlots()}
+function slotsOf(d){const now=new Date();const out=[];
+  const H=SHOP.h[d.getDay()];for(let m=hm(H[0]);m+SHOP.pas<=hm(H[1]);m+=SHOP.pas){const t=new Date(d);t.setHours(0,m,0,0);
+    const fake=(d.getDate()*7+m)%5===0; // maquette : quelques créneaux déjà pris
+    out.push({lab:String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),full:t<new Date(now.getTime()+30*60000)||fake})}
+  return out}
+function showSlots(){if(!S.day){$('slots').innerHTML='';return}const d=new Date(S.day+'T00:00:00');
+  $('slots').innerHTML=slotsOf(d).map(s=>`<button class="slot${S.slot===S.day+' '+s.lab?' sel':''}" data-t="${s.lab}"${s.full?' disabled':''}>${s.lab}</button>`).join('')}
+$('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;S.day=b.dataset.d;S.slot=null;showDays();check()});
+$('slots').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||b.disabled)return;S.slot=S.day+' '+b.dataset.t;showSlots();check()});
+
+// 5. Coordonnées
+$('chips').innerHTML=DOMS.map(d=>`<button type="button" data-dom="${d}">@${d}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-dom]');if(!b)return;e.preventDefault();const n=$('mail').value.trim().split('@')[0];$('mail').value=n+'@'+b.dataset.dom;if(!n)$('mail').focus()});
+['nom','tel'].forEach(id=>$(id).addEventListener('input',check));
+function quand(){if(!S.slot)return'';const[d,t]=S.slot.split(' ');return new Date(d+'T00:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' à '+t.replace(':','h')}
+function recapHtml(){return `<div><span>Téléphone</span><b>${esc(S.model)}</b></div><div><span>Panne probable</span><b>${esc(S.panne||'')}</b></div><div><span>Rendez-vous</span><b>${esc(quand())}</b></div><div><span>Boutique</span><b>${esc(SHOP.nom)}</b></div>`}
+function showRecap(){$('recap').innerHTML=recapHtml()}
+
+// Boutons bas
+$('next').addEventListener('click',()=>{if($('next').disabled)return;
+  if(S.step===1)return go(2);if(S.step===3)return go(4);if(S.step===4)return go(5);
+  if(S.step===5){saveResa();$('fin').textContent=`Merci ${$('nom').value.trim().split(' ')[0]} ! ${SHOP.nom} va vérifier votre diagnostic.`;$('recap2').innerHTML=recapHtml();return go(6)}});
+$('back').addEventListener('click',()=>{if(S.step===3){S.qi=Math.max(0,S.rep.length-1);S.rep.pop();return go(2)}go(Math.max(1,S.step-1))});
+
+// Maquette : la demande est gardée dans ce navigateur (même adresse qu’Atélio), la vue « boutique » d’Atélio Résa la voit
+const RK='pr-resa-demo';
+function saveResa(){let L=[];try{L=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}
+  const rep=S.rep.map((a,i)=>({q:QS[i].t,a:a==='oui'?'Oui':a==='non'?'Non':'Je ne sais pas'}));
+  S.id='R'+Date.now().toString(36);
+  L.unshift({id:S.id,at:Date.now(),model:S.model,panne:S.panne,autres:S.autres||[],detail:$('detail').value.trim(),rep,slot:S.slot,quand:quand(),nom:$('nom').value.trim(),tel:$('tel').value.trim(),mail:$('mail').value.trim(),st:'new'});
+  try{localStorage.setItem(RK,JSON.stringify(L.slice(0,30)))}catch(e){}watchResa()}
+function watchResa(){const draw=()=>{let L=[];try{L=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}const x=L.find(y=>y.id===S.id);if(!x)return;
+  const n=document.querySelector('#v-done .note')||document.querySelector('[data-s="6"] .note');
+  if(x.st==='ok'){n.innerHTML='<b style="color:var(--ok)">✓ Confirmé par la boutique</b><br>'+esc(x.diag||x.panne)+(x.prix?' · <b>'+esc(x.prix)+' €</b>':'')+'<br>Rendez-vous '+esc(x.quand)+(x.msg?'<br>« '+esc(x.msg)+' »':'')}
+  else if(x.st==='no'){n.innerHTML='<b style="color:#ff6b6b">La boutique ne peut pas vous recevoir sur ce créneau</b>'+(x.msg?'<br>« '+esc(x.msg)+' »':'')}};
+  draw();addEventListener('storage',draw);setInterval(draw,3000)}
+showModels('');go(1);
+</script>
+</body>
+</html>
