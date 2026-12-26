@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261226024525"</script>
+<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261226030626"</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2264%22%20fill%3D%22%230b0b0d%22%2F%3E%3Cg%20transform%3D%22translate(28%2028)%20scale(.78)%22%20fill%3D%22%23ffd60a%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M118%2044%20A84%2084%200%201%200%20174%20190%20L174%20212%20L222%20212%20L222%2044%20L174%2044%20L174%2066%20A84%2084%200%200%200%20118%2044%20Z%20M118%2086%20A42%2042%200%201%201%20118%20170%20A42%2042%200%201%201%20118%2086%20Z%22%2F%3E%3Crect%20x%3D%2291%22%20y%3D%22119%22%20width%3D%2254%22%20height%3D%2218%22%20rx%3D%229%22%20transform%3D%22rotate(-45%20118%20128)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <script>try{(function(){var s=localStorage.getItem('pr-theme2')||'light',B={"neon":"dark","minuit":"dark","graphite":"dark","noel":"dark","papier":"light","ocean":"dark","rubis":"dark","soleil":"dark","sakura":"light","menthe":"light","anas":"dark"},h=document.documentElement;h.dataset.theme=B[s]||s;if(B[s])h.dataset.skin=s})()}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
@@ -125,7 +125,7 @@ html[data-theme=light] .fml-plus{background:color-mix(in srgb,#4d9fff 8%,#fff);b
 </style>
 </head>
 <body>
-<div id="boot" aria-live="polite"><svg class="bnom" viewBox="-10 -24 850 246" role="img" aria-label="Atélio"><g class="bmv"><g fill="#ffd60a"><circle class="brg" cx="86" cy="128" r="63" pathLength="100" fill="none" stroke="#ffd60a" stroke-width="42" transform="matrix(1 0 0 -1 0 256)"/><rect class="bst" x="142" y="44" width="48" height="168"/><rect class="bvis" x="59" y="119" width="54" height="18" rx="9"/></g><g class="blt" fill="#fff"><path d="M236 8 H284 V44 H310 V84 H284 V212 H236 V84 H210 V44 H236 Z"/><g><path d="M462.2 196.8 A84 84 0 1 1 493.9 154 L453.9 141 A42 42 0 1 0 438.1 162.4 Z"/><rect x="368" y="104" width="90" height="36"/><path d="M428 -8 H462 L430 30 H402 Z"/></g><rect x="518" y="0" width="48" height="212"/><g><rect x="594" y="44" width="48" height="168"/><circle cx="618" cy="8" r="22"/></g><path fill-rule="evenodd" d="M746 44 A84 84 0 1 1 746 212 A84 84 0 1 1 746 44 Z M746 86 A42 42 0 1 0 746 170 A42 42 0 1 0 746 86 Z"/></g></g></svg><p><span class="bcx">Connexion…</span><span class="sig">by Anas</span></p></div>
+<div id="boot" aria-live="polite"><svg class="bnom" viewBox="-10 -24 850 246" role="img" aria-label="Atélio"><g class="bmv"><g class="ba" fill="#ffd60a"><circle class="brg" cx="86" cy="128" r="63" pathLength="100" fill="none" stroke="#ffd60a" stroke-width="42" transform="rotate(-74 86 128)"/><rect class="bst" x="142" y="44" width="48" height="168"/><g class="bf1"><rect class="bvis" x="59" y="119" width="54" height="18" rx="9"/></g></g><g class="blt" fill="#fff"><path d="M236 8 H284 V44 H310 V84 H284 V212 H236 V84 H210 V44 H236 Z"/><g><path d="M462.2 196.8 A84 84 0 1 1 493.9 154 L453.9 141 A42 42 0 1 0 438.1 162.4 Z"/><rect x="368" y="104" width="90" height="36"/><path class="bac" d="M428 -8 H462 L430 30 H402 Z"/></g><rect x="518" y="0" width="48" height="212"/><g><rect x="594" y="44" width="48" height="168"/><circle cx="618" cy="8" r="22"/></g><path fill-rule="evenodd" d="M746 44 A84 84 0 1 1 746 212 A84 84 0 1 1 746 44 Z M746 86 A42 42 0 1 0 746 170 A42 42 0 1 0 746 86 Z"/></g></g><g class="b2x"><g class="b2y"><rect class="b2r" x="-27" y="-9" width="54" height="18" rx="9"/></g></g></svg><p><span class="bcx">Connexion…</span><span class="sig">by Anas</span></p></div>
 <div id="login" class="login"><div class="lcard">
 <div class="lhead"><div class="lmark" aria-hidden="true"><svg viewBox="0 0 256 256"><path fill="#ffd60a" fill-rule="evenodd" d="M118 44 A84 84 0 1 0 174 190 L174 212 L222 212 L222 44 L174 44 L174 66 A84 84 0 0 0 118 44 Z M118 86 A42 42 0 1 1 118 170 A42 42 0 1 1 118 86 Z"/><g class="vis"><rect fill="#ffd60a" x="91" y="119" width="54" height="18" rx="9" transform="rotate(-45 118 128)"/></g></svg></div><h1>Atélio<span class="sig">by Anas</span></h1><p>Suivi des réparations</p></div>
 <form id="flog" class="lbox" method="post" action="#" autocomplete="on">
@@ -252,6 +252,7 @@ main{padding:24px max(3vw,16px) 100px}
 a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;background:var(--ok);color:#06210f;text-decoration:none;font-weight:600;font-size:13px}
 .newc{position:fixed;left:max(3vw,16px);right:max(3vw,16px);bottom:14px;z-index:4;font-size:16px}
 </style>
+<button type="button" id="sback" class="sback" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.500-6.500 6.500 6.500 6.500"/></svg>Retour</button>
 <main id="v-board">
   <button type="button" id="mailwarn" class="mailwarn" hidden>✉️ Ajoutez le mail de votre boutique : sans lui, les réponses de vos clients arrivent chez DBC Rosny 2. <b>Ajouter</b></button>
   <div class="toprow"><div class="srch"><input id="q" type="search" autocomplete="off" placeholder="Rechercher : nom, téléphone, IMEI ou n° de fiche" aria-label="Rechercher une fiche"><button type="button" class="qscan" data-scan="q" aria-label="Scanner l’IMEI du téléphone" title="Scanner l’IMEI">📷</button><div id="qres" hidden></div></div>
@@ -1196,7 +1197,7 @@ function render(){try{mailWarn()}catch(e){}try{if($("home")&&!$("home").hidden)h
   $('t-board').setAttribute('aria-pressed',S.view==='board');$('t-parts').setAttribute('aria-pressed',S.view==='parts');$('t-set').setAttribute('aria-pressed',S.view==='set');$('t-gear').setAttribute('aria-pressed',S.view==='set'||S.view==='stats'||S.view==='pstock'||(S.view==='stock'&&(STK.tab==='set'||STK.tab==='stats')));$('v-set').style.display=S.view==='set'?'block':'none';$('v-stats').style.display=S.view==='stats'?'block':'none';$('v-pstock').style.display=S.view==='pstock'?'block':'none';document.body.classList.toggle('v-pstock',S.view==='pstock');if(S.view==='pstock'){$('b-new').style.display='none';pstInit()}document.body.classList.toggle('v-stats',S.view==='stats');if(S.view==='stats'){$('b-new').style.display='none';stsDraw()}$('t-set').style.display=S.me==='all'?'':'none';$('t-gear').style.display=S.me==='all'?'':'none';
   if(S.view==='micro'&&(!microOk()||S.me===BUYER))S.view='board';const b2b=microOk()&&(DEMO||SHOPID==='rosny');$('t-micro').hidden=!microOk()||S.me===BUYER;$('t-micro').firstChild.nodeValue=b2b?(matchMedia('(max-width:700px)').matches?'Rosny B2B':'Rosny B2B'):'Prestataire';$('t-b2b').hidden=true;/* v52 (choix d’Anas) : Rosny B2B est un onglet à côté de Pièces */$('t-b2b').setAttribute('aria-pressed',S.view==='micro');$('t-micro').setAttribute('aria-pressed',S.view==='micro');$('v-micro').style.display=S.view==='micro'?'block':'none';if(S.view==='micro')$('b-new').style.display='none';
   if(S.view!=='stock')partsHome();$('v-board').style.display=S.view==='board'?'block':'none';$('v-parts').style.display=S.view==='parts'?'block':'none';$('v-stock').style.display=S.view==='stock'?'block':'none';{const st=S.view==='stock',h=$('apph');document.body.classList.toggle('app-stock',st);if(h&&h.firstChild&&h.firstChild.nodeType===3)h.firstChild.nodeValue=st?'Atélio Repa Stock':'Atélio Repa Client';try{document.title='Atélio'+(typeof SHOP!=='undefined'&&SHOP?' · '+SHOP:'')}catch(e){}}if(S.view==='stock')stInit();if(S.view==='stock')$('b-new').style.display='none';document.querySelectorAll('#appmenu .appit[data-app="repa"],#appmenu .appit[data-app="stock"]').forEach(x=>{const on=x.dataset.app===(S.view==='stock'?'stock':'repa');x.classList.toggle('on',on);x.querySelector('.appst').textContent=on?'✓':''});
-  renderFirst();renderTeam();renderRank();renderBoard();renderParts();renderMicro();
+  sideBar();renderFirst();renderTeam();renderRank();renderBoard();renderParts();renderMicro();
 }
 
 let cur=null;
@@ -1648,7 +1649,11 @@ function anasSkin(on){document.body.classList.toggle('is-anas',!!on);if(!on&&cur
 function curTheme(){const h=document.documentElement;return h.dataset.skin||h.dataset.theme||'light'}
 function setTheme(t){try{localStorage.setItem('pr-theme2',t)}catch(e){}const h=document.documentElement;h.dataset.theme=SKINS[t]||t;if(SKINS[t])h.dataset.skin=t;else delete h.dataset.skin;document.querySelectorAll('.thm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.theme===t))}
 setTheme(curTheme());
-const refresh=()=>{save();render();if($('dlg').open&&cur)openCard(cur.id)};window.PR_view=(v)=>{const to=v==='stock';if(to===(S.view==='stock'))return;appFx(to?'stock':'repa',()=>{S.view=v;refresh();scrollTo(0,0)})};
+const refresh=()=>{save();render();if($('dlg').open&&cur)openCard(cur.id)};/* v154 (Anas : « je pouvais plus quitter les paramètres ») : Réglages, Stats et Stock de pièces ont un bouton Retour, et ouvrir une appli ne ramène plus dedans */
+const SIDE=['set','stats','pstock'];let sideFrom='board';const sideOn=()=>S.view==='stock'?STK.tab==='set'||STK.tab==='stats':SIDE.includes(S.view);
+function sideBar(){const b=$('sback');if(b)b.hidden=!sideOn();document.body.classList.toggle('v-side',sideOn())}
+function sideOut(){if(S.view==='stock'){stTab(STK.tab==='set'||STK.tab==='stats'?(['pcs','cmd','inv'].includes(sideFrom)?sideFrom:'tel'):STK.tab)}else if(SIDE.includes(S.view)){S.view=['parts','micro'].includes(sideFrom)?sideFrom:'board';refresh()}sideBar();scrollTo(0,0)}
+window.PR_view=(v)=>{const to=v==='stock';if(to===(S.view==='stock')){if(sideOn()){sideFrom='';sideOut()}return}if(to&&(STK.tab==='set'||STK.tab==='stats'))stTab('tel');appFx(to?'stock':'repa',()=>{S.view=v;refresh();scrollTo(0,0)})};
 /* v72 (idée d’Anas) : Atélio Repa Stock est une autre application ; on y passe avec une petite animation */
 /* v95 (Anas) : page d'accueil Atélio, avant Atélio Repa Client et Atélio Repa Stock. S'affiche à chaque ouverture de l'appli (pas après un simple rechargement
    automatique dans le même onglet : sessionStorage « pr-home »). Retour : menu de la petite flèche → 🏠 Accueil. */
@@ -1725,7 +1730,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('hm-gm')&&!$('hm-
 /* v149 : état lisible par les scripts de fin de page (mise à jour, retour à l’Accueil), qui ne voient pas ces variables */
 window.PR_busy=()=>!!(pendSave.size||SP.add||SP.busy||STK.busy||STK.photo||STK.code);window.PR_in=()=>!!(TOKEN||DEMO);
 window.resaOk=()=>!!(DEMO||SUP||ME_POSTE==='gerant');
-function homeGo(id){if(id==='resa'){appFx('resa',()=>{if($('home').hidden)homeShow();hAdm('resa')});return}if(id==='test'){if(isMob())return;window.open('http://localhost:8790/','atelio-test');return}if($('hm-adm')&&!$('hm-adm').hidden)hAdmClose();try{sessionStorage.setItem('pr-home','1')}catch(e){}const go=()=>{$('home').hidden=true;document.body.classList.remove('at-home');S.view=id==='stock'?'stock':(S.view==='stock'||S.view==='home'?'board':S.view);refresh();scrollTo(0,0)};appFx(id==='stock'?'stock':'repa',go)}
+function homeGo(id){if(id==='resa'){appFx('resa',()=>{if($('home').hidden)homeShow();hAdm('resa')});return}if(id==='test'){if(isMob())return;window.open('http://localhost:8790/','atelio-test');return}if($('hm-adm')&&!$('hm-adm').hidden)hAdmClose();try{sessionStorage.setItem('pr-home','1')}catch(e){}const go=()=>{$('home').hidden=true;document.body.classList.remove('at-home');{const nst=id==='stock';if(nst&&STK&&(STK.tab==='set'||STK.tab==='stats'))stTab('tel');S.view=nst?'stock':(S.view==='stock'||S.view==='home'||SIDE.includes(S.view)?'board':S.view)}refresh();scrollTo(0,0)};appFx(id==='stock'?'stock':'repa',go)}
 /* v110 : lien ?app=home|repa|stock (menu d’Atélio Test) : ouvre directement le bon écran */
 const PR_APPWANT=(()=>{try{const u=new URL(location.href),w=u.searchParams.get('app');if(w){u.searchParams.delete('app');history.replaceState(null,'',u.pathname+u.search+u.hash)}return /^(home|repa|stock|resa)$/.test(w||'')?w:''}catch(e){return ''}})();let PR_APPDONE=false;
 function homeFirst(){if(!$('home')){document.addEventListener('DOMContentLoaded',homeFirst,{once:true});return}/* l’Accueil est plus bas dans la page : on attend qu’il soit chargé */if(PR_APPWANT&&!PR_APPDONE){PR_APPDONE=true;if(PR_APPWANT==='home')return homeShow();return void setTimeout(()=>{if(PR_APPWANT==='resa')homeShow();homeGo(PR_APPWANT)},60)}/* v149 (Anas) : on arrive toujours sur l’Accueil ; seule exception, le bouton « Mettre à jour » touché en plein travail (pr-stay, une fois) */let stay=null;try{stay=sessionStorage.getItem('pr-stay');sessionStorage.removeItem('pr-stay')}catch(e){}if(!stay)homeShow()}
@@ -1914,7 +1919,7 @@ function save(){
 let STS='month',stsDemo=0;
 function gmToggle(open){const m=$('gmenu'),b=$('t-gear');if(!m||!b)return;const o=open==null?m.hidden:open;if(o){const r=b.getBoundingClientRect();m.style.top=Math.round(r.bottom+8)+'px';m.style.right=Math.max(8,Math.round(innerWidth-r.right))+'px';m.style.left='auto';
   m.querySelectorAll('[data-gm]').forEach(x=>{const on=S.view==='stock'?x.dataset.gm===STK.tab:x.dataset.gm===S.view;x.classList.toggle('on',on)})}m.hidden=!o;b.setAttribute('aria-expanded',String(o))}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-gm]');if(g&&S.view==='stock'){gmToggle(false);stTab(g.dataset.gm==='stats'?'stats':'set');scrollTo(0,0);return}if(g){gmToggle(false);if(ROLE==='Gérant'||DEMO)S.me='all';S.view=g.dataset.gm;refresh();scrollTo(0,0);return}
+document.addEventListener('click',e=>{if(e.target.closest('#sback')){sideOut();return}const g=e.target.closest('[data-gm]');if(g&&!sideOn())sideFrom=S.view==='stock'?STK.tab:S.view;if(g&&S.view==='stock'){gmToggle(false);stTab(g.dataset.gm==='stats'?'stats':'set');scrollTo(0,0);return}if(g){gmToggle(false);if(ROLE==='Gérant'||DEMO)S.me='all';S.view=g.dataset.gm;refresh();scrollTo(0,0);return}
   const m=$('gmenu');if(m&&!m.hidden&&!e.target.closest('#gmenu')&&!e.target.closest('#t-gear'))gmToggle(false);
   const p=e.target.closest('[data-sts]');if(p){STS=p.dataset.sts;stsDraw()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('gmenu')&&!$('gmenu').hidden)gmToggle(false)});
@@ -2203,7 +2208,7 @@ const spApi=async(fn,...a)=>{if(!DEMO)return call(fn,TOKEN,...a);const D=spDemo(
   if(fn==='invoiceRead')return {four:'Utopya',texte:'',lignes:[{ref:'UT-4471',nom:'Vitre arrière iPhone 12 Noir',qte:5,prix:8.5},{ref:'UT-5102',nom:'Ecran iPad 9 Vitre tactile',qte:2,prix:11.9},{ref:'',nom:'Nappe Face ID iPhone X',qte:1,prix:9}]};
   if(fn==='lcdCode')return stDemoCode(a[0])};
 function partsHome(){const pi=$('parts-in'),vp=$('v-parts');if(pi&&vp&&pi.parentNode!==vp)vp.appendChild(pi)}
-function stTab(t){{const n=$('st-pcs'),iv=$('st-inv');if(n&&iv&&n.parentNode!==iv.parentNode)iv.parentNode.insertBefore(n,iv)}{const pi=$('parts-in'),h=$('st-cmd-v');if(t==='cmd'&&pi&&h){h.appendChild(pi);S.pcan=false;S.pdone=false;S.ptab='todo';renderParts()}else partsHome()}STK.tab=t;if(t==='set')stSetDraw();if(t==='stats')stStats();['tel','pcs','inv','stats','set'].forEach(k=>{const v=$('st-'+k);if(v)v.hidden=k!==t});$('st-cmd-v').hidden=t!=='cmd';document.querySelectorAll('[data-sttab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sttab===t)));
+function stTab(t){{const n=$('st-pcs'),iv=$('st-inv');if(n&&iv&&n.parentNode!==iv.parentNode)iv.parentNode.insertBefore(n,iv)}{const pi=$('parts-in'),h=$('st-cmd-v');if(t==='cmd'&&pi&&h){h.appendChild(pi);S.pcan=false;S.pdone=false;S.ptab='todo';renderParts()}else partsHome()}STK.tab=t;sideBar();if(t==='set')stSetDraw();if(t==='stats')stStats();['tel','pcs','inv','stats','set'].forEach(k=>{const v=$('st-'+k);if(v)v.hidden=k!==t});$('st-cmd-v').hidden=t!=='cmd';document.querySelectorAll('[data-sttab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sttab===t)));
   if(t!=='tel'&&t!=='cmd'){if(!SP.loaded&&!SP.loading)spLoad();else spDraw()}if(t==='inv')invDraw()}
 function stSetDraw(){const mgr=ME_POSTE==='gerant'||DEMO;$('sts-me').innerHTML=`<span>${esc(ME_NAME||'Démo')}<small>${esc(ROLE||'')} · ${esc(SHOP||'')}${ME_U?' · identifiant '+esc(ME_U):''}</small></span><b></b>`;
   setTheme(curTheme());$('sts-mgr').hidden=!mgr;
@@ -2863,18 +2868,32 @@ html[data-theme=light] .jump button[aria-pressed=true]{background:#1c1c1e!import
 /* v151 écran de chargement (Anas : « quali, super premium », pas de zoom) : le « a » se trace, sa vis se serre, le nom sort. Sans animation = image finale. */
 #boot{position:fixed;inset:0;z-index:9999;background:#0a0a0a;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s ease}
 #boot.on{opacity:1;pointer-events:auto}
-#boot .bnom{width:min(252px,60vw);height:auto;overflow:visible}#boot .bvis{transform-origin:86px 128px;transform:rotate(-45deg)}#boot .brg{stroke-dasharray:100 100}#boot .bst{transform-box:fill-box;transform-origin:50% 0}
+#boot .bnom{width:min(252px,60vw);height:auto;overflow:visible}#boot .bvis{transform-origin:86px 128px;transform:rotate(-45deg)}#boot .brg{stroke-dasharray:100 100}#boot .bst{transform-box:fill-box;transform-origin:50% 0}#boot .b2x{opacity:0}#boot .b2x *{transform-origin:0 0}#boot .b2r{fill:#ffd60a}
 #boot p{position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));margin:0;display:grid;gap:10px;justify-items:center;font-size:12.5px;letter-spacing:.04em;color:rgba(255,255,255,.62)}#boot p .sig{margin:0;font-size:12.5px;font-style:normal;font-weight:500;color:rgba(255,255,255,.62)}
 @media(prefers-reduced-motion:no-preference){
-#boot.run .bmv{animation:bmv .8s cubic-bezier(.65,0,.15,1) .72s backwards}
-#boot.run .brg{animation:brg .62s cubic-bezier(.6,0,.25,1) backwards}
-#boot.run .bst{animation:bst .34s cubic-bezier(.3,0,.1,1) .46s backwards}
-#boot.run .bvis{animation:bvi .7s cubic-bezier(.3,0,.1,1) .5s backwards,bvl 2.6s cubic-bezier(.7,0,.15,1) 2s infinite}
-#boot.run .blt>*{animation:blt .55s cubic-bezier(.2,0,0,1) backwards}#boot.run .blt>:nth-child(1){animation-delay:.98s}#boot.run .blt>:nth-child(2){animation-delay:1.03s}#boot.run .blt>:nth-child(3){animation-delay:1.08s}#boot.run .blt>:nth-child(4){animation-delay:1.13s}#boot.run .blt>:nth-child(5){animation-delay:1.18s}
-#boot.run p .sig{animation:bfd .6s ease 1.2s backwards}}
+/* v155 (idée d’Anas, version 5) : la 1re vis entre dans le « a » et se visse d’un tour et demi ; la 2e tape le « a » refermé, repart en l’air en tournant sur elle-même (plus d’un tour et demi, chute naturelle) pendant que le nom glisse dessous, se plante en accent du « é » (jaune qui devient blanc) et le choc traverse les lettres */
+#boot.run .bmv{animation:bmv .74s cubic-bezier(.6,0,.12,1) .84s backwards}
+#boot.run .brg{animation:brg .64s cubic-bezier(.45,.05,.45,.95) backwards}
+#boot.run .bst{animation:bst .3s cubic-bezier(.3,0,.1,1) .42s backwards}
+#boot.run .bf1{animation:bf1 .4s cubic-bezier(.333,0,.667,.333) .08s backwards}
+#boot.run .bvis{animation:bvi .8s cubic-bezier(.15,.6,.2,1) .48s backwards,bvl 2.6s cubic-bezier(.7,0,.15,1) 3s infinite}
+#boot.run .ba{animation:bhit .34s ease-out .85s,bwv .42s ease-out 1.66s}
+#boot.run .b2x{animation:b2x 1.27s linear .35s both}
+#boot.run .b2y{animation:b2y 1.25s linear .35s both}
+#boot.run .b2r{animation:b2r 1.25s linear .35s both}
+#boot.run .bac{animation:bac .02s linear 1.59s backwards,bacc .5s ease-in 1.62s backwards}
+#boot.run .blt>*{animation:blt .5s cubic-bezier(.2,0,0,1) backwards,bwv .42s ease-out}#boot.run .blt>:nth-child(1){animation-delay:1.06s,1.63s}#boot.run .blt>:nth-child(2){animation-delay:1.1s,1.6s}#boot.run .blt>:nth-child(3){animation-delay:1.14s,1.63s}#boot.run .blt>:nth-child(4){animation-delay:1.18s,1.66s}#boot.run .blt>:nth-child(5){animation-delay:1.22s,1.69s}
+#boot.run p .sig{animation:bfd .6s ease 1.6s backwards}}
+@keyframes bf1{0%{transform:translateY(-480px);opacity:0}25%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes bhit{0%{transform:none}25%{transform:translateY(12px)}65%{transform:translateY(-3px)}100%{transform:none}}
+@keyframes bwv{0%{transform:none}28%{transform:translateY(9px)}66%{transform:translateY(-3px)}100%{transform:none}}
+@keyframes b2x{0%{opacity:0;transform:translateX(405px)}12%{opacity:1}39.4%{transform:translateX(405px)}98.4%{opacity:1;transform:translateX(431.5px)}100%{opacity:0;transform:translateX(431.5px)}}
+@keyframes b2y{0%{transform:translateY(-560px);animation-timing-function:cubic-bezier(.333,0,.667,.333)}40%{transform:translateY(17px);animation-timing-function:cubic-bezier(.333,.667,.667,1)}70%{transform:translateY(-300px);animation-timing-function:cubic-bezier(.333,0,.667,.333)}100%{transform:translateY(11px)}}
+@keyframes b2r{0%,40%{transform:rotate(90deg) scale(1,1)}85%{transform:rotate(523deg) scale(1,1)}100%{transform:rotate(667.3deg) scale(.9,1.5)}}
+@keyframes bac{from{opacity:0}to{opacity:1}}@keyframes bacc{from{fill:#ffd60a}to{fill:#fff}}
 #boot .bcx{animation:bfd .6s ease 4.5s backwards}
 @keyframes bmv{from{transform:translateX(319px)}}@keyframes brg{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}@keyframes bst{from{transform:scaleY(0)}}
-@keyframes bvi{0%{transform:rotate(-225deg);opacity:0}25%{opacity:1}100%{transform:rotate(-45deg);opacity:1}}@keyframes bvl{0%{transform:rotate(-45deg)}38%,100%{transform:rotate(135deg)}}
+@keyframes bvi{from{transform:rotate(-630deg)}to{transform:rotate(-45deg)}}@keyframes bvl{0%{transform:rotate(-45deg)}38%,100%{transform:rotate(135deg)}}
 @keyframes blt{from{opacity:0;transform:translateX(-26px)}}@keyframes bfd{from{opacity:0}}
 /* v55 : onglet Prestataire */
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:14px 0 6px}
@@ -3715,6 +3734,9 @@ html[data-skin=menthe] .stdone{background:color-mix(in srgb,var(--ok) 76%,#000)!
 html[data-theme] .stseg.sts4 button[aria-pressed=true]{background:none!important;box-shadow:none!important}
 #team .sum span{white-space:nowrap}@media(max-width:360px){#team .sum{gap:14px!important;font-size:12px!important}#team .sum b{font-size:20px!important}}
 @container (max-width:180px){article.k .ka>a.call:not(.nomail) .pit{display:none}article.k .ka>a.call:not(.nomail) .pi{width:19px;height:19px}article.k .ka>a.call{white-space:normal!important}}
+body.v-side{height:auto;min-height:100%}body.v-side header{position:relative}
+.sback{position:sticky;top:max(10px,env(safe-area-inset-top));z-index:6;display:inline-flex;align-items:center;gap:4px;margin:12px 0 0 max(12px,2.5vw);min-height:44px;padding:0 18px 0 11px;border-radius:999px;background:var(--pc);color:var(--pt);border:1px solid var(--ln);font-size:15px;font-weight:600;box-shadow:0 6px 18px -10px rgba(0,0,0,.4)}.sback[hidden]{display:none!important}
+header .gear[aria-pressed=true]{color:var(--pt)!important}
 #sync{font-size:12px}
 </style>
 <script id="icones-v153">/* v153 : icônes au trait à la place des emojis, partout dans l’appli (rien n’est changé dans les fiches ni les mails, seulement l’affichage) */
