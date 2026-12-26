@@ -66,11 +66,12 @@ label.f span{display:block;font-size:13.5px;color:var(--mu);margin:0 0 6px}
 .recap{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:4px 16px;margin-top:6px}
 .recap div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--ln);font-size:15px}
 .recap div:last-child{border:0}
-.recap span{color:var(--mu)}
+.recap span{color:var(--mu);flex:0 0 auto;max-width:45%}
 .recap b{text-align:right}
 .done{text-align:center;padding-top:30px}
 .done .big{font-size:64px}
 .note{font-size:13px;color:var(--mu);margin-top:14px;text-align:center}
+.ko{color:#ff6b6b;font-size:14px;margin:12px 0 0}.rdvb{display:grid;gap:10px;margin-top:16px}.rdvb .btn{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none}
 .demo{font-size:12px;text-align:center;color:#111;background:var(--py);border-radius:10px;padding:6px;margin-bottom:12px;font-weight:700}
 .credit{text-align:center;color:var(--mu);font-size:12px;margin-top:28px}
 </style>
@@ -118,7 +119,7 @@ label.f span{display:block;font-size:13.5px;color:var(--mu);margin:0 0 6px}
 
   <!-- 4. Créneau -->
   <section class="step" data-s="4">
-    <h1>Quand passez-vous ?</h1>
+    <h1 id="dh">Quand passez-vous ?</h1>
     <p class="sub" id="dsub">Choisissez un créneau.</p>
     <div class="days" id="days"></div>
     <div class="slots" id="slots"></div>
@@ -133,6 +134,7 @@ label.f span{display:block;font-size:13.5px;color:var(--mu);margin:0 0 6px}
     <label class="f"><span>Mail, pour recevoir votre confirmation (facultatif)</span><input id="mail" type="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="vous@exemple.fr">
       <div class="chips" id="chips"></div></label>
     <div class="recap" id="recap"></div>
+    <p class="ko" id="bkerr" role="alert" hidden></p>
   </section>
 
   <!-- 6. Fini -->
@@ -145,6 +147,8 @@ label.f span{display:block;font-size:13.5px;color:var(--mu);margin:0 0 6px}
       <div id="suivi"></div><p class="sub" id="mailst" role="status" style="margin-top:12px" hidden></p><p class="note">Vous recevrez un message dès que la boutique a confirmé le diagnostic et le prix.</p>
     </div>
   </section>
+  <!-- 7. Mon rendez-vous (v157) : vrai rendez-vous, avec le lien secret du client -->
+  <section class="step" data-s="7" id="rdvv" aria-live="polite"></section>
   <div class="credit">Atélio Résa · créé par Anas</div>
 </div>
 
@@ -236,16 +240,17 @@ const vitreSep=()=>/\(iPad (7|8|9|10)e\)/.test(S.model||'');
 const choixOf=()=>CHOIX.find(c=>c.id===S.fault);
 const DOMS=['gmail.com','hotmail.fr','hotmail.com','outlook.fr','icloud.com','yahoo.fr','orange.fr'];
 
+let AG=null,AGT=0,V=null,LIEN=(q=>q.get('rdv')&&q.get('t')?{b:q.get('b')||'rosny',id:q.get('rdv'),t:q.get('t')}:null)(new URLSearchParams(location.search)),REAL=!LIEN&&!/[?&]demo=1/.test(location.search)&&!!resaTok();
 const S={step:1,model:'',qi:0,rep:[],hist:[],eau:false,day:null,slot:null};
 const TEL_BOUTIQUE='07 43 63 83 46';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-function go(n){S.step=n;document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
-  $('bar').style.width=(Math.min(n,6)-1)/5*100+'%';$('back').hidden=n===1||n===6;
-  $('next').textContent=n===5?(S.cmd?'Payer l’acompte '+acompte()+' € et réserver':'Envoyer ma demande'):n===6?'Terminé':'Continuer';
-  $('next').parentElement.parentElement.hidden=n===2||n===6;
-  if(n===2)showQ();if(n===3)showRes();if(n===4)showDays();if(n===5)showRecap();
+function go(n){S.step=n;if(n===4)AG=Date.now()-AGT<2e4?AG:null;document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
+  $('bar').style.width=(Math.min(n,6)-1)/5*100+'%';$('back').hidden=n===1||n>=6;$('bar').parentElement.hidden=!!LIEN;
+  $('next').textContent=n===5?(S.cmd?'Payer l’acompte '+acompte()+' € et réserver':'Envoyer ma demande'):n===6?'Terminé':n===4&&LIEN?'Déplacer mon rendez-vous':'Continuer';
+  $('next').parentElement.parentElement.hidden=n===2||n>=6;
+  if(n===2)showQ();if(n===3){showRes();if(REAL)loadAg()}if(n===4)showDays();if(n===5)showRecap();
   check();window.scrollTo({top:0,behavior:'smooth'})}
 function check(){const ok={1:!!S.model,3:!S.eau&&!(S.ecran&&prixEcran(S.model)&&!S.qual),4:!!S.slot,5:$('nom').value.trim().length>1&&$('tel').value.replace(/\D/g,'').length>=10}[S.step];$('next').disabled=!ok}
 
@@ -332,15 +337,16 @@ const acompte=()=>S.qual?Math.ceil(S.qual.p/2):0;
 // 4. Créneaux
 const JOURS=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
 function hm(s){const[a,b]=s.split(':');return +a*60+ +b}
-function showDays(){$('dsub').innerHTML=S.cmd?'Votre écran est commandé dès la réservation : rendez-vous <b>à partir de 2 jours</b>. La réparation prend environ <b>20 à 25 minutes</b>.':S.duree===25?'Choisissez un créneau. La réparation prend environ <b>20 à 25 minutes</b>.':S.top!=='diag'?'La réparation prend environ <b>1 heure</b> : merci de venir plutôt tôt dans la journée.':'Un diagnostic prend environ <b>1 heure</b> : merci de venir plutôt tôt. Les derniers créneaux de la journée sont réservés aux réparations rapides.';if(aConfirmer())$('dsub').innerHTML+='<br><br>⏳ <b>Pièce à confirmer</b> : attendez la réponse de la boutique avant de vous déplacer.';const d0=new Date();d0.setHours(0,0,0,0);let h='';
-  for(let i=0;i<10;i++){const d=new Date(d0);d.setDate(d.getDate()+i);const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const off=SHOP.fermeLe.includes(d.getDay()),wait=S.cmd&&i<2;
-    if(S.day===null&&!off&&!wait&&slotsOf(d).some(x=>!x.full))S.day=k;
-    h+=`<button class="day${S.day===k?' sel':''}" data-d="${k}"${off||wait?' disabled':''}><small>${i===0?'auj.':i===1?'demain':JOURS[d.getDay()]}</small><b>${d.getDate()}</b><small>${off?'fermé':wait?'pièce':d.toLocaleDateString('fr-FR',{month:'short'})}</small></button>`}
+function showDays(){if(vrai()&&!AG){$('dsub').textContent='Lecture des créneaux libres…';$('days').innerHTML=$('slots').innerHTML='';loadAg().then(()=>{if(S.step===4)showDays()}).catch(z=>{if(S.step!==4)return;$('dsub').innerHTML='<span class="ko">⚠ '+esc(z.message)+'</span><br><br><button class="btn ghost" type="button" id="agre">Réessayer</button>'});return}
+  if(LIEN&&V)$('dsub').innerHTML='Rendez-vous actuel : <b>'+esc(V.quand)+'</b>. Choisissez une autre date.';else $('dsub').innerHTML=S.cmd?'Votre écran est commandé dès la réservation : rendez-vous <b>à partir de 2 jours</b>. La réparation prend environ <b>20 à 25 minutes</b>.':S.duree===25?'Choisissez un créneau. La réparation prend environ <b>20 à 25 minutes</b>.':S.top!=='diag'?'La réparation prend environ <b>1 heure</b> : merci de venir plutôt tôt dans la journée.':'Un diagnostic prend environ <b>1 heure</b> : merci de venir plutôt tôt. Les derniers créneaux de la journée sont réservés aux réparations rapides.';if(!LIEN&&aConfirmer())$('dsub').innerHTML+='<br><br>⏳ <b>Pièce à confirmer</b> : attendez la réponse de la boutique avant de vous déplacer.';if(S.perdu){$('dsub').innerHTML='<span class="ko" role="alert">⚠ '+esc(S.perdu)+'</span><br><br>'+$('dsub').innerHTML;S.perdu=''}const d0=new Date();d0.setHours(0,0,0,0);if(LIEN&&V&&V.min){const m=new Date(V.min+'T00:00:00');if(m>d0)d0.setTime(+m)}const auj=new Date().toDateString(),dem=new Date(Date.now()+864e5).toDateString();let h='';
+  for(let i=0;i<10;i++){const d=new Date(d0);d.setDate(d.getDate()+i);const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const off=SHOP.fermeLe.includes(d.getDay()),wait=S.cmd&&i<2,plein=!slotsOf(d).some(x=>!x.full);
+    if(S.day===null&&!off&&!wait&&!plein)S.day=k;
+    h+=`<button class="day${S.day===k?' sel':''}" data-d="${k}"${off||wait||plein?' disabled':''}><small>${d.toDateString()===auj?'auj.':d.toDateString()===dem?'demain':JOURS[d.getDay()]}</small><b>${d.getDate()}</b><small>${off?'fermé':wait?'pièce':plein?'complet':d.toLocaleDateString('fr-FR',{month:'short'})}</small></button>`}
   $('days').innerHTML=h;showSlots()}
 function slotsOf(d){const now=new Date();const out=[];
-  const H=SHOP.h[d.getDay()];for(let m=hm(H[0]);m+SHOP.pas<=hm(H[1]);m+=SHOP.pas){const t=new Date(d);t.setHours(0,m,0,0);
-    const fake=(d.getDate()*7+m)%5===0; // maquette : quelques créneaux déjà pris
-    out.push({lab:String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),full:t<new Date(now.getTime()+30*60000)||fake||(S.duree===60&&m>hm(H[1])-120)})}
+  const V1=vrai()&&AG,HM=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0'),J1=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');const H=V1?AG.h[d.getDay()].map(HM):SHOP.h[d.getDay()];for(let m=hm(H[0]);m+SHOP.pas<=hm(H[1]);m+=SHOP.pas){const t=new Date(d);t.setHours(0,m,0,0);
+    const pris=V1?Array.from({length:Math.ceil(S.duree/SHOP.pas)},(x,i)=>J1+' '+HM(m+i*SHOP.pas)).some(k=>(AG.busy[k]||0)>=AG.cap):(d.getDate()*7+m)%5===0; // sans connexion : maquette, quelques créneaux déjà pris
+    out.push({lab:String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),full:t<new Date(now.getTime()+30*60000)||pris||(S.duree===60&&m>hm(H[1])-120)})}
   return out}
 function showSlots(){if(!S.day){$('slots').innerHTML='';return}const d=new Date(S.day+'T00:00:00');
   $('slots').innerHTML=slotsOf(d).map(s=>`<button class="slot${S.slot===S.day+' '+s.lab?' sel':''}" data-t="${s.lab}"${s.full?' disabled':''}>${s.lab}</button>`).join('')}
@@ -357,10 +363,12 @@ function showRecap(){$('recap').innerHTML=recapHtml()}
 
 // Boutons bas
 $('next').addEventListener('click',()=>{if($('next').disabled)return;
+  if(S.step===4&&LIEN)return bouge();
   if(S.step===1)return go(2);if(S.step===3)return go(4);if(S.step===4)return go(5);
   if(S.step===5&&S.cmd&&!S.paid){return payOpen()}
-  if(S.step===5){saveResa();$('fin').textContent=`Merci ${$('nom').value.trim().split(' ')[0]} ! `+(S.cmd?`Acompte reçu : ${SHOP.nom} commande votre écran.`:aConfirmer()?'Un réparateur vérifie si la pièce est en boutique, puis accepte ou décale votre rendez-vous.':`${SHOP.nom} va vérifier votre diagnostic.`);if(aConfirmer()){document.querySelector('[data-s="6"] .big').textContent='⏳';document.querySelector('[data-s="6"] .note').textContent='Rendez-vous pas encore confirmé : attendez la réponse de la boutique avant de vous déplacer.'}$('recap2').innerHTML=recapHtml();go(6);if(S.vrai)vraiFin();mailResa();return}});
-$('back').addEventListener('click',()=>{if(S.step===3){if(!S.hist.length){S.fault=null;S.eau=false;return go(2)}S.qi=S.hist.pop();delete S.rep[S.qi];S.eau=false;return go(2)}go(Math.max(1,S.step-1))});
+  if(S.step===5&&REAL)return reserve();
+  if(S.step===5){saveResa();$('fin').textContent=`Merci ${$('nom').value.trim().split(' ')[0]} ! `+(S.cmd?`Acompte reçu : ${SHOP.nom} commande votre écran.`:aConfirmer()?'Un réparateur vérifie si la pièce est en boutique, puis accepte ou décale votre rendez-vous.':`${SHOP.nom} va vérifier votre diagnostic.`);if(aConfirmer()){document.querySelector('[data-s="6"] .big').textContent='⏳';document.querySelector('[data-s="6"] .note').textContent='Rendez-vous pas encore confirmé : attendez la réponse de la boutique avant de vous déplacer.'}$('recap2').innerHTML=recapHtml();go(6);$('mailst').hidden=false;$('mailst').textContent='Démo : rien n’est enregistré, aucun mail n’est envoyé.';return}});
+$('back').addEventListener('click',()=>{if(LIEN)return go(7);if(S.step===3){if(!S.hist.length){S.fault=null;S.eau=false;return go(2)}S.qi=S.hist.pop();delete S.rep[S.qi];S.eau=false;return go(2)}go(Math.max(1,S.step-1))});
 document.addEventListener('click',e=>{if(e.target.closest('[data-a2="edit"]')){if(!S.hist.length){S.fault=null;S.eau=false;return go(2)}S.qi=S.hist.pop();delete S.rep[S.qi];S.eau=false;go(2)}});
 
 // Photos du client : réduites dans le téléphone (1000 px, JPEG) avant d’être gardées
@@ -370,16 +378,12 @@ $('phin').addEventListener('change',e=>{const f=e.target.files[0];e.target.value
 document.addEventListener('click',e=>{const b=e.target.closest('[data-phdel]');if(b){S.photos.splice(+b.dataset.phdel,1);phDraw()}});
 // Maquette : la demande est gardée dans ce navigateur (même adresse qu’Atélio), la vue « boutique » d’Atélio Résa la voit
 const RK='pr-resa-demo';
-function saveResa(){if(S.vrai)return;let L=[];try{L=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}
+function saveResa(){let L=[];try{L=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}
   const rep=S.rep.map((a,i)=>a?{q:QS[i].t,a:a==='oui'?'Oui':a==='non'?'Non':'Je ne sais pas'}:null).filter(Boolean);
   S.id='R'+Date.now().toString(36);
   L.unshift({id:S.id,at:Date.now(),model:S.model,choix:(choixOf()||{}).n||'',autreTxt:S.fault==='autre'?(S.autreTxt||''):'',panne:S.panne,autres:S.autres||[],detail:$('detail').value.trim(),photos:S.photos.slice(0,3),rep,qual:S.qual,duree:S.duree,acompte:S.cmd&&S.paid?acompte():0,piece:S.cmd?'cmd':'',stock:S.stock?1:0,conf:aConfirmer()?1:0,slot:S.slot,quand:quand(),nom:$('nom').value.trim(),tel:$('tel').value.trim(),mail:$('mail').value.trim(),st:'new'});
   try{localStorage.setItem(RK,JSON.stringify(L.slice(0,30)))}catch(e){try{L.forEach((y,i)=>{if(i)delete y.photos});localStorage.setItem(RK,JSON.stringify(L.slice(0,10)))}catch(e2){}}watchResa()}
-function vraiFin(){document.querySelector('.wrap>.demo').textContent='ESSAI · fiche créée, acompte simulé (rien n’est payé)';const x=S.vrai,u='./?b='+encodeURIComponent(x.b)+'&suivi='+x.no+'&t='+encodeURIComponent(x.t);
-  $('fin').textContent='Votre écran est commandé. Fiche n° '+x.no+'.';
-  $('suivi').innerHTML='<a class="btn" href="'+u+'" style="display:block;text-align:center;text-decoration:none;margin-top:16px">📦 Suivre ma commande</a><p class="qh" style="margin-top:8px">Activez les notifications sur la page de suivi : vous serez prévenu dès que votre écran arrive en boutique.</p><div class="res" style="text-align:left;margin-top:12px;padding:14px"><div class="k">Pour la boutique (essai)</div><p style="margin-top:6px">'+(x.panier?'✓ Dans le panier LCD Phone : '+esc(x.piece):'⚠ Pas dans le panier LCD Phone : '+esc(x.pourquoi)+'. À ajouter à la main.')+'</p></div>';
-  const n=document.querySelector('[data-s="6"] .note');if(n)n.textContent=''}
-function watchResa(){if(S.vrai)return;const draw=()=>{let L=[];try{L=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}const x=L.find(y=>y.id===S.id);if(!x)return;
+function watchResa(){const draw=()=>{let L=[];try{L=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}const x=L.find(y=>y.id===S.id);if(!x)return;
   const n=document.querySelector('#v-done .note')||document.querySelector('[data-s="6"] .note');
   const sv=$('suivi');if(x.piece){const st=[['💳','Acompte payé',x.acompte+' €',true],['📦','Écran commandé',x.qual?('Écran '+x.qual.n):'',true],['✅','Écran reçu en boutique',x.piece==='recue'?'Il vous attend, réservé à votre nom':'En cours de livraison',x.piece==='recue'],['🔧','Réparation',x.quand,false]];
     sv.innerHTML='<div class="res" style="text-align:left;margin-top:16px"><div class="k">Suivi de votre pièce</div>'+st.map(s=>'<div style="display:flex;gap:10px;align-items:center;margin-top:10px;opacity:'+(s[3]?1:.45)+'"><span style="font-size:20px">'+s[0]+'</span><span><b>'+s[1]+'</b><br><small style="color:var(--mu)">'+esc(s[2])+'</small></span>'+(s[3]?'<span style="margin-left:auto;color:var(--ok);font-weight:800">✓</span>':'')+'</div>').join('')+(x.piece==='recue'?'<p style="margin-top:12px"><b>Votre écran est arrivé : vous pouvez venir dès maintenant.</b></p>':'')+'</div>';n.textContent='Vous serez prévenu dès que votre écran arrive en boutique.';if(x.st!=='no')return}
@@ -393,34 +397,52 @@ function watchResa(){if(S.vrai)return;const draw=()=>{let L=[];try{L=JSON.parse(
 /* v147 : commande pour de vrai, seulement depuis un appareil connecté à Atélio (le serveur vérifie). Le paiement reste simulé (Stripe plus tard). */
 const RESA_API='https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec';
 function resaTok(){try{return (JSON.parse(localStorage.getItem('atelier-tok')||'null')||{}).tok||''}catch(e){return ''}}
-async function resaVrai(){S.key=S.key||('r'+Date.now().toString(36)+Math.random().toString(36).slice(2,10));
-  const r=await fetch(RESA_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'resaOrder',args:[resaTok(),{key:S.key,model:S.model,qualite:S.qual.n,slot:S.slot,nom:$('nom').value,tel:$('tel').value,mail:$('mail').value,detail:$('detail').value}],v:49})}).catch(()=>{throw new Error('Pas de connexion. Réessayez.')});
-  const j=await r.json();if(j.err)throw new Error(String(j.err).replace(/^Error: /,'')==='Action inconnue.'?'La commande n’est pas encore activée sur le serveur.':String(j.err).replace(/^Error: /,''));return j.ok}
-/* v156 (demande d’Anas) : mail au client dès sa demande. Envoyé par la boutique connectée (sendClientMail, le serveur vérifie la connexion) : un visiteur non connecté n’envoie rien. Les mails de réponse (confirmé, décalé, refusé, pièce reçue) partent du côté boutique (index.html). */
-function mailTxt(){const L=[],add=(k,v)=>{if(v)L.push(k+' : '+v)},diag=S.top==='diag',conf=aConfirmer(),nom=$('nom').value.trim();
-  add('Appareil',S.model);add('Panne signalée',S.fault==='autre'?(S.autreTxt||'Autre panne'):(choixOf()||{}).n);
-  if(S.qual){add('Réparation','écran '+S.qual.n);add('Prix',S.qual.p+' €')}else if(diag)add('Prix du diagnostic','30 €, déduits si vous faites la réparation');else add('Prix','confirmé par la boutique');
-  if(S.cmd&&S.paid){add('Acompte',acompte()+' € (essai, rien n’a été payé)');add('Reste à régler en boutique',(S.qual.p-acompte())+' €')}
-  add('Rendez-vous',quand()+(conf?' (à confirmer)':''));add('Durée',S.duree===25?'20 à 25 minutes':'environ 1 heure');if(S.vrai)add('N° de fiche','#'+S.vrai.no);
-  const sub=S.cmd?'Votre commande est enregistrée':conf?'Votre demande est bien reçue':'Votre demande de rendez-vous est bien reçue';
-  const a=S.cmd?'Nous avons bien enregistré votre commande pour votre '+S.model+'.':'Nous avons bien reçu votre demande pour votre '+S.model+'.';
-  const z=S.cmd?(S.vrai?'Nous vous écrirons dès que votre écran est arrivé en boutique.':'Ceci est un essai, aucune pièce n’a été commandée.'):conf?'Un réparateur vérifie si la pièce est en boutique. Attendez notre réponse avant de vous déplacer.':'La boutique vérifie votre demande, puis vous écrit pour confirmer le rendez-vous et le prix.';
-  return [sub,'Bonjour '+nom+',\n\n'+a+'\n\n'+L.join('\n')+'\n\n'+z+'\n\n'+SHOP.nom]}
-async function mailResa(){const n=$('mailst'),to=$('mail').value.trim(),dit=t=>{n.hidden=false;n.textContent=t};
-  if(!to)return dit('Pas d’adresse mail indiquée : aucun mail envoyé.');
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to))return dit('⚠ Adresse mail incomplète : aucun mail envoyé.');
-  if(/[?&]demo=1/.test(location.search))return dit('Démo : le mail n’est pas envoyé.');
-  if(!resaTok())return dit('Essai : mail non envoyé, cet appareil n’est pas connecté à Atélio.');
-  dit('Envoi du mail…');const [sub,body]=mailTxt();
-  try{const r=await fetch(RESA_API,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'sendClientMail',args:[resaTok(),to,sub,body,'resa'],v:49})}),j=await r.json();
-    if(j.err)throw new Error(/SESSION/.test(j.err)?'reconnectez-vous à Atélio':String(j.err).replace(/^Error: /,''));if(!j.ok||!j.ok.sent)throw new Error((j.ok||{}).reason||'réessayez plus tard');dit('✉ Mail envoyé à '+to)}
-  catch(z){dit('⚠ Mail non envoyé : '+(z instanceof TypeError?'pas de connexion':z.message))}}
+async function resaVrai(){return api('resaOrder',resaTok(),await envoi())}
+/* v157 (Anas, 26/12/2026) : vrais rendez-vous. REAL = appareil connecté à Atélio (le serveur vérifie) ; LIEN = page « Mon rendez-vous » du client (lien secret) ; sinon maquette. Les mails partent du serveur. */
+function vrai(){return REAL||!!LIEN}
+async function api(fn,...args){const r=await fetch(RESA_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args,v:49})}).catch(()=>{throw new Error('Pas de connexion. Réessayez.')});
+  let j;try{j=await r.json()}catch(e){throw new Error('Le serveur ne répond pas. Réessayez.')}
+  if(j.err){const m=String(j.err).replace(/^Error: /,'');throw new Error(/SESSION/.test(m)?'Reconnectez-vous à Atélio, puis réessayez.':m==='Action inconnue.'?'Les rendez-vous ne sont pas encore activés sur le serveur.':m)}return j.ok}
+async function loadAg(){const x=await api('resaSlots',LIEN?LIEN:{tok:resaTok()});AG=x;AGT=Date.now();if(x.nom&&x.nom!==SHOP.nom){SHOP.nom=x.nom;document.querySelector('header .shop').textContent=x.nom}return x}
+document.addEventListener('click',e=>{if(e.target.closest('#agre'))showDays()});
+// photos envoyées une seule fois, même si l’on doit réessayer
+async function phIds(){S.phid=S.phid||{};const L=[];for(const p of S.photos.slice(0,3)){if(!S.phid[p])S.phid[p]=(await api('uploadPhoto',resaTok(),p.split(',')[1],'image/jpeg','resa-'+Date.now()+'.jpg')).id;L.push(S.phid[p])}return L}
+const cle=()=>S.key=S.key||('r'+Date.now().toString(36)+Math.random().toString(36).slice(2,10));
+async function envoi(){return {key:cle(),model:S.model,choix:(choixOf()||{}).n||'',autreTxt:S.fault==='autre'?(S.autreTxt||''):'',panne:S.panne,top:S.top,autres:S.autres||[],rep:S.rep.map((a,i)=>a?{q:QS[i].t,a:a==='oui'?'Oui':a==='non'?'Non':'Je ne sais pas'}:null).filter(Boolean),qual:S.qual,qualite:S.qual?S.qual.n:'',stock:S.stock?1:0,conf:aConfirmer()?1:0,slot:S.slot,nom:$('nom').value,tel:$('tel').value,mail:$('mail').value.trim(),detail:$('detail').value,photos:await phIds()}}
+const perdu=m=>/vient d’être pris|déjà passé|Trop tard|à partir/.test(m);
+function reprend(m){S.perdu=m;S.slot=null;S.day=null;AGT=0;go(4)}
+async function reserve(){const b=$('next'),er=$('bkerr');er.hidden=true;b.disabled=$('back').disabled=true;b.textContent='Envoi…';
+  try{fini(await api('resaBook',resaTok(),await envoi()))}
+  catch(z){if(perdu(z.message))reprend(z.message);else{er.textContent='⚠ '+z.message;er.hidden=false;b.textContent='Réessayer';b.disabled=false}}
+  $('back').disabled=false}
+function fini(r){LIEN=r.rdv;REAL=false;S.first=1;S.mailst=r.mail||'';S.lcd=r.no?r:null;AG=null;AGT=0;const q=new URLSearchParams({b:LIEN.b,rdv:LIEN.id,t:LIEN.t});if(/[?&]retour=1/.test(location.search))q.set('retour','1');history.replaceState(null,'',location.pathname+'?'+q);V=null;go(7);voir()}
+async function voir(doux){try{V=await api('resaInfo',LIEN);S.duree=V.duree;if(S.step===7&&!(doux&&S.sur))dessine()}catch(z){if(!doux)$('rdvv').innerHTML='<div class="done"><h1>Rendez-vous introuvable</h1><p class="sub">'+esc(z.message)+'</p><div class="rdvb"><button class="btn" type="button" data-r="re">Réessayer</button></div></div>'}}
+function dessine(m){const T=V.shop.tel,tel=T?'<a href="tel:'+esc(T.replace(/[^0-9+]/g,''))+'" style="color:var(--py);font-weight:700">'+esc(T)+'</a>':'la boutique';
+  const X=V.venu?['Votre téléphone est en boutique','La réparation est en cours. Suivez-la étape par étape.']:V.st==='annule'?['Rendez-vous annulé','C’est noté, vous n’avez rien d’autre à faire.']:V.st==='no'?['La boutique ne peut pas vous recevoir','Pour en parler : '+tel+'.']
+    :V.passe?['Rendez-vous passé','Vous n’avez pas pu venir ? Appelez-nous : '+tel+'.']:V.st==='new'?[S.first?'Demande envoyée !':'Demande en attente',V.conf?'Un réparateur vérifie si la pièce est en boutique. <b>Attendez la réponse avant de vous déplacer.</b>':'La boutique vous confirme le rendez-vous et le prix.']
+    :V.cmd?(V.recue?['Votre écran est arrivé','Il vous attend, réservé à votre nom.']:['Votre écran est commandé','Vous serez prévenu dès qu’il arrive en boutique.']):V.st==='dec'?['Rendez-vous décalé','La boutique vous propose une nouvelle date.']:['Rendez-vous confirmé','Nous vous attendons.'];
+  const L=(a,b)=>b?'<div><span>'+a+'</span><b>'+esc(b)+'</b></div>':'',mort=V.st==='annule'||V.st==='no',ic=V.venu?'🔧':mort?'✕':V.st==='new'?'⏳':V.st==='dec'?'📅':V.cmd&&!V.recue?'📦':'✅';
+  let h='<div class="done"><div class="big" aria-hidden="true">'+ic+'</div><h1>'+X[0]+'</h1><p class="sub">'+X[1]+'</p><div class="recap" style="text-align:left">'+L(V.st==='new'?'Rendez-vous demandé':'Rendez-vous',V.quand)+(mort?'':L('Date d’avant',V.old))+L('Téléphone',V.model)+L(V.diag||V.qual?'Réparation':'Panne',V.diag||(V.qual?'Écran '+V.qual.n:V.panne))+L('Prix',V.prix!=null?V.prix+' €':V.qual?V.qual.p+' €':V.st==='new'?'confirmé par la boutique':'')+(V.acompte?L('Acompte',V.acompte+' € (essai, rien n’a été payé)'):'')+L('Durée',V.duree===25?'20 à 25 min':'environ 1 h')+L('Boutique',V.shop.nom)+L('Adresse',V.shop.adresse)+'</div>'+(V.msg?'<div class="res" style="text-align:left;margin-top:12px;padding:14px"><div class="k">Message de la boutique</div><p style="margin-top:6px">'+esc(V.msg)+'</p></div>':'');
+  if(S.lcd)h+='<div class="res" style="text-align:left;margin-top:12px;padding:14px"><div class="k">Pour la boutique (essai) · fiche n° '+esc(S.lcd.no)+'</div><p style="margin-top:6px">'+(S.lcd.panier?'✓ Dans le panier LCD Phone : '+esc(S.lcd.piece):'⚠ Pas dans le panier LCD Phone : '+esc(S.lcd.pourquoi)+'. À ajouter à la main.')+'</p></div>';
+  h+='<div class="rdvb">'+(V.suivi?'<a class="btn" href="./?b='+encodeURIComponent(LIEN.b)+'&suivi='+encodeURIComponent(V.suivi.no)+'&t='+encodeURIComponent(V.suivi.t)+'">Suivre ma réparation</a>':'');
+  if(S.sur)h+='<p class="sub" style="margin:6px 0 0"><b>Annuler ce rendez-vous ?</b><br>Le créneau sera rendu à un autre client.</p><button class="btn" type="button" data-r="oui">Oui, annuler</button><button class="btn ghost" type="button" data-r="garde">Non, je le garde</button>';
+  else h+=(V.peut?'<button class="btn ghost" type="button" data-r="move">Déplacer le rendez-vous</button>':'')+(V.annulable?'<button class="btn ghost" type="button" data-r="cancel">Annuler le rendez-vous</button>':'')+(mort?'<a class="btn" href="rdv.html'+(/[?&]retour=1/.test(location.search)?'?retour=1':'')+'">Prendre un autre rendez-vous</a>':'');
+  h+='</div>'+(m?'<p class="ko" role="alert">⚠ '+esc(m)+'</p>':'')+(S.mailst?'<p class="sub" role="status" style="margin:12px 0 0">'+esc(S.mailst)+'</p>':'')+(V.annulable?'<p class="note">Gardez cette page : elle sert à voir, déplacer ou annuler votre rendez-vous.</p>':'')+'</div>';$('rdvv').innerHTML=h}
+async function change(a,slot){const x=await api('resaClient',Object.assign({a,slot},LIEN));V=x;S.mailst=x.mail||'';S.first=0;S.sur=0;AGT=0}
+async function bouge(){const b=$('next');b.disabled=$('back').disabled=true;b.textContent='Un instant…';try{await change('move',S.slot);go(7);dessine()}catch(z){if(perdu(z.message))reprend(z.message);else{go(7);dessine(z.message);voir(1)}}$('back').disabled=false}
+$('rdvv').addEventListener('click',async e=>{const b=e.target.closest('[data-r]');if(!b)return;const a=b.dataset.r;
+  if(a==='re'){b.disabled=true;return voir()}if(a==='cancel'){S.sur=1;return dessine()}if(a==='garde'){S.sur=0;return dessine()}
+  if(a==='move'){S.slot=null;S.day=null;S.cmd=false;$('dh').textContent='Déplacer le rendez-vous';return go(4)}
+  if(a==='oui'){b.disabled=true;b.textContent='Un instant…';try{await change('cancel');dessine()}catch(z){S.sur=0;dessine(z.message);voir(1)}}});
+setInterval(()=>{if(LIEN&&S.step===7&&!document.hidden&&V&&!S.sur&&!/annule|no/.test(V.st)&&!V.venu)voir(1)},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&LIEN&&S.step===7&&V)voir(1)});
 function payOpen(){let m=$('pay');if(!m){m=document.createElement('div');m.id='pay';m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:end center;z-index:50';document.body.appendChild(m)}
-  m.innerHTML='<div style="background:var(--card);border:1px solid var(--ln);border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:520px"><div class="k" style="font-size:12px;color:var(--mu);font-weight:700;text-transform:uppercase">Paiement de l’acompte</div><div style="font-size:30px;font-weight:800;margin:6px 0">'+acompte()+' €</div><p class="qh">50 % de '+S.qual.p+' € · Écran '+esc(S.qual.n)+' · '+esc(S.model)+'</p><p class="demo" style="margin:14px 0">SIMULATION : aucun paiement réel, aucune carte demandée</p>'+(resaTok()?'<button class="btn" id="pay-vrai" style="width:100%">Payer (simulé) et commander pour de vrai</button><p class="qh" style="margin:8px 0">Vous êtes connecté à Atélio : crée une vraie fiche et met l’écran dans votre panier LCD Phone. Rien n’est payé.</p><p class="qh" id="pay-err" role="alert" style="color:#ff6b6b"></p>':'')+'<button class="btn'+(resaTok()?' ghost':'')+'" id="pay-ok" style="width:100%">'+(resaTok()?'Démo seulement':'Payer '+acompte()+' €')+'</button><button class="btn ghost" id="pay-no" style="width:100%;margin-top:8px">Annuler</button></div>';m.style.display="grid";
-  const v=$('pay-vrai');if(v)v.onclick=()=>{v.disabled=$('pay-ok').disabled=$('pay-no').disabled=true;v.textContent='Commande en cours…';$('pay-err').textContent='';
-    resaVrai().then(x=>{S.vrai=x;S.paid=true;m.style.display="none";$('next').click()}).catch(z=>{v.disabled=$('pay-ok').disabled=$('pay-no').disabled=false;v.textContent='Réessayer';$('pay-err').textContent='⚠ '+(/SESSION/.test(z.message)?'Reconnectez-vous à Atélio, puis réessayez.':z.message)})};
-  $('pay-no').onclick=()=>{m.style.display="none"};$('pay-ok').onclick=()=>{S.paid=true;m.style.display="none";$('next').click()}}
-showModels('');go(1);
+  m.innerHTML='<div style="background:var(--card);border:1px solid var(--ln);border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:520px"><div class="k" style="font-size:12px;color:var(--mu);font-weight:700;text-transform:uppercase">Paiement de l’acompte</div><div style="font-size:30px;font-weight:800;margin:6px 0">'+acompte()+' €</div><p class="qh">50 % de '+S.qual.p+' € · Écran '+esc(S.qual.n)+' · '+esc(S.model)+'</p><p class="demo" style="margin:14px 0">SIMULATION : aucun paiement réel, aucune carte demandée</p>'+(REAL?'<button class="btn" id="pay-vrai" style="width:100%">Payer (simulé) et commander pour de vrai</button><p class="qh" style="margin:8px 0">Vous êtes connecté à Atélio : crée un vrai rendez-vous, une vraie fiche, et met l’écran dans votre panier LCD Phone. Rien n’est payé.</p><p class="qh" id="pay-err" role="alert" style="color:#ff6b6b"></p>':'<button class="btn" id="pay-ok" style="width:100%">Payer '+acompte()+' €</button>')+'<button class="btn ghost" id="pay-no" style="width:100%;margin-top:8px">Annuler</button></div>';m.style.display="grid";
+  const v=$('pay-vrai');if(v)v.onclick=()=>{v.disabled=$('pay-no').disabled=true;v.textContent='Commande en cours…';$('pay-err').textContent='';
+    resaVrai().then(x=>{m.style.display="none";fini(x)}).catch(z=>{if(perdu(z.message)){m.style.display="none";return reprend(z.message)}v.disabled=$('pay-no').disabled=false;v.textContent='Réessayer';$('pay-err').textContent='⚠ '+z.message})};
+  $('pay-no').onclick=()=>{m.style.display="none"};if($('pay-ok'))$('pay-ok').onclick=()=>{S.paid=true;m.style.display="none";$('next').click()}}
+if(REAL)document.querySelector('.wrap>.demo').textContent='ESSAI · vrai rendez-vous, paiement simulé';
+showModels('');if(LIEN){document.title='Mon rendez-vous · '+SHOP.nom;document.querySelector('.wrap>.demo').hidden=true;$('rdvv').innerHTML='<p class="sub" style="text-align:center;padding-top:60px">Lecture de votre rendez-vous…</p>';go(7);voir()}else go(1);
 </script>
 <script>/* v144 : ouvert dans l’appli Atélio (même page) : bouton pour revenir */
 if(/[?&]retour=1/.test(location.search)){const a=document.createElement('a');a.id='retour';a.href='./?app=resa';a.textContent='‹ Atélio';a.style.cssText='display:inline-block;padding:12px 16px;font:600 16px -apple-system,Arial,sans-serif;color:inherit;text-decoration:none';document.body.prepend(a)}</script>
