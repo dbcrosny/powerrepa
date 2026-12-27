@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261227234333"</script>
+<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261228000938"</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2264%22%20fill%3D%22%230b0b0d%22%2F%3E%3Cg%20transform%3D%22translate(28%2028)%20scale(.78)%22%20fill%3D%22%23ffd60a%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M118%2044%20A84%2084%200%201%200%20174%20190%20L174%20212%20L222%20212%20L222%2044%20L174%2044%20L174%2066%20A84%2084%200%200%200%20118%2044%20Z%20M118%2086%20A42%2042%200%201%201%20118%20170%20A42%2042%200%201%201%20118%2086%20Z%22%2F%3E%3Crect%20x%3D%2291%22%20y%3D%22119%22%20width%3D%2254%22%20height%3D%2218%22%20rx%3D%229%22%20transform%3D%22rotate(-45%20118%20128)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <script>try{(function(){var s=localStorage.getItem('pr-theme2')||'light',B={"neon":"dark","minuit":"dark","graphite":"dark","noel":"dark","papier":"light","ocean":"dark","rubis":"dark","soleil":"dark","sakura":"light","menthe":"light","anas":"dark"},h=document.documentElement;h.dataset.theme=B[s]||s;if(B[s])h.dataset.skin=s})()}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
@@ -125,7 +125,7 @@ html[data-theme=light] .fml-plus{background:color-mix(in srgb,#4d9fff 8%,#fff);b
 </style>
 </head>
 <body>
-<div id="boot" aria-live="polite"><svg class="bnom" viewBox="-10 -24 850 246" role="img" aria-label="Atélio"><g class="bmv"><g class="ba" fill="#ffd60a"><circle class="brg" cx="86" cy="128" r="63" pathLength="100" fill="none" stroke="#ffd60a" stroke-width="42" transform="rotate(-74 86 128)"/><rect class="bst" x="142" y="44" width="48" height="168"/><g class="bf1"><rect class="bvis" x="59" y="119" width="54" height="18" rx="9"/></g></g><g class="blt" fill="#fff"><path d="M236 8 H284 V44 H310 V84 H284 V212 H236 V84 H210 V44 H236 Z"/><g><path d="M462.2 196.8 A84 84 0 1 1 493.9 154 L453.9 141 A42 42 0 1 0 438.1 162.4 Z"/><rect x="368" y="104" width="90" height="36"/><path class="bac" d="M428 -8 H462 L430 30 H402 Z"/></g><rect x="518" y="0" width="48" height="212"/><g><rect x="594" y="44" width="48" height="168"/><circle cx="618" cy="8" r="22"/></g><path fill-rule="evenodd" d="M746 44 A84 84 0 1 1 746 212 A84 84 0 1 1 746 44 Z M746 86 A42 42 0 1 0 746 170 A42 42 0 1 0 746 86 Z"/></g></g><g class="b2x"><g class="b2y"><rect class="b2r" x="-27" y="-9" width="54" height="18" rx="9"/></g></g></svg><p><span class="bcx">Connexion…</span><span class="sig">by Anas</span></p></div>
+<script>try{var lg=localStorage.getItem('pr-logo');if(/^(violet|rose|citron|cuivre|powercount)$/.test(lg||''))document.documentElement.dataset.logo=lg}catch(e){}</script><div id="boot" aria-live="polite"><svg class="bnom" viewBox="-10 -24 850 246" role="img" aria-label="Atélio"><g class="bmv"><g class="ba" fill="#ffd60a"><circle class="brg" cx="86" cy="128" r="63" pathLength="100" fill="none" stroke="#ffd60a" stroke-width="42" transform="rotate(-74 86 128)"/><rect class="bst" x="142" y="44" width="48" height="168"/><g class="bf1"><rect class="bvis" x="59" y="119" width="54" height="18" rx="9"/></g></g><g class="blt" fill="#fff"><path d="M236 8 H284 V44 H310 V84 H284 V212 H236 V84 H210 V44 H236 Z"/><g><path d="M462.2 196.8 A84 84 0 1 1 493.9 154 L453.9 141 A42 42 0 1 0 438.1 162.4 Z"/><rect x="368" y="104" width="90" height="36"/><path class="bac" d="M428 -8 H462 L430 30 H402 Z"/></g><rect x="518" y="0" width="48" height="212"/><g><rect x="594" y="44" width="48" height="168"/><circle cx="618" cy="8" r="22"/></g><path fill-rule="evenodd" d="M746 44 A84 84 0 1 1 746 212 A84 84 0 1 1 746 44 Z M746 86 A42 42 0 1 0 746 170 A42 42 0 1 0 746 86 Z"/></g></g><g class="b2x"><g class="b2y"><rect class="b2r" x="-27" y="-9" width="54" height="18" rx="9"/></g></g></svg><p><span class="bcx">Connexion…</span><span class="sig">by Anas</span></p></div>
 <div id="login" class="login"><div class="lcard">
 <div class="lhead"><div class="lmark" aria-hidden="true"><svg viewBox="0 0 256 256"><path fill="#ffd60a" fill-rule="evenodd" d="M118 44 A84 84 0 1 0 174 190 L174 212 L222 212 L222 44 L174 44 L174 66 A84 84 0 0 0 118 44 Z M118 86 A42 42 0 1 1 118 170 A42 42 0 1 1 118 86 Z"/><g class="vis"><rect fill="#ffd60a" x="91" y="119" width="54" height="18" rx="9" transform="rotate(-45 118 128)"/></g></svg></div><h1>Atélio<span class="sig">by Anas</span></h1><p>Suivi des réparations</p></div>
 <form id="flog" class="lbox" method="post" action="#" autocomplete="on">
@@ -135,28 +135,24 @@ html[data-theme=light] .fml-plus{background:color-mix(in srgb,#4d9fff 8%,#fff);b
 <button class="yel" type="submit" id="lgo">Entrer</button><p id="lerr" class="lerr" hidden></p><p class="lsave">🔐 À la 1<sup>re</sup> connexion, acceptez « Enregistrer le mot de passe » : ensuite Face ID ou Touch ID remplit l’identifiant et le code.</p>
 <div class="lsep"><span>Nouvelle boutique ? Choisissez votre formule</span></div>
 <div class="fmls" aria-label="Formules Atélio">
-<section class="fml"><div class="fml-hd"><span class="fml-ic plus-logo fml-y" aria-hidden="true"></span><div><h3>Atélio <span>Classique</span></h3><p>Pour gérer la boutique au quotidien</p></div><div class="fml-px"><b>Gratuit</b></div></div>
-<ul class="fml-li"><li>🔧 <span><b>Atélio Repa Client</b> : fiches, diagnostics, devis et accord du client par mail</span></li><li>📱 <span><b>Atélio Repa Stock</b> : pièces posées, stock de pièces, inventaire</span></li><li>👥 <span>Toute l’équipe, chacun avec son identifiant et son code</span></li><li>🏷️ <span>Étiquettes DYMO et QR de suivi pour vos clients</span></li><li>📊 <span>Statistiques de la boutique</span></li><li>🛒 <span>LCD Phone et Utopya avec votre propre compte</span></li></ul>
-<button type="button" class="lghost" id="lnew">Créer ma boutique gratuitement</button></section>
-<section class="fml fml-plus"><div class="fml-hd"><span class="fml-ic plus-logo" aria-hidden="true"></span><div><h3>Atélio <b>+</b></h3><p>L’abonnement qui débloque tout</p></div><div class="fml-px"><b>79 €</b><small>par mois</small></div></div>
+<section class="fml"><div class="fml-hd"><span class="fml-ic plus-logo fml-y" aria-hidden="true"></span><div><h3>Atélio <span>Classique</span></h3><p>Pour gérer la boutique au quotidien</p></div><div class="fml-px"><b>29,99 €</b><small>par mois</small></div></div>
+<ul class="fml-li"><li>🔧 <span><b>Atélio Repa Client</b> : fiches, diagnostics, devis et accord du client par mail</span></li><li>📱 <span><b>Atélio Repa Stock</b> : pièces posées, stock de pièces, inventaire</span></li><li>👥 <span>Toute l’équipe, chacun avec son identifiant et son code</span></li><li>🏷️ <span>Étiquettes DYMO et QR de suivi pour vos clients</span></li><li>📊 <span>Statistiques de la boutique</span></li><li>🛒 <span>LCD Phone avec votre propre compte, accès direct au site d’Utopya</span></li></ul>
+<button type="button" class="lghost" id="lnew">Choisir Atélio Classique</button><small class="fml-nt">Gratuit pour les boutiques du réseau DBC.</small></section>
+<section class="fml fml-plus"><div class="fml-hd"><span class="fml-ic plus-logo" aria-hidden="true"></span><div><h3>Atélio <b>+</b></h3><p>L’abonnement qui débloque tout</p></div><div class="fml-px"><b>79,99 €</b><small>par mois</small></div></div>
 <ul class="fml-li"><li>✓ <span><b>Tout Atélio Classique</b></span></li><li>🔌 <span><b>Les fournisseurs de pièces déjà prêts</b> dans votre liste (sinon 100 € chacun), LCD Phone déjà branché</span></li><li>🛒 <span><b>La pièce à commander va dans votre panier</b> chez le fournisseur, il ne reste qu’à payer</span></li><li>🧪 <span><b>Atélio Test</b> : le banc de test des téléphones, sur le MacBook de la boutique</span></li></ul>
 <button type="button" class="fml-go" id="lnewp">Choisir Atélio +</button><small class="fml-nt">Sans paiement en ligne : on vous recontacte pour l’activer.</small></section>
 </div>
 </form>
 <form id="freg" class="lbox" hidden>
-<p class="lsub">Créez le compte de votre boutique. Vous en serez le gérant et pourrez ensuite ajouter votre équipe.</p>
+<p class="lsub">Créez le compte de votre boutique. Une minute suffit : le reste se règle ensuite, à votre rythme.</p>
 <label class="lf"><span>Nom de la boutique</span><input id="rg-nom" class="tx" maxlength="40" placeholder="Ex. : Phone Service" required></label>
-<label class="lf"><span>Adresse</span><input id="rg-adr" class="tx" maxlength="120" autocomplete="street-address"></label>
-<label class="lf"><span>Téléphone</span><input id="rg-tel" class="tx" maxlength="20" inputmode="tel" autocomplete="tel"></label>
+<label class="dbcck"><input type="checkbox" id="rg-dbc"><span><b>Boutique du réseau DBC</b><small>Atélio Classique gratuit et PowerCount relié, une fois votre demande acceptée.</small></span></label>
+<p class="rgplan" id="rg-plan"></p>
 <label class="lf"><span>Mail de la boutique</span><input id="rg-mail" class="tx" type="email" maxlength="80" autocomplete="email" placeholder="Les clients vous répondront ici" required></label>
 <div class="lf rgcode"><span>Confirmer le mail</span><div class="lrow"><button type="button" class="lghost" id="rg-send">📩 Recevoir le code</button><input id="rg-code" class="tx" inputmode="numeric" maxlength="6" placeholder="Code à 6 chiffres" autocomplete="one-time-code" required></div><small id="rg-cmsg" class="rgnote">On envoie un code à ce mail : tapez-le ici pour confirmer qu’il est bon.</small></div>
 <label class="lf"><span>Votre prénom</span><input id="rg-ger" class="tx" maxlength="30" required><small class="rgnote">Votre identifiant de connexion sera fait avec votre prénom et la boutique (ex. sarah.dbcparis) : il s’affichera une fois la boutique créée.</small></label>
 <div class="lrow"><label class="lf"><span>Code gérant</span><input id="rg-pin" type="password" inputmode="numeric" maxlength="8" placeholder="4 à 8 chiffres" required></label>
 <label class="lf"><span>Confirmer</span><input id="rg-pin2" type="password" inputmode="numeric" maxlength="8" placeholder="••••" required></label></div>
-<div class="lf"><span>Vos postes (noms libres)</span><div id="rg-postes" class="posted"></div></div>
-<div class="lf keysbox"><span>Vos comptes fournisseurs <small class="optl">facultatif</small></span><small class="keyhelp">Collez la clé API de <b>votre</b> compte : vos pièces iront dans <b>votre</b> panier, avec vos prix. Rien n’est jamais commandé ni payé tout seul. Vous pourrez aussi les ajouter plus tard dans Réglages.</small>
-<label class="lf"><span>Clé API LCD Phone</span><input id="rg-lcd" class="tx" type="password" autocomplete="off" placeholder="lcd_live_…"><small class="keyhelp">À créer sur <a href="https://www.lcd-phone.com/fr/" target="_blank" rel="noopener">lcd-phone.com</a> › Mon compte › Accès API. Vérifiée tout de suite.</small></label>
-<label class="lf"><span>Clé API Utopya</span><input id="rg-uto" class="tx" type="password" autocomplete="off" placeholder="Clé Utopya"><small class="keyhelp">À demander dans votre compte pro sur <a href="https://www.utopya.fr/" target="_blank" rel="noopener">utopya.fr</a> (ou à votre commercial Utopya). Branchement d’Utopya bientôt.</small></label></div>
 <button class="yel" type="submit" id="rg-go">Créer la boutique</button><p id="rg-err" class="lerr" hidden></p>
 <button type="button" class="lghost" id="rg-back">← J'ai déjà un compte</button>
 </form></div></div>
@@ -254,9 +250,10 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
 </style>
 <button type="button" id="sback" class="sback" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.500-6.500 6.500 6.500 6.500"/></svg>Retour</button>
 <main id="v-board">
-  <button type="button" id="mailwarn" class="mailwarn" hidden>✉️ Ajoutez le mail de votre boutique : sans lui, vous ne recevez pas les réponses de vos clients. <b>Ajouter</b></button>
+  <button type="button" class="confw" data-cfg="repa" hidden></button>
   <div class="toprow"><div class="srch"><input id="q" type="search" autocomplete="off" placeholder="Rechercher : nom, téléphone, IMEI ou n° de fiche" aria-label="Rechercher une fiche"><button type="button" class="qscan" data-scan="q" aria-label="Scanner l’IMEI du téléphone" title="Scanner l’IMEI">📷</button><div id="qres" hidden></div></div>
   <button type="button" id="rvwarn" class="mailwarn" hidden></button>
+  <div class="dbcrqs" hidden></div>
   <div id="rank"></div></div>
   <div id="team"></div>
   <div class="jump" id="jump"></div>
@@ -316,7 +313,8 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
   <div class="seg" id="m-demo" hidden aria-label="Démo : voir comme"><button data-mas="pres">Vu par Rosny</button><button data-mas="client">Vu par une autre boutique</button></div>
   <div id="m-presta"></div><div id="m-list"></div>
 </div></main>
-<main id="v-stock" style="display:none"><div class="in">
+<main id="v-stock" style="display:none">
+  <button type="button" class="confw" data-cfg="stock" hidden></button><div class="in">
   <div class="stseg" role="tablist" aria-label="Atélio Repa Stock"><button type="button" role="tab" data-sttab="tel" aria-selected="true">📱 Téléphones</button><button type="button" role="tab" data-sttab="pcs" aria-selected="false">🧩 Pièces</button><button type="button" role="tab" data-sttab="cmd" aria-selected="false">🛒 Commandes</button><button type="button" role="tab" data-sttab="inv" aria-selected="false">📋 Inventaire</button></div>
   <div id="st-tel">
   <section class="stbox"><h3>Scanner le téléphone réparé</h3>
@@ -400,8 +398,7 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
     <label>Code du gérant (4 à 8 chiffres)<input id="ns-pin" type="password" inputmode="numeric" maxlength="8"></label>
     <div><span style="font-size:13px;color:var(--pm)">Postes de la boutique (noms libres)</span><div id="ns-postes" class="posted"></div></div>
 <div class="lf keysbox"><span>Vos comptes fournisseurs <small class="optl">facultatif</small></span><small class="keyhelp">Collez la clé API de <b>votre</b> compte : vos pièces iront dans <b>votre</b> panier, avec vos prix. Rien n’est jamais commandé ni payé tout seul. Vous pourrez aussi les ajouter plus tard dans Réglages.</small>
-<label class="lf"><span>Clé API LCD Phone</span><input id="ns-lcd" type="password" autocomplete="off" placeholder="lcd_live_…"><small class="keyhelp">À créer sur <a href="https://www.lcd-phone.com/fr/" target="_blank" rel="noopener">lcd-phone.com</a> › Mon compte › Accès API. Vérifiée tout de suite.</small></label>
-<label class="lf"><span>Clé API Utopya</span><input id="ns-uto" type="password" autocomplete="off" placeholder="Clé Utopya"><small class="keyhelp">À demander dans votre compte pro sur <a href="https://www.utopya.fr/" target="_blank" rel="noopener">utopya.fr</a> (ou à votre commercial Utopya). Branchement d’Utopya bientôt.</small></label></div>
+<label class="lf"><span>Clé API LCD Phone</span><input id="ns-lcd" type="password" autocomplete="off" placeholder="lcd_live_…"><small class="keyhelp">À créer sur <a href="https://www.lcd-phone.com/fr/" target="_blank" rel="noopener">lcd-phone.com</a> › Mon compte › Accès API. Vérifiée tout de suite.</small></label></div>
     <div class="ka"><button class="yel" id="ns-go">Créer la boutique</button></div>
   </section>
   <section class="box" aria-labelledby="dy-t">
@@ -476,11 +473,9 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
     </ol>
   </section>
 <section class="box" id="uto-box" aria-labelledby="uto-t">
-    <h2 id="uto-t">Compte Utopya de la boutique <small class="optl">facultatif</small></h2>
-    <p class="phnote" style="margin:0">La clé API de <b>votre</b> compte Utopya pro. Elle servira quand Utopya sera branché (prix et panier, comme LCD Phone). À demander dans votre compte pro sur utopya.fr ou à votre commercial.</p>
-    <div class="stat"><span class="dot"></span><span id="uto-stat">…</span></div>
-    <label>Clé API Utopya<input type="password" id="uto-key" placeholder="À coller ici par le gérant, jamais par mail ou WhatsApp" autocomplete="off"></label>
-    <div class="ka"><button id="uto-save">Enregistrer</button></div>
+    <h2 id="uto-t">Utopya</h2>
+    <p class="phnote" style="margin:0 0 12px">Utopya ne propose pas de connexion avec d’autres logiciels. Vous commandez sur leur site avec votre compte, puis vous touchez « Marquer comme commandé » dans Atélio.</p>
+    <a class="lcdgo" style="color:var(--pt)" href="https://www.utopya.fr/" target="_blank" rel="noopener">Ouvrir utopya.fr</a>
   </section>
 <section class="box" id="fours-box" aria-labelledby="fours-t" hidden>
     <h2 id="fours-t">Mes fournisseurs</h2>
@@ -917,10 +912,10 @@ function lcdBest(m,f,q){const x=LCD[lcdK(m,f)];if(!x||!x.items||!x.items.length)
   return all.find(i=>i.stock==='in_stock')||all[0]}
 window.PR_lcdBest=(items,f,q)=>{const k=lcdK('__t',f);LCD[k]={items};const r=lcdBest('__t',f,q);delete LCD[k];return r};
 /* v162 : hors DBC, seulement les fournisseurs de la boutique (ses comptes + son carnet), jamais de prix estimé */
-const supPx=x=>x.p==null?'prix à voir chez lui':x.p+' € HT'+apiTag(x);
+const supPx=x=>x.p==null?'prix à voir sur son site':x.p+' € HT'+apiTag(x);
 const supOwn=(m,f,id)=>{const o=[];if(SHOPX.lcd){lcdLoad(m,f);const L=lcdBest(m,f,id?(get(id)||{}).q:null);o.push(L?{n:'LCD Phone',p:Math.round(L.prix*100)/100,st:L.stock==='in_stock'?'stock':L.retour?'delai':'rupture',d:L.stock==='in_stock'?0:L.retour?Math.max(1,Math.ceil((new Date(L.retour)-Date.now())/864e5)):1,real:1,nom:L.nom}:{n:'LCD Phone',p:null,st:'delai',d:1})}
-  if(SHOPX.uto)o.push({n:'Utopya',p:null,st:'delai',d:2});for(const x of SHOPX.fours||[])if(!o.some(y=>y.n===x.nom))o.push({n:x.nom,p:null,st:'delai',d:3});o.push({n:'Autre fournisseur',p:null,st:'delai',d:3});return o};
-const suppliers=(m,f,id='')=>{if(!isDbc())return supOwn(m,f,id);const p=Math.round((price(m,f))*0.62);const out=[['LCD Phone',-8,1],['Utopya',6,2]].map(([n,dp,late])=>{const h=hsh(n+m+f+id)%10;const st=h<6?'stock':h<8?'delai':'rupture';return {n,p:p+dp,st,d:st==='stock'?0:late}});
+  o.push({n:'Utopya',p:null,st:'delai',d:2});for(const x of SHOPX.fours||[])if(!o.some(y=>y.n===x.nom))o.push({n:x.nom,p:null,st:'delai',d:3});o.push({n:'Autre fournisseur',p:null,st:'delai',d:3});return o};
+const suppliers=(m,f,id='')=>{if(!isDbc())return supOwn(m,f,id);const p=Math.round((price(m,f))*0.62);const out=[['LCD Phone',-8,1],['Utopya',6,2]].map(([n,dp,late])=>{const h=hsh(n+m+f+id)%10;const st=h<6?'stock':h<8?'delai':'rupture';if(n==='Utopya')return {n,p:null,st:'delai',d:late};   /* v163 : pas d’API chez Utopya, donc plus de prix ni de stock inventés */return {n,p:p+dp,st,d:st==='stock'?0:late}});
   lcdLoad(m,f);const L=lcdBest(m,f,id?(get(id)||{}).q:null);
   if(L){const st=L.stock==='in_stock'?'stock':L.retour?'delai':'rupture';out[0]={n:'LCD Phone',p:Math.round(L.prix*100)/100,st,d:st==='stock'?0:L.retour?Math.max(1,Math.ceil((new Date(L.retour)-Date.now())/864e5)):1,real:1,nom:L.nom}}
   return out};
@@ -1150,7 +1145,7 @@ function renderBoard(){
       ${rows.length>lim?`<button class="more" data-more="${k}">Voir les ${rows.length-lim} autres</button>`:''}</div></section>`}).join('');
 }
 const PT=[['todo','À commander'],['ordered','Commandé'],['received','Reçu']];
-const best=r=>{const ok=suppliers(r.model,r.fault,r.id).filter(x=>x.st!=='rupture').sort((a,b)=>a.d-b.d||(a.p||0)-(b.p||0));return ok[0]||null};
+const best=r=>{const ok=suppliers(r.model,r.fault,r.id).filter(x=>x.st!=='rupture').sort((a,b)=>a.d-b.d||(a.p??1e9)-(b.p??1e9));return ok[0]||null};
 /* v87 (Anas) : la page Pièces montre aussi les pièces commandées pour le stock (Atélio Repa Stock, p.cmd) ; la même page est dans Atélio Repa Stock (onglet Commandes) */
 function stockCmds(){if(typeof STK==='undefined')return [];
   if(!STK.loaded&&!STK.loading&&(TOKEN||DEMO)){try{stDemoFill()}catch(e){}STK.loading=true;stApi('stockList').then(x=>{STK.items=x.items||[];STK.loaded=true}).catch(()=>{}).finally(()=>{STK.loading=false;renderParts()})}
@@ -1187,7 +1182,7 @@ function renderParts(){
     let acts='';
     if(r.ps==='todo'&&r.lcdPick&&r.lcdPick.perso)acts=`<p class="lcdok">✍️ À commander chez <b>${esc(r.lcdPick.four)}</b> : ${esc(r.lcdPick.nom)}${r.lcdPick.prix!=null?' · '+eur(r.lcdPick.prix)+' HT':''}</p><label class="persoj">Reçue dans combien de jours ? <input id="pj-${r.id}" type="number" min="0" max="60" value="3" inputmode="numeric"></label>
       <div class="acts" style="grid-template-columns:minmax(0,1fr) auto auto"><button class="yel" data-ord="${r.id}">Marquer comme commandé</button><button data-rec="${r.id}">Pièce reçue</button><button class="can" data-can="${r.id}">Annulé</button></div>`;
-    else if(r.ps==='todo')acts=`${cartHtml(r)}${isDbc()||SHOPX.lcd?`<a class="lcdgo" href="${esc(window.PR_lcdUrl?PR_lcdUrl(r.model):'https://lcd-phone.com/fr/')}" target="_blank" rel="noopener">🛒 Voir chez LCD Phone · ${esc(short(r.model))}</a>`:''}<select class="supsel" id="sup-${r.id}" aria-label="Fournisseur">${sup.map(x=>`<option value="${esc(x.n)}" ${x.st==='rupture'?'disabled':''} ${b&&b.n===x.n?'selected':''}>${esc(x.n)} · ${supPx(x)} · ${supTxt(x)}</option>`).join('')}</select>
+    else if(r.ps==='todo')acts=`${cartHtml(r)}${isDbc()||SHOPX.lcd?`<a class="lcdgo" href="${esc(window.PR_lcdUrl?PR_lcdUrl(r.model):'https://lcd-phone.com/fr/')}" target="_blank" rel="noopener">🛒 Voir chez LCD Phone · ${esc(short(r.model))}</a>`:''}<a class="lcdgo" href="https://www.utopya.fr/" target="_blank" rel="noopener" data-utocopy="${esc((r.fault||'')+' '+short(r.model))}">Ouvrir Utopya · nom de la pièce copié</a><select class="supsel" id="sup-${r.id}" aria-label="Fournisseur">${sup.map(x=>`<option value="${esc(x.n)}" ${x.st==='rupture'?'disabled':''} ${b&&b.n===x.n?'selected':''}>${esc(x.n)} · ${supPx(x)} · ${supTxt(x)}</option>`).join('')}</select>
       <div class="acts" style="grid-template-columns:minmax(0,1fr) auto auto"><button class="yel" data-ord="${r.id}">Marquer comme commandé</button><button data-rec="${r.id}">Pièce reçue</button><button class="can" data-can="${r.id}">Annulé</button></div>`;
     if(r.ps==='ordered')acts=`<div class="acts"><button class="yel" data-rec="${r.id}">Marquer comme reçu</button><button class="can" data-can="${r.id}">Annulé</button></div>`;
     if(r.ps==='received'&&r.step<6)acts=`<div class="acts"><button class="yel" data-open="${r.id}">Ouvrir la réparation (${esc(STEPS[r.step])})</button><span></span></div>`;
@@ -1682,10 +1677,10 @@ function homeDraw(){const g=$('hm-grid');if(!g)return;const h=new Date().getHour
   $('hm-hello').textContent=(h<5||h>=18?'Bonsoir':'Bonjour')+(nm?' '+nm:'')+' 👋';$('hm-shop').textContent=(typeof SHOP!=='undefined'&&SHOP?SHOP:'')+(DEMO?' · démo':'');
   const op=(S.items||[]).filter(r=>r.step<5),enc=op.length,lt=op.filter(lateOf).length;
   const AP=HOMEAPPS.filter(a=>!a.adm||window.resaOk()||!isDbc()).map(a=>(a.adm&&!isDbc()?Object.assign({},a,{soon:1,d:'Prix et horaires de votre boutique : à configurer'}):a.sup&&!testOk()?Object.assign({},a,{lock:1,d:'Inclus dans Atélio +'}):a.id==='test'&&isMob()?Object.assign({},a,{off:1,d:'À ouvrir sur le MacBook de la boutique'}):a)),T=a=>`<button type="button" class="hm-app ${a.c||''} ${a.soon?'soon':''} ${a.off?'off':''} ${a.lock?'lock':''}" data-home="${a.id}" ${a.lock?'data-plus="1"':''} ${a.soon||a.off?'aria-disabled="true"':''}><span class="hm-ic">${a.ic}</span><span class="hm-t">Atélio <b>${a.n}</b></span><small>${a.id==='repa'&&enc?enc+' en cours'+(lt?' · <b class="hm-late">'+lt+' en retard</b>':''):esc(a.d)}</small>${a.soon?'<span class="hm-soon">⏳ Bientôt</span>':a.lock?'<span class="hm-lock" aria-label="Verrouillé">🔒</span>':a.off?'':'<span class="hm-go" aria-hidden="true">›</span>'}</button>`;const on=AP.filter(a=>!a.soon),so=AP.filter(a=>a.soon);g.innerHTML=on.map(T).join('')+(so.length?'<p class="hm-lbl">Bientôt</p>'+so.map(T).join(''):'');plusDraw()}
-function plusDraw(){const b=$('hm-plus');if(!b)return;const ok=plusOk();b.innerHTML=`<button type="button" class="plus-mini${ok?' on':''}" data-hadm="plus"><span class="plus-logo" aria-hidden="true"></span><span class="plus-mt"><b>Atélio <i>+</i></b><small>${ok?'✓ Actif · fournisseurs et Atélio Test':'Fournisseurs et Atélio Test · 79 €/mois'}</small></span><span class="hm-go" aria-hidden="true">›</span></button>`}
+function plusDraw(){const b=$('hm-plus');if(!b)return;const ok=plusOk();b.innerHTML=`<button type="button" class="plus-mini${ok?' on':''}" data-hadm="plus"><span class="plus-logo" aria-hidden="true"></span><span class="plus-mt"><b>Atélio <i>+</i></b><small>${ok?'✓ Actif · fournisseurs et Atélio Test':'Fournisseurs et Atélio Test · 79,99 €/mois'}</small></span><span class="hm-go" aria-hidden="true">›</span></button>`}
 function plusPage(){const ok=plusOk(),sh=(typeof SHOP!=='undefined'&&SHOP)||'';
-  const mail='mailto:dbcrosny@gmail.com?subject='+encodeURIComponent('Atélio + · '+sh)+'&body='+encodeURIComponent('Bonjour,\n\nJe souhaite passer à Atélio + (79 € par mois) pour la boutique '+sh+'.\n\nMerci');
-  return `<section class="plus${ok?' on':''}" aria-labelledby="plus-t"><div class="plus-hd"><span class="plus-badge"><span class="plus-logo"></span></span><div><h2 id="plus-t">Atélio <b>+</b></h2><p>${ok?'Votre abonnement est actif':'L’abonnement qui débloque tout'}</p></div><div class="plus-px">${ok?'<span class="plus-on">✓ Actif</span>':'<b>79 €</b><small>par mois</small>'}</div></div>
+  const mail='mailto:dbcrosny@gmail.com?subject='+encodeURIComponent('Atélio + · '+sh)+'&body='+encodeURIComponent('Bonjour,\n\nJe souhaite passer à Atélio + (79,99 € par mois) pour la boutique '+sh+'.\n\nMerci');
+  return `<section class="plus${ok?' on':''}" aria-labelledby="plus-t"><div class="plus-hd"><span class="plus-badge"><span class="plus-logo"></span></span><div><h2 id="plus-t">Atélio <b>+</b></h2><p>${ok?'Votre abonnement est actif':'L’abonnement qui débloque tout'}</p></div><div class="plus-px">${ok?'<span class="plus-on">✓ Actif</span>':'<b>79,99 €</b><small>par mois</small>'}</div></div>
   <ul class="plus-li"><li><span>🔌</span><div><b>Les fournisseurs déjà prêts</b><small>Tous les fournisseurs à débloquer (100 € chacun) sont dans votre liste, avec leur branchement au fur et à mesure. LCD Phone marche déjà</small></div>${ok?'<i>✓</i>':'<i>🔒</i>'}</li><li><span>🛒</span><div><b>La pièce va dans votre panier</b><small>Vous la mettez à commander, elle arrive dans le panier de votre compte chez le fournisseur. Vous n’avez plus qu’à payer</small></div>${ok?'<i>✓</i>':'<i>🔒</i>'}</li><li><span>🧪</span><div><b>Atélio Test</b><small>Le banc de test des téléphones, sur le MacBook de la boutique</small></div>${ok?'<i>✓</i>':'<i>🔒</i>'}</li></ul>
   ${ok?'':'<a class="plus-go" href="'+mail+'">Passer à Atélio +</a><p class="plus-nt">On vous recontacte pour l’activer</p>'}</section>`}
 function homeShow(){homeDraw();$('home').hidden=false;document.body.classList.add('at-home');scrollTo(0,0);try{document.title='Atélio'+(SHOP?' · '+SHOP:'')}catch(e){}}
@@ -1720,12 +1715,12 @@ function hfBuild(){const box=$('hm-admb');HF.sub=null;const X=(typeof SHOPX!=='u
   const fl=(X.fours||[]);
   let h=`<div id="hf-list"><h3 class="hf-h">Fournisseurs de pièces</h3><div class="hf-rows">`+
    row('lcd-box','L','lcd','LCD Phone',DEMO?st(0,'Démo'):st(X.lcd,X.lcd?'✓ Connecté':'Clé API à ajouter'))+
-   row('uto-box','U','uto','Utopya',DEMO?st(0,'Démo'):st(X.uto,X.uto?'✓ Clé enregistrée':'Clé API à ajouter'))+
+   row('uto-box','U','uto','Utopya',st(0,'Commande sur leur site'))+
    fl.map(f=>row('fours-box',esc(String(f.nom||'?').charAt(0).toUpperCase()),'own',esc(f.nom||''),st(f.k,f.k?'✓ Clé API enregistrée':'Mon fournisseur'))).join('')+
    ((SUP||DEMO)&&$('pc-box')&&!$('pc-box').hidden?row('pc-box','P','pc','PowerCount',st(0,'Vérification des SAV')):'')+
    `</div><button type="button" class="hf-add" data-hf="fours-box" data-hfadd="1"><span>＋</span> Ajouter un fournisseur</button></div>`;
   box.insertAdjacentHTML('afterbegin',h);
-  ['lcd-box','uto-box','fours-box','pc-box'].forEach(id=>{const n=$(id);if(n&&n.parentNode===box){n.classList.add('hf-page');if(id==='lcd-box'||id==='uto-box')n.classList.add('hf-closed')}});
+  ['lcd-box','uto-box','fours-box','pc-box'].forEach(id=>{const n=$(id);if(n&&n.parentNode===box){n.classList.add('hf-page');if(id==='lcd-box')n.classList.add('hf-closed')}});
   const sb=$('sup-box');if(sb&&sb.parentNode===box){sb.classList.add('hf-lock');const h2=sb.querySelector('h2');if(h2)h2.textContent='Fournisseurs à débloquer'}
   box.classList.add('hf-on');box.classList.remove('hf-in')}
 function hfOpen(k,add){const box=$('hm-admb'),n=$(k);if(!n)return;HF.sub=k;box.classList.add('hf-in');box.querySelectorAll('.hf-page').forEach(p=>p.classList.toggle('hf-show',p===n));
@@ -1778,8 +1773,6 @@ document.addEventListener('click',e=>{
   if(b.id==='t-gear'){gmToggle();return}
   if(b.id==='lcd-check'){if(DEMO){$('lcd-stat').textContent='Démo : rien n’est enregistré.';return}$('lcd-stat').textContent='Test…';const k=$('lcd-key').value.trim();
     const lsh=TEAMSHOP||SHOPID;(k?call('setLcdKey',TOKEN,k,lsh):call('lcdTest',TOKEN,lsh)).then(x=>{$('lcd-key').value='';$('lcd-stat').textContent=x.set?`✓ Connecté · compte ${x.compte}`:'Pas encore de clé';if(lsh===SHOPID){SHOPX.lcd=!!x.set;mailWarn()}for(const q in LCD)delete LCD[q];if(k)setSync('✓ Clé LCD-Phone enregistrée');render()}).catch(e=>{$('lcd-stat').textContent='⚠ '+String(e.message||e).replace(/^Error: /,'')});return}
-  if(b.id==='uto-save'){if(DEMO){$('uto-stat').textContent='Démo : rien n’est enregistré.';return}const k=$('uto-key').value.trim();if(!k){$('uto-stat').textContent='Collez d’abord la clé.';return}const ush=TEAMSHOP||SHOPID;
-    call('setUtoKey',TOKEN,k,ush).then(x=>{$('uto-key').value='';$('uto-stat').textContent='✓ Clé enregistrée · branchement d’Utopya bientôt';if(ush===SHOPID)SHOPX.uto=true;setSync('✓ Clé Utopya enregistrée')}).catch(e=>{$('uto-stat').textContent='⚠ '+String(e.message||e).replace(/^Error: /,'')});return}
   if(b.id==='dy-check'){dySearch();return}
   if(b.id==='dy-test'){$('dy-stat').textContent='Impression de l’étiquette test…';dyPrintCard({id:'TEST',sav:false,name:'Étiquette test',tel:'01 23 45 67 89',model:'iPhone 15',sym:'Test Atélio Repa Client',hist:['aujourd’hui'],due:new Date().toISOString().slice(0,10),price:0}).then(m=>{$('dy-stat').textContent=m}).catch(e=>{$('dy-stat').textContent='⚠ '+(e.message||e)});return}
   if(b.id==='b-new'){$('fm').reset();$('l-symo').hidden=true;$('n-imei').closest('label').hidden=false;lastPc='';$('pc-res').textContent='';pend=[];$('n-phs').innerHTML='';$('n-tech').value=suggest($('n-sym').value);syncPart();syncQ();route();quote();return $('dnew').showModal()}
@@ -1925,7 +1918,7 @@ const purl=id=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'
 let TOKEN=null,ROLE=null,DEMO=false;const pendSave=new Set();
 let SHOPID=null,SUP=false;
 /* v107 : Atélio Test (banc de test sur le Mac) ouvert au gérant et en démo */
-/* v117 : abonnement Atélio Plus (79 €/mois, demande d’Anas) : fournisseurs à cadenas + Atélio Test. Pour l’instant : DBC Rosny 2 et la démo l’ont ; les autres demandent par mail à Anas (pas de paiement en ligne). */
+/* v117 : abonnement Atélio Plus (79,99 €/mois, demande d’Anas) : fournisseurs à cadenas + Atélio Test. Pour l’instant : DBC Rosny 2 et la démo l’ont ; les autres demandent par mail à Anas (pas de paiement en ligne). */
 function plusOk(){try{return !!(DEMO||SUP||SHOPID==='rosny'||(SHOPX&&SHOPX.plus))}catch(e){return false}}
 function testOk(){return plusOk()}
 /* v112 : Atélio Test marche seulement sur le MacBook : sur téléphone/tablette, tuile grisée */
@@ -2415,7 +2408,7 @@ const SUPS=[['carte','Fournisseur carte mère'],['pieces','Fournisseur pièces d
 let SUPSH=null;
 /* v98 (Anas) : carnet de fournisseurs de la boutique + Anas peut ajouter des fournisseurs à cadenas (chacun son prix) */
 let FOURSH=null;
-function fourNames(cur){const L=[...(isDbc()||SHOPX.lcd?['LCD Phone']:[]),...(isDbc()||SHOPX.uto?['Utopya']:[]),...((SHOPX&&SHOPX.fours)||[]).map(f=>f.nom),'Autre'];if(cur&&!L.includes(cur))L.splice(L.length-1,0,cur);return L}
+function fourNames(cur){const L=[...(isDbc()||SHOPX.lcd?['LCD Phone']:[]),'Utopya',...((SHOPX&&SHOPX.fours)||[]).map(f=>f.nom),'Autre'];if(cur&&!L.includes(cur))L.splice(L.length-1,0,cur);return L}
 function fDraw(sh){const el=$('fours-list');if(!el)return;FOURSH={id:sh.id,list:(sh.fours||[]).slice(),kopen:FOURSH&&FOURSH.id===sh.id?FOURSH.kopen:null};const L=FOURSH.list,ed=FOURSH.ed;
   el.innerHTML=(L.length?L.map(f=>`<div class="supc"><span class="supi">🏷️</span><span class="supt"><b>${esc(f.nom)}</b><small>${[f.tel?'<a href="tel:'+esc(f.tel.replace(/[^0-9+]/g,''))+'">📞 '+esc(f.tel)+'</a>':'',f.mail?'<a href="mailto:'+esc(f.mail)+'">✉ '+esc(f.mail)+'</a>':'',f.site?'<a href="'+esc(/^https?:/i.test(f.site)?f.site:'https://'+f.site)+'" target="_blank" rel="noopener">🌐 Site</a>':''].filter(Boolean).join(' · ')}${f.note?'<br>'+esc(f.note):''}<br>${f.k?'🔑 Clé API enregistrée'+(f.api?' · '+esc(f.api.replace(/^https:\/\//,'')):''):'<span style="opacity:.7">Pas de clé API</span>'}</small></span><span class="fkact"><button type="button" class="lnk" data-fkey="${esc(f.id)}">🔑 ${f.k?'Clé API':'Ajouter la clé API'}</button><button type="button" class="lnk" data-fdel="${esc(f.id)}">Retirer</button></span>${FOURSH.kopen===f.id?`<span class="fkrow"><input id="fk-api" maxlength="200" placeholder="Adresse de l’API (https://…)" value="${esc(f.api||'')}"><input id="fk-key" type="password" autocomplete="off" placeholder="${f.k?'Nouvelle clé (vide = garder)':'Clé API'}"><span class="fkbtn"><button type="button" class="yel" data-fksave="${esc(f.id)}">Enregistrer</button>${f.k?`<button type="button" class="lnk" data-fkdel="${esc(f.id)}">Effacer la clé</button>`:''}</span></span>`:''}</div>`).join(''):'<p class="stnote">Aucun fournisseur pour l’instant.</p>')
   +`<details class="tuto" id="f-add"><summary>➕ Ajouter un fournisseur</summary>
@@ -2447,9 +2440,9 @@ function supDraw(sh){SUPSH=sh;try{fDraw(sh.id===SHOPID||DEMO?Object.assign({four
   const ALL=supListOf(sh),BASE=ALL.filter(x=>x.base!==false);
   const rq=sh.supReq,left=BASE.filter(({id})=>!have.includes(id)),pack=left.length===BASE.length?350:left.length*100;
   const card=(ic,t,sub,right)=>`<div class="supc"><span class="supi">${ic}</span><span class="supt"><b>${t}</b><small>${sub}</small></span>${right||''}</div>`;
-  let h=card('✅','LCD Phone','Inclus · votre clé se met dans « Compte LCD Phone » ci-dessus')+card('✅','Utopya',(own||DEMO)&&SHOPX.uto?'Inclus · ✓ votre clé est enregistrée · branchement en préparation':'Inclus · votre clé se met dans « Compte Utopya » · branchement en préparation');
+  let h=card('✅','LCD Phone','Inclus · votre clé se met dans « Compte LCD Phone » ci-dessus')+card('✅','Utopya','Inclus · commande sur leur site (ils n’ont pas de connexion avec les logiciels)');
   const sxForm=(SUP||DEMO)?`<details class="tuto"><summary>➕ Ajouter un fournisseur à la liste à cadenas <small class="optl">vous seul</small></summary><label>Description (le nom viendra plus tard)<input id="sx-d" maxlength="80" placeholder="ex. Fournisseur écrans iPad"></label><label>Prix pour le débloquer (€, une seule fois)<input id="sx-p" inputmode="numeric" value="100"></label><div class="ka"><button type="button" class="yel" id="sx-add">Ajouter à la liste</button></div><p class="stnote">Il apparaît aussitôt chez toutes les boutiques, avec un 🔒. L’offre « les 5 d’un coup » ne concerne que les 5 de départ.</p></details>`:'';
-  h='<p class="plus-in">Tous inclus dans <b>Atélio +</b> · 79 €/mois</p>'+h;
+  h='<p class="plus-in">Tous inclus dans <b>Atélio +</b> · 79,99 €/mois</p>'+h;
   if(rosny){el.innerHTML=h+'<p class="stnote">DBC Rosny 2 a tous les fournisseurs.</p>'+ALL.filter(x=>x.base===false).map(x=>card('🔒',esc(x.d),'Ajouté par vous · '+x.prix+' € · une seule fois',`<button type="button" class="lnk" data-sxdel="${esc(x.id)}">Retirer</button>`)).join('')+sxForm;return}
   if(left.length&&!admin)h+=`<div class="supoff"><div><b>🔓 Les ${left.length===BASE.length?'5':left.length} d’un coup : ${pack} €</b><small>${left.length===BASE.length?'au lieu de 500 € · ':''}une seule fois</small></div><button type="button" class="yel" data-supask="pack">Débloquer</button></div>`;
   h+=ALL.map(({id,d,prix,base})=>{const ok=have.includes(id);prix=prix||100;
@@ -2457,15 +2450,21 @@ function supDraw(sh){SUPSH=sh;try{fDraw(sh.id===SHOPID||DEMO?Object.assign({four
     return card(ok?'🔓':'🔒',esc(d),ok?'Débloqué · branchement bientôt':prix+' € · une seule fois'+(base===false?' · hors offre':''),right)}).join('');
   if(DEMO)h+=sxForm;
   if(rq&&!admin)h+=`<p class="stnote">📩 Demande envoyée le ${new Date(rq.at).toLocaleDateString('fr-FR')} (${rq.prix} €) : on vous recontacte pour le paiement, puis débloque.</p>`;
-  if(admin)h=`<div class="plusadm"><span class="plus-logo" aria-hidden="true"></span><span class="supt"><b>Atélio + pour ${esc(sh.nom||'')}</b><small>79 €/mois · tous les fournisseurs + Atélio Test</small></span><label class="supck"><input type="checkbox" id="plus-ck" ${sh.plus?'checked':''}> Actif</label></div><div class="ka"><button type="button" id="plus-save">Enregistrer Atélio +</button></div><div class="plusadm"><span class="supt"><b>Boutique du réseau DBC</b><small>Coché : prix, LCD Phone, micro-soudure et classement de DBC. Décoché : rien de DBC, la boutique met les siens.</small></span><label class="supck"><input type="checkbox" id="dbc-ck" ${sh.dbc?'checked':''}> DBC</label></div><div class="ka"><button type="button" id="dbc-save">Enregistrer</button></div>`+h;
+  if(admin)h=`<div class="plusadm"><span class="plus-logo" aria-hidden="true"></span><span class="supt"><b>Atélio + pour ${esc(sh.nom||'')}</b><small>79,99 €/mois · tous les fournisseurs + Atélio Test</small></span><label class="supck"><input type="checkbox" id="plus-ck" ${sh.plus?'checked':''}> Actif</label></div><div class="ka"><button type="button" id="plus-save">Enregistrer Atélio +</button></div><div class="plusadm"><span class="supt"><b>Boutique du réseau DBC</b><small>Coché : prix, LCD Phone, micro-soudure et classement de DBC. Décoché : rien de DBC, la boutique met les siens.</small></span><label class="supck"><input type="checkbox" id="dbc-ck" ${sh.dbc?'checked':''}> DBC</label></div><div class="ka"><button type="button" id="dbc-save">Enregistrer</button></div>`+h;
   if(admin)h+=(rq?`<p class="stnote">📩 Demande de ${esc(rq.by||'')} le ${new Date(rq.at).toLocaleDateString('fr-FR')} : ${rq.what==='pack'?'offre':'1 fournisseur'} · ${rq.prix} €</p>`:'')+'<div class="ka"><button type="button" class="yel" id="sup-save">Enregistrer les déblocages</button></div>';
   else h+='<p class="stnote">Pas de paiement en ligne : « Débloquer » envoie votre demande, et on vous recontacte.</p>';
   el.innerHTML=h}
-function mailWarn(){const w=$('mailwarn');if(!w)return;
-  const todo=[];if(!SHOPX.tva)todo.push('n° de TVA');if(!SHOPX.siren)todo.push('SIREN');if(!SHOPX.lcd&&isDbc())todo.push('compte LCD Phone');
-  if(DEMO||!TOKEN||SHOPID==='rosny'||ME_POSTE!=='gerant'||(SHOPMAIL&&!todo.length)){w.hidden=true;return}
-  w.innerHTML=!SHOPMAIL?'✉️ Ajoutez le mail de votre boutique : sans lui, vous ne recevez pas les réponses de vos clients. <b>Ajouter</b>'
-    :'📝 <b class="mwt">À faire</b> (facultatif, mais c’est mieux) : '+todo.join(', ')+'. <b>Compléter</b>';w.hidden=false}
+/* v163 (Anas) : une boutique a coché « réseau DBC » à l’inscription : Accepter / Refuser sur l’accueil et le tableau ; chez elle, « demande en attente » */
+let DBCREQS=[];
+function dbcReqDraw(){const h=DEMO||!TOKEN?'':DBCREQS.map(x=>`<div class="dbcrq"><span><b>${esc(x.nom)}</b> demande à rejoindre le réseau DBC<small>${esc([x.by,x.tel,x.mail,x.adresse].filter(Boolean).join(' · '))}</small></span><span class="dbcrb"><button type="button" class="yel" data-dbcok="${esc(x.id)}">Accepter</button><button type="button" data-dbcno="${esc(x.id)}">Refuser</button></span></div>`).join('')||(SHOPX.dbcReq&&ME_POSTE==='gerant'?'<div class="dbcrq"><span><b>Réseau DBC : demande envoyée</b><small>Vous recevrez un mail dès qu’elle est acceptée ou refusée. En attendant, vous pouvez utiliser Atélio.</small></span></div>':'');
+  document.querySelectorAll('.dbcrqs').forEach(n=>{n.innerHTML=h;n.hidden=!h})}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-dbcok],[data-dbcno]');if(!b)return;const on=!!b.dataset.dbcok,id=b.dataset.dbcok||b.dataset.dbcno,x=DBCREQS.find(y=>y.id===id);if(!x)return;
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=on?'Oui, accepter ?':'Oui, refuser ?';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent=on?'Accepter':'Refuser'}},5000);return}
+  b.disabled=true;try{await call('dbcSet',TOKEN,id,on);DBCREQS=DBCREQS.filter(y=>y.id!==id);dbcReqDraw();setSync(on?'✓ '+x.nom+' est dans le réseau DBC':'Demande de '+x.nom+' refusée')}catch(er){terr(er);b.disabled=false}});
+window.PR_C={get TOKEN(){return TOKEN},get SHOPID(){return SHOPID},get SHOPX(){return SHOPX},get SHOPMAIL(){return SHOPMAIL},get POSTE(){return ME_POSTE},get DEMO(){return DEMO},esc,call:(...a)=>call(...a),terr:x=>terr(x),showTeam:t=>showTeam(t),lcd0:()=>{for(const q in LCD)delete LCD[q]}};   // pour le parcours « Finir la configuration »
+/* Utopya : on copie le nom de la pièce, à coller dans leur recherche (leurs conditions interdisent tout accès automatique) */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-utocopy]');if(!a)return;try{navigator.clipboard.writeText(a.dataset.utocopy).then(()=>setSync('✓ « '+a.dataset.utocopy+' » copié : collez-le dans la recherche d’Utopya'),()=>{})}catch(x){}});
+function mailWarn(){try{window.confDraw()}catch(e){}}   // v163 : bandeau « Finir la configuration »
 /* v55 (choix d’Anas) : boutique sans micro-soudure sur place = elle passe par un prestataire (DBC Rosny 2 ou les siens) */
 const noMicro=()=>!DEMO&&SHOPID!=='rosny'&&!TECHS.some(t=>t.micro&&t.people.length);
 const microOk=()=>DEMO||(!!TOKEN&&(SHOPID!=='rosny'||ME_POSTE==='gerant'||ME_POSTE==='micro'));
@@ -2583,13 +2582,13 @@ async function pull(){if(!TOKEN||busy)return;busy=true;
   busy=false}
 /* v124 (Anas : « trop long à arriver après l’accord ») : tant qu’une fiche attend l’accord du client, le tableau se relit toutes les 4 s (au lieu de 20 s). */
 setInterval(()=>{try{if(TOKEN&&!DEMO&&!document.hidden&&S.items.some(r=>r.acc&&r.step<5))pull()}catch(e){}},4000);
-function relog(){TOKEN=null;RV.items=null;rvWarn();LIV={};livAt=0;try{if($('hm-adm')&&!$('hm-adm').hidden)hAdmClose()}catch(e){}try{sessionStorage.removeItem('pr-home')}catch(e){}if($('home')){$('home').hidden=true;document.body.classList.remove('at-home')}document.querySelectorAll('dialog[open]').forEach(d=>d.close());try{localStorage.removeItem('atelier-tok')}catch(e){}showLogin()}
+function relog(){TOKEN=null;try{confDraw()}catch(e){}DBCREQS=[];dbcReqDraw();RV.items=null;rvWarn();LIV={};livAt=0;try{if($('hm-adm')&&!$('hm-adm').hidden)hAdmClose()}catch(e){}try{sessionStorage.removeItem('pr-home')}catch(e){}if($('home')){$('home').hidden=true;document.body.classList.remove('at-home')}document.querySelectorAll('dialog[open]').forEach(d=>d.close());try{localStorage.removeItem('atelier-tok')}catch(e){}showLogin()}
 /* v130 (Anas) : connexion = identifiant personnel + code, plus de liste des boutiques. L’identifiant est retenu sur ce téléphone (pr-user). */
 async function showLogin(){$('login').hidden=false;$('lerr').hidden=true;$('lpin').value='';$('lpin2').value='';$('lpin2').hidden=true;$('lgo').disabled=false;$('lgo').textContent='Entrer';$('lmsg').textContent='Code';
   let u='';try{u=localStorage.getItem('pr-user')||''}catch(e){}$('luser').value=u;setTimeout(()=>{try{(u?$('lpin'):$('luser')).focus()}catch(e){}},50)}
 let bootT=0,bootE=0;function bootOn(now){const b=$('boot');if(!b)return;clearTimeout(bootE);b.classList.remove('run');void b.offsetWidth;b.classList.add('run');if(now){b.style.transition='none';b.classList.add('on');b.offsetWidth;b.style.transition=''}b.classList.add('on');clearTimeout(bootT);bootT=setTimeout(bootOff,20000)}
 function bootOff(){const b=$('boot');if(b)b.classList.remove('on');clearTimeout(bootT);clearTimeout(bootE);bootE=setTimeout(()=>{if(b)b.classList.remove('run')},600)}
-function enter(tok,me){SHOPMAIL=(me.shop&&me.shop.mail)||'';SHOPX={tva:(me.shop&&me.shop.tva)||'',siren:(me.shop&&me.shop.siren)||'',lcd:!!(me.shop&&(me.shop.lcd||me.shop.id==='rosny')),sups:(me.shop&&me.shop.sups)||[],supList:(me.shop&&me.shop.supList)||null,uto:!!(me.shop&&me.shop.uto),fours:(me.shop&&me.shop.fours)||[],plus:!!(me.shop&&me.shop.plus),dbc:me.shop&&me.shop.dbc};PRESTA=(me.shop&&me.shop.presta)||[];ME_POSTE=me.poste||'';ME_U=me.u||'';MPOLE={pres:false,items:[],loaded:false};TOKEN=tok;TEAMSHOP=null;ROLE=me.role;ME_NAME=me.nom;SHOPID=me.shop.id;SUP=!!me.sup;anasSkin(SUP&&/^anas\b/i.test(String(me.nom||'')));SHOP=me.shop.nom;try{localStorage.setItem('atelier-tok',JSON.stringify({tok}));localStorage.setItem('pr-shop',SHOPID)}catch(e){}
+function enter(tok,me){SHOPMAIL=(me.shop&&me.shop.mail)||'';SHOPX={tva:(me.shop&&me.shop.tva)||'',siren:(me.shop&&me.shop.siren)||'',lcd:!!(me.shop&&(me.shop.lcd||me.shop.id==='rosny')),sups:(me.shop&&me.shop.sups)||[],supList:(me.shop&&me.shop.supList)||null,uto:!!(me.shop&&me.shop.uto),fours:(me.shop&&me.shop.fours)||[],plus:!!(me.shop&&me.shop.plus),dbc:me.shop&&me.shop.dbc,dbcReq:(me.shop&&me.shop.dbcReq)||null,formule:(me.shop&&me.shop.formule)||'',adresse:(me.shop&&me.shop.adresse)||'',tel:(me.shop&&me.shop.tel)||'',avisOk:!!(me.shop&&me.shop.avisOk),conf:(me.shop&&me.shop.conf)||[],nb:(me.team||[]).length};DBCREQS=me.sup&&me.dbcReqs||[];setTimeout(dbcReqDraw,0);PRESTA=(me.shop&&me.shop.presta)||[];ME_POSTE=me.poste||'';ME_U=me.u||'';MPOLE={pres:false,items:[],loaded:false};TOKEN=tok;TEAMSHOP=null;ROLE=me.role;ME_NAME=me.nom;SHOPID=me.shop.id;SUP=!!me.sup;anasSkin(SUP&&/^anas\b/i.test(String(me.nom||'')));SHOP=me.shop.nom;try{localStorage.setItem('atelier-tok',JSON.stringify({tok}));localStorage.setItem('pr-shop',SHOPID)}catch(e){}
   setTeam(me.team,me.postes);fillTechs();$('shopname').textContent=SHOP;document.title='Atélio · '+SHOP;
   for(const k of Object.keys(last))delete last[k];S.items=S.items.filter(()=>false);
   const kd=(posteOf(me.poste)||{}).kind;S.me=me.poste==='gerant'?'all':kd==='commandes'?BUYER:posteOf(me.poste)?techN(me.poste):'Atelier';if(kd==='commandes')S.view='parts';else if(me.poste!=='gerant'&&S.view==='set')S.view='board';
@@ -2601,8 +2600,9 @@ $('flog').addEventListener('submit',async e=>{e.preventDefault();const u=$('luse
 function credSave(u,pin){try{if(window.PasswordCredential&&navigator.credentials&&navigator.credentials.store)navigator.credentials.store(new PasswordCredential({id:u,password:pin,name:u})).catch(()=>{})}catch(e){}}
 const lerr=(id,x)=>{$(id).textContent=String(x&&x.message||x).replace(/^Error: /,'');$(id).hidden=false};
 /* v131 (Anas) : 2 formules avant la connexion. Atélio + : même création, puis la page Atélio + s’ouvre pour la demander. */
-let REGPLAN='';$('lnewp').addEventListener('click',()=>{REGPLAN='plus';$('lnew').click();REGPLAN='plus'});
-$('lnew').addEventListener('click',()=>{REGPLAN='';$('flog').hidden=true;$('freg').hidden=false;postEd($('rg-postes'),[{nom:'Atelier réparation',kind:'repa'},{nom:'Commandes',kind:'commandes'}]);$('rg-err').hidden=true;$('rg-nom').focus()});
+let REGPLAN='';const regPlan=()=>{const d=$('rg-dbc').checked,p=REGPLAN==='plus';$('rg-plan').innerHTML=p?'Formule : <b>Atélio + · 79,99 € par mois</b>'+(d?' (seul Atélio Classique est gratuit pour le réseau DBC)':''):d?'Formule : <b>Atélio Classique · gratuit</b> si votre demande est acceptée, sinon 29,99 € par mois':'Formule : <b>Atélio Classique · 29,99 € par mois</b>'};
+$('rg-dbc').addEventListener('change',regPlan);$('lnewp').addEventListener('click',()=>{$('lnew').click();REGPLAN='plus';regPlan()});
+$('lnew').addEventListener('click',()=>{REGPLAN='';$('rg-dbc').checked=false;regPlan();$('flog').hidden=true;$('freg').hidden=false;$('rg-err').hidden=true;$('rg-nom').focus()});
 $('sup-list').addEventListener('click',async e=>{const a=e.target.closest('[data-supask]'),sv=e.target.closest('#sup-save'),ps=e.target.closest('#plus-save'),db=e.target.closest('#dbc-save');if(!a&&!sv&&!ps&&!db)return;e.stopPropagation();
   if(DEMO){setSync('Démo : rien n’est envoyé.');return}
   if(db){db.disabled=true;try{const on=$('dbc-ck').checked;showTeam(await call('dbcSet',TOKEN,SUPSH.id,on));setSync('✓ '+SUPSH.nom+(on?' : boutique DBC':' : boutique hors DBC'))}catch(x){terr(x)}db.disabled=false;return}
@@ -2617,14 +2617,13 @@ $('rg-send').addEventListener('click',async()=>{const m=$('rg-mail').value.trim(
 $('rg-back').addEventListener('click',()=>{$('freg').hidden=true;$('flog').hidden=false;$('lpin').focus()});
 $('freg').addEventListener('submit',async e=>{e.preventDefault();$('rg-err').hidden=true;const pin=$('rg-pin').value.trim();
   if(!/^\d{6}$/.test($('rg-code').value.trim()))return lerr('rg-err','Touchez « Recevoir le code », puis tapez le code à 6 chiffres reçu par mail.');if(!/^\d{4,8}$/.test(pin))return lerr('rg-err','Le code doit faire 4 à 8 chiffres.');if(pin!==$('rg-pin2').value.trim())return lerr('rg-err','Les deux codes ne sont pas pareils.');
-  $('rg-go').disabled=true;try{const r=await call('registerShop',{nom:$('rg-nom').value.trim(),adresse:$('rg-adr').value.trim(),tel:$('rg-tel').value.trim(),gerant:$('rg-ger').value.trim(),mail:$('rg-mail').value.trim(),code:$('rg-code').value.trim(),pin,postes:readPostes($('rg-postes')),lcdKey:$('rg-lcd').value.trim(),utoKey:$('rg-uto').value.trim()});
-    ['rg-nom','rg-adr','rg-tel','rg-mail','rg-code','rg-ger','rg-pin','rg-pin2'].forEach(i=>$(i).value='');$('freg').hidden=true;$('flog').hidden=false;
-    try{if(r.u)localStorage.setItem('pr-user',r.u)}catch(x){}enter(r.token,await call('whoami',r.token));const idt=r.u||ME_U;if(REGPLAN==='plus'){REGPLAN='';try{homeShow();hAdm('plus')}catch(x){}setSync('✓ Boutique créée. Votre identifiant : '+idt+' (notez-le). Touchez « Passer à Atélio + » pour l’activer.')}else{$('t-set').click();setSync('✓ Boutique créée. Votre identifiant de connexion : '+idt+' (notez-le). Ajoutez maintenant votre équipe ci-dessous.')}}catch(x){lerr('rg-err',x)}$('rg-go').disabled=false});
+  $('rg-go').disabled=true;try{const r=await call('registerShop',{nom:$('rg-nom').value.trim(),gerant:$('rg-ger').value.trim(),mail:$('rg-mail').value.trim(),code:$('rg-code').value.trim(),pin,dbc:$('rg-dbc').checked,plan:REGPLAN==='plus'?'plus':'classique'});
+    ['rg-nom','rg-mail','rg-code','rg-ger','rg-pin','rg-pin2'].forEach(i=>$(i).value='');$('freg').hidden=true;$('flog').hidden=false;
+    try{if(r.u)localStorage.setItem('pr-user',r.u)}catch(x){}enter(r.token,await call('whoami',r.token));const idt=r.u||ME_U;const pl=REGPLAN==='plus';REGPLAN='';window.confHello(idt,pl)}catch(x){lerr('rg-err',x)}$('rg-go').disabled=false});
 $('b-out').addEventListener('click',()=>{const t=TOKEN;relog();if(t)call('logout',t).catch(()=>{})});
 
 async function loadPc(){dyRelayStat();try{const s=await call('pcStatus',TOKEN);$('pc-stat').textContent=s.set?'✓ Lien enregistré':'Pas encore de lien'}catch(e){}
-  try{const l=await call('lcdStatus',TOKEN,TEAMSHOP||SHOPID);$('lcd-stat').textContent=l.set?'✓ Clé enregistrée (« Enregistrer et tester » pour vérifier)':'Pas encore de clé'}catch(e){}
-  $('uto-stat').textContent=DEMO?'Démo : pas de clé':(TEAMSHOP&&TEAMSHOP!==SHOPID?(TEAMUTO?'✓ Clé enregistrée':'Pas encore de clé'):(SHOPX.uto?'✓ Clé enregistrée · branchement d’Utopya bientôt':'Pas encore de clé'))}
+  try{const l=await call('lcdStatus',TOKEN,TEAMSHOP||SHOPID);$('lcd-stat').textContent=l.set?'✓ Clé enregistrée (« Enregistrer et tester » pour vérifier)':'Pas encore de clé'}catch(e){}}
 let TEAMSHOP=null,TEAMUTO=false,ME_U='';
 let POSTES=[['gerant','Gérant'],['atelier','Atelier répa'],['micro','Micro-soudure'],['commandes','Commandes']];
 const KINDS=[['repa','Réparation'],['micro','Micro-soudure'],['commandes','Commandes de pièces']];
@@ -2633,22 +2632,21 @@ function postEd(el,list){el.innerHTML=list.map(p=>`<div class="postrow" data-pid
 const readPostes=el=>[...el.querySelectorAll('.postrow')].map(r=>({id:r.dataset.pid,nom:r.querySelector('[data-f=pnom]').value.trim(),kind:r.querySelector('[data-f=pkind]').value}));
 const terr=x=>setSync('⚠ '+String(x&&x.message||x).replace(/^Error: /,''),true);
 async function loadPins(){loadPc();if(!$('ns-postes').children.length)postEd($('ns-postes'),[{nom:'Atelier réparation',kind:'repa'},{nom:'Commandes',kind:'commandes'}]);$('pc-box').hidden=!SUP;$('lcd-box').hidden=ME_POSTE!=='gerant';$('sup-box').hidden=ME_POSTE!=='gerant';$('fours-box').hidden=ME_POSTE!=='gerant';$('newshop-box').hidden=!SUP;try{showTeam(await call('team',TOKEN,TEAMSHOP||SHOPID))}catch(e){}}
-function showTeam(t){TEAMSHOP=t.shop.id;TEAMUTO=!!t.shop.uto;try{$('uto-stat').textContent=t.shop.uto?'✓ Clé enregistrée · branchement d’Utopya bientôt':'Pas encore de clé'}catch(e){}$('shoppick').hidden=true;POSTES=[['gerant','Gérant'],...(t.postes||[]).map(p=>[p.id,p.nom])];postEd($('postes'),t.postes||[]);$('ne-poste').innerHTML=POSTES.map(([v,l],i)=>`<option value="${esc(v)}" ${i===1?'selected':''}>${esc(l)}</option>`).join('');
+function showTeam(t){TEAMSHOP=t.shop.id;TEAMUTO=!!t.shop.uto;$('shoppick').hidden=true;POSTES=[['gerant','Gérant'],...(t.postes||[]).map(p=>[p.id,p.nom])];postEd($('postes'),t.postes||[]);$('ne-poste').innerHTML=POSTES.map(([v,l],i)=>`<option value="${esc(v)}" ${i===1?'selected':''}>${esc(l)}</option>`).join('');
   if(t.shops){$('shoppick').hidden=t.shops.length<2;$('t-shop').innerHTML=t.shops.map(x=>`<option value="${esc(x.id)}" ${x.id===t.shop.id?'selected':''}>${esc(x.nom)}</option>`).join('')}
   $('pins').innerHTML=t.emps.map(e=>`<div class="emprow" data-emp="${esc(e.id)}"><input data-f="nom" value="${esc(e.nom)}" aria-label="Prénom" maxlength="30"><input data-f="u" value="${esc(e.u||'')}" aria-label="Identifiant de connexion" title="Identifiant de connexion" placeholder="Identifiant" maxlength="30" autocapitalize="none" autocorrect="off" spellcheck="false"><select data-f="poste" aria-label="Poste">${POSTES.map(([v,l])=>`<option value="${esc(v)}" ${v===e.poste?'selected':''}>${esc(l)}</option>`).join('')}</select><input data-f="pin" type="password" inputmode="numeric" maxlength="8" placeholder="${e.set?'Nouveau code (facultatif)':'Code à créer'}" aria-label="Code"><div class="ka"><button data-saveemp>Enregistrer</button>${e.id===t.me?'':'<button class="can" data-delemp>Supprimer</button>'}</div>${e.set?'':'<small style="color:var(--warn)">Pas encore de code : cette personne ne peut pas se connecter.</small>'}</div>`).join('');
   const sh=t.shop;$('s-nom').value=sh.nom;$('s-adr').value=sh.adresse;$('s-tel').value=sh.tel;$('s-mail').value=sh.mail||'';$('s-tva').value=sh.tva||'';$('s-siren').value=sh.siren||'';$('s-avis').value=sh.avis;$('s-note').value=sh.note;
-  supDraw(sh);if(sh.id===SHOPID){SHOPMAIL=sh.mail||'';SHOPX={tva:sh.tva||'',siren:sh.siren||'',lcd:!!sh.lcd,uto:!!sh.uto,sups:sh.sups||[],supList:sh.supList||SHOPX.supList||null,fours:sh.fours||[],plus:!!sh.plus,dbc:sh.dbc};mailWarn();setTeam(t.emps,t.postes);fillTechs();SHOP=sh.nom;$('shopname').textContent=SHOP;render()}}
+  supDraw(sh);if(sh.id===SHOPID){SHOPMAIL=sh.mail||'';SHOPX={tva:sh.tva||'',siren:sh.siren||'',lcd:!!sh.lcd,uto:!!sh.uto,sups:sh.sups||[],supList:sh.supList||SHOPX.supList||null,fours:sh.fours||[],plus:!!sh.plus,dbc:sh.dbc,dbcReq:sh.dbcReq||null,formule:sh.formule||'',adresse:sh.adresse||'',tel:sh.tel||'',avisOk:!!sh.avis,conf:sh.conf||[],nb:t.emps.length};mailWarn();dbcReqDraw();setTeam(t.emps,t.postes);fillTechs();SHOP=sh.nom;$('shopname').textContent=SHOP;render()}}
 $('pins').addEventListener('click',async e=>{const row=e.target.closest('[data-emp]');if(!row)return;e.stopPropagation();const g=k=>row.querySelector(`[data-f="${k}"]`).value.trim();
   if(e.target.closest('[data-saveemp]')){try{showTeam(await call('saveEmp',TOKEN,TEAMSHOP,{id:row.dataset.emp,nom:g('nom'),poste:g('poste'),u:g('u')},g('pin')));setSync('✓ Modifications enregistrées pour '+g('nom')+' · identifiant '+g('u').toLowerCase())}catch(x){terr(x)}}
   const d=e.target.closest('[data-delemp]');if(d){if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Confirmer : supprimer '+g('nom');return}
     try{const n=g('nom');showTeam(await call('delEmp',TOKEN,TEAMSHOP,row.dataset.emp));setSync('✓ '+n+' ne fait plus partie de l’équipe')}catch(x){terr(x)}}});
 $('ne-add').addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();try{const n=$('ne-nom').value.trim();const t=await call('saveEmp',TOKEN,TEAMSHOP,{nom:n,poste:$('ne-poste').value,u:$('ne-u').value.trim()},$('ne-pin').value.trim());showTeam(t);const ne=(t.emps||[]).slice().reverse().find(x=>x.nom===n)||{};$('ne-nom').value='';$('ne-u').value='';$('ne-pin').value='';setSync('✓ '+n+' peut se connecter · identifiant : '+(ne.u||'?')+' + son code')}catch(x){terr(x)}});
-$('mailwarn').addEventListener('click',()=>{$('t-set').click();setTimeout(()=>{const m=!SHOPMAIL?$('s-mail'):!SHOPX.tva?$('s-tva'):!SHOPX.siren?$('s-siren'):$('lcd-key');if(m){m.scrollIntoView({block:'center'});m.focus()}},300)});
 $('po-save').addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();try{showTeam(await call('savePostes',TOKEN,TEAMSHOP,readPostes($('postes'))));setSync('✓ Postes enregistrés')}catch(x){terr(x)}});
 $('t-shop').addEventListener('change',async()=>{try{showTeam(await call('team',TOKEN,$('t-shop').value))}catch(x){terr(x)}});
 $('s-save').addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();try{showTeam(await call('saveShop',TOKEN,TEAMSHOP,{nom:$('s-nom').value,adresse:$('s-adr').value,tel:$('s-tel').value,mail:$('s-mail').value,tva:$('s-tva').value,siren:$('s-siren').value,avis:$('s-avis').value,note:$('s-note').value}));setSync('✓ Infos de la boutique enregistrées')}catch(x){terr(x)}});
 $('ns-go').addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();const b=e.currentTarget;b.disabled=true;
-  try{const t=await call('createShop',TOKEN,{nom:$('ns-nom').value,adresse:$('ns-adr').value,tel:$('ns-tel').value,mail:$('ns-mail').value,avis:$('ns-avis').value,gerant:$('ns-ger').value,pin:$('ns-pin').value.trim(),postes:readPostes($('ns-postes')),lcdKey:$('ns-lcd').value.trim(),utoKey:$('ns-uto').value.trim()});postEd($('ns-postes'),[{nom:'Atelier réparation',kind:'repa'},{nom:'Commandes',kind:'commandes'}]);showTeam(t);['ns-nom','ns-adr','ns-tel','ns-mail','ns-avis','ns-ger','ns-pin','ns-lcd','ns-uto'].forEach(i=>$(i).value='');setSync('✓ '+t.shop.nom+' créée : donnez le code à son gérant')}catch(x){terr(x)}b.disabled=false});
+  try{const t=await call('createShop',TOKEN,{nom:$('ns-nom').value,adresse:$('ns-adr').value,tel:$('ns-tel').value,mail:$('ns-mail').value,avis:$('ns-avis').value,gerant:$('ns-ger').value,pin:$('ns-pin').value.trim(),postes:readPostes($('ns-postes')),lcdKey:$('ns-lcd').value.trim()});postEd($('ns-postes'),[{nom:'Atelier réparation',kind:'repa'},{nom:'Commandes',kind:'commandes'}]);showTeam(t);['ns-nom','ns-adr','ns-tel','ns-mail','ns-avis','ns-ger','ns-pin','ns-lcd'].forEach(i=>$(i).value='');setSync('✓ '+t.shop.nom+' créée : donnez le code à son gérant')}catch(x){terr(x)}b.disabled=false});
 function demoExtras(){{/* v83 : démo de l’historique par IMEI (35 39 12 11 03 94 21 8 = aussi un téléphone du stock) */const R=items.filter(r=>r.step>=5&&!r.sav).slice(0,3);const im=['353912110394218','356728113045672','352099001761481'];R.forEach((r,i)=>{r.imei=im[i];r.fault=r.fault||'Écran';r.q=r.q||'perf';r.lcdPick={vid:'v'+i,nom:['Ecran iPhone 12 Soft OLED (aucun message)','Batterie iPhone 11 aucun pop-up','Ecran iPhone 14 Pro Soft OLED'][i],prix:[46.9,13.9,119][i],ref:['LCD-IP12-SO1','LCD-IP11-BAT2','LCD-IP14P-SO1'][i]};r.four=['LCD Phone','Utopya','LCD Phone'][i]})}{const nm=['Islem','Mokhtar','Islem','Mamadou','Islem','Mokhtar','Islem','Mokhtar','Mamadou','Islem'],T=Date.now(),t0=new Date().setHours(0,0,0,0),pool=items.filter(r=>r.step>=5).concat(items.filter(r=>r.step<5));pool.slice(0,10).forEach((r,i)=>{r.fin={at:i<6?Math.max(t0+60e3,T-i*25*60e3):T-(i-4)*864e5,by:nm[i]}})}const at=(i)=>items[i%items.length];const iph=['iPhone 13','iPhone 14 Pro','iPhone 12','iPhone 15','iPhone 13 Pro Max','iPhone 14'];let k=0;
 const sav=items.filter(r=>r.sav&&r.step<5&&r.tech==='Atelier').slice(0,2);
 sav.forEach(r=>{r.step=1;r.ps=null;r.part=null;r.fault=null;r.hist.push(now2()+' · Diagnostic commencé')});
@@ -2945,6 +2943,8 @@ html[data-theme=light] .postrow input,html[data-theme=light] .postrow select{bor
 .lbox .postrow+.postrow{margin-top:6px}
 /* mail de la boutique */
 .mailwarn{display:block;width:100%;text-align:left;margin:0 0 12px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,159,10,.4);background:rgba(255,159,10,.12);color:inherit;font:inherit;font-size:14px;line-height:1.35;cursor:pointer}
+.dbcrqs{display:grid;gap:8px;margin:0 0 14px}.dbcrqs[hidden]{display:none}.dbcrq{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;border:1px solid var(--pl);background:var(--pc);text-align:left;font-size:14.5px}.dbcrq>span:first-child{flex:1 1 200px;min-width:0}.dbcrq small{display:block;color:var(--pm);font-size:12.5px;overflow-wrap:anywhere}.dbcrb{display:flex;gap:8px}.dbcrb button{min-height:44px;padding:0 16px}
+.dbcck{display:flex;gap:12px;align-items:flex-start;text-align:left;margin:0 0 8px;cursor:pointer}.dbcck input{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0}.dbcck small{display:block;opacity:.7;font-size:12.5px}.rgplan{margin:0 0 14px;text-align:left;font-size:13.5px}
 .mailwarn b{color:#ff9f0a;white-space:nowrap}.mailwarn .mwt{text-transform:uppercase;letter-spacing:.04em}
 .supc{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--pl)}.supc:first-child{border-top:0}.supi{font-size:20px;width:26px;text-align:center}.supt{flex:1;min-width:0}.supt b{display:block;font-size:14px}.supt small{display:block;font-size:12px;opacity:.7}
 .supok{color:#30d158;font-weight:600;font-size:13px;white-space:nowrap}.supck{display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}.supc .lnk{white-space:nowrap}
@@ -3068,6 +3068,8 @@ $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0
     <div id="hm-adm" hidden><div class="hm-admh"><button type="button" class="hm-back" id="hm-back">‹ Accueil</button><h2 id="hm-admt"></h2></div><div id="hm-admb" class="hm-admb"></div></div>
     <div id="hm-main">
     <div class="hm-hi"><h2 id="hm-hello">Bonjour</h2><p id="hm-shop"></p></div>
+    <button type="button" class="confw" data-cfg="home" hidden></button>
+    <div class="dbcrqs" hidden></div>
     <div class="hm-grid" id="hm-grid"></div>
     <div id="hm-plus"></div>
     </div>
@@ -3105,7 +3107,7 @@ $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0
 /* v72 : Atélio Repa Stock = une autre application (couleur bleu électrique, plus d’onglets Atélio Repa Client) */
 body.app-stock{--py:#3ee0ff}
 body.app-stock #t-gear{display:flex!important}body.app-stock #gmenu [data-gm=pstock]{display:none}
-body.app-stock header .tabs,body.app-stock #who,body.app-stock #b-new,body.app-stock #mailwarn{display:none!important}
+body.app-stock header .tabs,body.app-stock #who,body.app-stock #b-new,body.app-stock #v-board .confw{display:none!important}
 body.app-stock header{box-shadow:inset 0 3px 0 #3ee0ff}
 body.app-stock #apph .appsw{background:#3ee0ff22!important;color:#3ee0ff!important}
 body.app-stock main#v-stock{padding-bottom:40px}
@@ -3179,7 +3181,7 @@ body.v-stats #who,body.v-pstock #who{display:none!important}.gmenu{position:fixe
   const place=()=>{const r=h.getBoundingClientRect();m.style.top=Math.round(r.bottom+8)+'px';m.style.left=Math.max(10,Math.round(r.left))+'px'};
   const open=on=>{m.hidden=!on;b.setAttribute('aria-expanded',on?'true':'false');if(on){const rs=m.querySelector('[data-app=resa]');if(rs)rs.hidden=!(window.resaOk&&window.resaOk());/* v149 : Résa, comme sur l’accueil (gérant) */const ti=m.querySelector('[data-app=test]');if(ti){const ok0=typeof window.testOk==='function'&&window.testOk(),mob=ok0&&typeof window.isMob==='function'&&window.isMob(),ok=ok0&&!mob,sm=ti.querySelector('small'),st=ti.querySelector('.appst');ti.classList.toggle('soon',!ok);ti.setAttribute('aria-disabled',ok?'false':'true');if(sm)sm.textContent=ok?sm.dataset.on:mob?'Uniquement sur le MacBook':sm.dataset.soon;if(st){if(st.dataset.h==null)st.dataset.h=st.innerHTML;st.innerHTML=ok?'↗':mob?'💻':st.dataset.h}}place();(m.querySelector('.appit.on')||m).focus()}};
   h.addEventListener('click',e=>{e.stopPropagation();open(m.hidden)});
-  m.addEventListener('click',e=>{e.stopPropagation();const it=e.target.closest('.appit');if(!it)return;if(it.classList.contains('soon')){const s=it.querySelector('small');s.textContent=it.dataset.app==='test'&&!(window.plusOk&&window.plusOk())?'🔒 Inclus dans Atélio + (79 €/mois) : voir l’accueil':it.dataset.app==='test'&&window.isMob&&window.isMob()?'💻 À ouvrir sur le MacBook de la boutique':'⏳ En préparation, pas encore disponible';return}open(false);/* v69 Atélio Repa Stock */try{if(it.dataset.app==='test'){window.open('http://localhost:8790/','atelio-test')}else if(it.dataset.app==='home'){homeShow()}else if(it.dataset.app==='resa'){homeGo('resa')}else if(it.dataset.app==='stock'){window.PR_view('stock');scrollTo(0,0)}else if(it.dataset.app==='repa'){window.PR_view('board')}}catch(er){}});
+  m.addEventListener('click',e=>{e.stopPropagation();const it=e.target.closest('.appit');if(!it)return;if(it.classList.contains('soon')){const s=it.querySelector('small');s.textContent=it.dataset.app==='test'&&!(window.plusOk&&window.plusOk())?'🔒 Inclus dans Atélio + (79,99 €/mois) : voir l’accueil':it.dataset.app==='test'&&window.isMob&&window.isMob()?'💻 À ouvrir sur le MacBook de la boutique':'⏳ En préparation, pas encore disponible';return}open(false);/* v69 Atélio Repa Stock */try{if(it.dataset.app==='test'){window.open('http://localhost:8790/','atelio-test')}else if(it.dataset.app==='home'){homeShow()}else if(it.dataset.app==='resa'){homeGo('resa')}else if(it.dataset.app==='stock'){window.PR_view('stock');scrollTo(0,0)}else if(it.dataset.app==='repa'){window.PR_view('board')}}catch(er){}});
   document.addEventListener('click',()=>{if(!m.hidden)open(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){open(false);b.focus()}});
   addEventListener('resize',()=>{if(!m.hidden)place()});addEventListener('scroll',()=>{if(!m.hidden)place()},{passive:true});
@@ -3337,7 +3339,7 @@ html:not([data-theme=light]) .card,html:not([data-theme=light]) .stbox{backgroun
 .hf-add,.hf-plus{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:12px;border-radius:16px!important;background:var(--fill2)!important;color:var(--py)!important;font-size:15.5px!important;font-weight:600!important;border:1px dashed color-mix(in srgb,var(--py) 35%,transparent)!important}
 .hf-add span,.hf-plus span{font-size:20px;line-height:1}
 .hf-plus{margin:4px 0 0}
-section.hf-closed label:has(input[type=password]),section.hf-closed .ka:has(#lcd-check),section.hf-closed .ka:has(#uto-save){display:none!important}
+section.hf-closed label:has(input[type=password]),section.hf-closed .ka:has(#lcd-check){display:none!important}
 .hf-lock{margin-top:22px}.hf-on .hf-lock #sup-list>.supc:nth-child(-n+2){display:none}
 html[data-theme=light] .hf-rows{background:#fff;border-color:rgba(0,0,0,.08)}
 
@@ -3797,5 +3799,96 @@ const txt=n=>{let m;while(n&&(m=R.exec(n.data))){const p=n.parentElement;if(!p||
 const walk=n=>{if(n.nodeType===3)return txt(n);if(n.nodeType!==1||!R.test(n.textContent))return;const w=document.createTreeWalker(n,4),L=[];while(w.nextNode())if(R.test(w.currentNode.data))L.push(w.currentNode);L.forEach(txt)};
 const go=()=>{walk(document.body);new MutationObserver(M=>M.forEach(m=>m.type==='characterData'?txt(m.target):m.addedNodes.forEach(walk))).observe(document.body,{childList:true,subtree:true,characterData:true})};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go,{once:true});else go()})();</script>
+<style id="conf-v163">
+.confw{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin:0 0 12px;padding:8px 14px;border-radius:12px;border:0;background:#ff9f0a;color:#1d1200;font:inherit;font-size:14.5px;font-weight:650;text-align:left;cursor:pointer}.confw[hidden]{display:none}.confw:active{opacity:.85}.confw .cft{flex:1;min-width:0}.confw .cfv{gap:5px}.confw .cfv i{width:17px;height:17px}
+.cfv{display:flex;gap:9px;align-items:center}.cfv button,.cfv i{display:block;width:26px;height:26px;padding:0;min-height:0;border:0;background:none;flex:none}
+.cfv svg{display:block;width:100%;height:100%;transform:rotate(-40deg);transition:transform .7s cubic-bezier(.3,.7,.2,1)}.cfv .ok svg{transform:rotate(405deg)}
+.cfv circle{fill:none;stroke:currentColor;stroke-width:2;opacity:.45}.cfv path{stroke:currentColor;stroke-width:2.6;stroke-linecap:round;opacity:.45}
+.confw .ok circle{fill:#1d1200;opacity:1}.confw .ok path{stroke:#ff9f0a;opacity:1}
+@media(min-width:701px){#dconf{width:min(480px,94vw)}}#dconf form{padding:0;margin:0}#dconf .cfb{padding:20px 22px calc(22px + env(safe-area-inset-bottom))}
+#dconf .cfh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px}#dconf .cfh>button{min-height:44px;flex:none}
+#dconf .cfv button{width:32px;height:44px;padding:8px 3px}#dconf .ok circle{fill:var(--py);stroke:var(--py);opacity:1}#dconf .ok path{stroke:#1a1300;opacity:1}#dconf .cur circle{stroke:var(--pt);opacity:1}#dconf .cur path{opacity:1}
+#dconf .cfv{gap:2px}#dconf h3{font-size:23px;margin:0 0 6px;letter-spacing:-.01em}#dconf p{margin:0 0 16px;font-size:15px;line-height:1.45;color:var(--pm)}#dconf .cfn{font-size:13px;margin:0 0 4px}
+#dconf label{display:grid;gap:6px;margin:0 0 14px;font-size:14px;font-weight:600}#dconf label input,#dconf label select{width:100%;min-height:48px;font-size:16px}#dconf label small{font-weight:400;color:var(--pm);font-size:12.5px}
+#dconf ol{margin:0 0 16px;padding:0 0 0 20px;font-size:14.5px;line-height:1.6}#dconf .cfgo{width:100%;min-height:50px;font-size:16px;font-weight:700}#dconf .cfno{width:100%;min-height:46px;margin-top:8px;background:none;border:0;color:var(--pm)}
+#dconf .cferr{color:var(--bad);font-size:14px;margin:0 0 12px}#dconf .cfid{display:block;padding:14px;border-radius:14px;background:var(--pc);font-size:20px;font-weight:700;color:var(--pt);text-align:center;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;margin:0 0 16px}
+#dconf .cfls{display:grid;margin:0 0 18px}#dconf .cfls button{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 2px;border:0;border-radius:0;border-bottom:1px solid var(--pl);background:none;color:var(--pt);font-size:16px;font-weight:600;text-align:left}#dconf .cfls button>span:nth-child(2){flex:1}#dconf .cfls small{color:var(--pm);font-weight:400;font-size:13.5px}
+#dconf .cfl{list-style:none;padding:0;color:var(--pt)}
+@media(prefers-reduced-motion:reduce){.cfv svg{transition:none}}
+</style>
+<dialog id="dconf" aria-labelledby="cf-t"><div class="cfb" id="cf-in"></div></dialog>
+<script>/* v163 (Anas) : « Finir la configuration ». On entre tout de suite dans Atélio ; un bandeau orange mène à un parcours court, une question à la fois.
+   Chaque étape faite = une vis qui se serre (comme le logo). Mêmes enregistrements que dans les Réglages. */
+(function(){const X=window.PR_C,{esc,call,terr,showTeam}=X;
+const V='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12h10"/></svg>',D=()=>document.getElementById('dconf'),B=()=>document.getElementById('cf-in');
+let T=null,cur='',avant=null;
+const net=()=>X.SHOPX.dbcReq||X.SHOPX.dbc===true;
+const APN={home:'Atélio',repa:'Repa Client',stock:'Repa Stock'};let grp='home';
+/* a = dans quelles applis l’étape est demandée (Anas : chaque appli a sa configuration, à l’intérieur) ; une étape faite une fois compte partout */
+const CFA=[
+ {k:'infos',a:['home'],n:'Votre boutique',p:'Ces infos sont sur vos étiquettes et dans les mails à vos clients.',ok:()=>!!(X.SHOPX.adresse&&X.SHOPX.tel&&X.SHOPMAIL),
+  f:()=>inp('cf-adr','Adresse',T.shop.adresse,'street-address','12 rue de la Gare, Paris')+inp('cf-tel','Téléphone',T.shop.tel,'tel','01 23 45 67 89','tel')+inp('cf-mail','Mail de la boutique',T.shop.mail,'email','contact@maboutique.fr','email','Quand un client répond à un mail d’Atélio, sa réponse arrive ici.'),
+  go:()=>{need('cf-adr','Indiquez l’adresse.');need('cf-tel','Indiquez le téléphone.');need('cf-mail','Indiquez le mail.');return shop({adresse:v('cf-adr'),tel:v('cf-tel'),mail:v('cf-mail')})}},
+ {k:'equipe',a:['home'],n:'Votre équipe',p:'Chacun entre avec son identifiant et son code. Commencez par un collègue, vous ajouterez les autres quand vous voulez.',ok:()=>X.SHOPX.nb>1,no:'Je travaille seul',
+  f:()=>inp('cf-nom','Son prénom','','off','Sarah')+'<label>Son poste<select id="cf-poste">'+T.postes.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.nom)+'</option>').join('')+'<option value="gerant">Gérant</option></select></label>'+inp('cf-pin','Son code','','new-password','4 à 8 chiffres','numeric'),
+  go:async()=>{const n=need('cf-nom','Indiquez son prénom.'),c=v('cf-pin');if(!/^\d{4,8}$/.test(c))bad('cf-pin','Le code doit faire 4 à 8 chiffres.');const t=await call('saveEmp',X.TOKEN,X.SHOPID,{nom:n,poste:v('cf-poste')},c);maj(t);const e=t.emps.slice().reverse().find(x=>x.nom===n);return e?{h:n+' peut se connecter',id:e.u,p:'Donnez-lui cet identifiant, avec le code que vous avez choisi.'}:null}},
+ {k:'lcd',a:['repa','stock'],n:'LCD Phone',p:()=>net()?'Chaque boutique DBC a son propre compte. Avec votre clé, les pièces à commander arrivent dans votre panier, il ne reste qu’à payer.':'Vous commandez chez LCD Phone ? Avec votre clé, vous voyez vos vrais prix et les pièces vont dans votre panier.',ok:()=>X.SHOPX.lcd,no:()=>net()?'':'Je n’ai pas de compte LCD Phone',
+  f:()=>'<ol><li>Ouvrez <a href="https://www.lcd-phone.com/fr/" target="_blank" rel="noopener">lcd-phone.com</a> et connectez-vous</li><li>Mon compte › Accès API</li><li>Copiez la clé et collez-la ici</li></ol>'+inp('cf-lcd','Votre clé LCD Phone','','off','lcd_live_…'),
+  go:async()=>{const k=need('cf-lcd','Collez votre clé.');const r=await call('setLcdKey',X.TOKEN,k,X.SHOPID);X.SHOPX.lcd=true;X.lcd0();return {h:'LCD Phone est connecté',p:'Compte reconnu : '+(r.compte||'votre compte')+'.'}}},
+ {k:'avis',a:['repa'],n:'Vos avis Google',p:'Quand une réparation est prête, le mail invite votre client à laisser un avis.',ok:()=>X.SHOPX.avisOk,no:'Je n’ai pas de page Google',
+  f:()=>inp('cf-avis','Lien pour laisser un avis',T.shop.avis,'off','https://g.page/r/…','url','Dans Google, ouvrez votre fiche d’établissement › Demander des avis, puis copiez le lien.'),
+  go:()=>{need('cf-avis','Collez le lien.');return shop({avis:v('cf-avis')})}},
+ {k:'societe',a:['home'],n:'N° de TVA et SIREN',p:'Ils sont sur vos factures ou votre Kbis.',ok:()=>!!(X.SHOPX.siren||X.SHOPX.tva),no:'Je ne les ai pas sous la main',
+  f:()=>inp('cf-tva','N° de TVA',T.shop.tva,'off','FR12345678901')+inp('cf-siren','SIREN ou SIRET',T.shop.siren,'off','9 ou 14 chiffres','numeric'),
+  go:()=>{if(!v('cf-siren')&&!v('cf-tva'))bad('cf-tva','Remplissez au moins une case.');return shop({siren:v('cf-siren'),tva:v('cf-tva')})}}];
+const v=i=>document.getElementById(i).value.trim(),bad=(i,m)=>{document.getElementById(i).focus();throw new Error(m)},need=(i,m)=>v(i)||bad(i,m),tx=x=>typeof x==='function'?x():x||'';
+const inp=(i,l,val,ac,ph,mode,aide)=>'<label>'+l+'<input id="'+i+'" value="'+esc(val||'')+'" autocomplete="'+ac+'" placeholder="'+esc(ph||'')+'"'+(mode?' inputmode="'+mode+'"':'')+(i==='cf-lcd'?' type="password"':'')+'>'+(aide?'<small>'+aide+'</small>':'')+'</label>';
+const maj=t=>{T=t;showTeam(t)};
+const shop=async x=>{const s=T.shop;maj(await call('saveShop',X.TOKEN,X.SHOPID,Object.assign({nom:s.nom,adresse:s.adresse,tel:s.tel,mail:s.mail,tva:s.tva,siren:s.siren,avis:s.avis,note:s.note},x)))};
+const fait=c=>c.ok()||(X.SHOPX.conf||[]).includes(c.k),de=g=>CFA.filter(c=>c.a.includes(g)),reste=g=>de(g||grp).filter(c=>!fait(c));let CF=de('home');const vers=g=>{grp=g;CF=de(g)};
+const vis=btn=>'<div class="cfv">'+CF.map(c=>{const o=avant?avant.includes(c.k):fait(c),k=(o?'ok ':'')+(c.k===cur?'cur':'');return btn?'<button type="button" class="'+k+'" data-cfk="'+c.k+'" aria-label="'+c.n+(fait(c)?' : fait':'')+'">'+V+'</button>':'<i class="'+k+'">'+V+'</i>'}).join('')+'</div>';
+/* les vis nouvellement serrées tournent après l’affichage */
+const serre=()=>{if(!avant)return;avant=null;requestAnimationFrame(()=>requestAnimationFrame(()=>B().querySelectorAll('[data-cfk]').forEach(b=>{if(fait(CF.find(c=>c.k===b.dataset.cfk)))b.classList.add('ok')})))};
+const tete=()=>'<div class="cfh">'+vis(1)+'<button type="button" data-cfx="1">Plus tard</button></div>';
+function etape(k){cur=k;const c=CF.find(x=>x.k===k),no=tx(c.no);B().innerHTML=tete()+'<form id="cf-f" novalidate><p class="cfn">'+APN[grp]+' · étape '+(CF.indexOf(c)+1)+' sur '+CF.length+'</p><h3 id="cf-t">'+c.n+'</h3><p>'+tx(c.p)+'</p>'+c.f()+'<p class="cferr" id="cf-e" role="alert" hidden></p><button class="yel cfgo" type="submit">Enregistrer et continuer</button>'+(no&&!c.ok()?'<button type="button" class="cfno" data-cfno="'+k+'">'+no+'</button>':'')+'</form>';D().scrollTop=0;serre()}
+/* premier écran : toutes les étapes (Anas : « une fois qu’on clique dessus, on a tous les détails ») */
+function liste(){cur='';avant=null;const n=reste().length;B().innerHTML='<div class="cfh"><p class="cfn" style="margin:0">'+APN[grp]+' · '+(CF.length-n)+' sur '+CF.length+'</p><button type="button" data-cfx="1">Plus tard</button></div><h3 id="cf-t">Finir la configuration</h3><div class="cfls">'+CF.map(c=>'<button type="button" data-cfk="'+c.k+'"><span class="cfv"><i class="'+(fait(c)?'ok':'')+'">'+V+'</i></span><span>'+c.n+'</span><small>'+(c.ok()?'Fait':fait(c)?'Passé':'À faire')+'</small></button>').join('')+'</div><button type="button" class="yel cfgo" data-cfs="1">'+(n===CF.length?'Commencer':'Continuer')+'</button>'}
+function suite(){const r=reste(),i=CF.findIndex(c=>c.k===cur),n=r.find(c=>CF.indexOf(c)>i)||r[0];window.confDraw();if(n)return etape(n.k);cur='';
+  B().innerHTML=tete().replace('Plus tard','Fermer')+'<h3 id="cf-t">'+(grp==='home'?'Votre boutique est prête':APN[grp]+' est prêt')+'</h3><p>Toutes les vis sont serrées. '+(grp==='home'?'Chaque appli vous demandera ensuite ce dont elle a besoin, quand vous l’ouvrirez.':'Vous pouvez tout modifier plus tard dans les Réglages.')+(X.SHOPX.dbcReq?' Votre demande « réseau DBC » est en attente de réponse.':'')+'</p><button type="button" class="yel cfgo" data-cfx="1">'+(grp==='home'?'Commencer avec Atélio':'Ouvrir '+APN[grp])+'</button>';serre()}
+function info(x){cur='';B().innerHTML=tete()+'<h3 id="cf-t">'+esc(x.h)+'</h3>'+(x.id?'<span class="cfid">'+esc(x.id)+'</span>':'')+'<p>'+esc(x.p)+'</p><button type="button" class="yel cfgo" data-cfs="1">Continuer</button>';serre()}
+window.confOpen=async(g,k)=>{vers(g||'home');try{T=await call('team',X.TOKEN,X.SHOPID);maj(T)}catch(e){terr(e);return}cur='';avant=null;if(!D().open)D().showModal();if(k)etape(k);else if(reste().length)liste();else suite()};
+window.confHello=(u,plus)=>{B().innerHTML='<h3 id="cf-t">Bienvenue dans Atélio</h3><p>Votre boutique est créée. Voici votre identifiant de connexion, notez-le :</p><span class="cfid">'+esc(u)+'</span>'+(X.SHOPX.dbcReq?'<p>Votre demande « réseau DBC » est envoyée. Vous recevrez la réponse par mail.</p>':plus?'<p>Atélio + : on vous recontacte pour l’activer.</p>':'')+'<button type="button" class="yel cfgo" data-cfo="1">Finir la configuration</button><button type="button" class="cfno" data-cfx="1">Découvrir Atélio d’abord</button>';D().showModal()};
+window.confDraw=()=>{const ok=!X.DEMO&&X.TOKEN&&X.SHOPID!=='rosny'&&X.POSTE==='gerant',og=grp;document.querySelectorAll('.confw').forEach(w=>{const g=w.dataset.cfg,r=ok?reste(g):[];w.hidden=!r.length;if(r.length){vers(g);const a=avant,c=cur;avant=null;cur='';w.innerHTML='<span class="cft">Finir la configuration</span>'+vis(0)+'<span aria-hidden="true">›</span>';w.setAttribute('aria-label','Finir la configuration'+(g==='home'?'':' de '+APN[g])+', '+(CF.length-r.length)+' étape(s) sur '+CF.length);avant=a;cur=c}});vers(og)};
+document.addEventListener('click',async e=>{const q=s=>e.target.closest(s);const w=q('.confw');if(w||q('[data-cfo]'))return confOpen(w?w.dataset.cfg:'home');if(q('[data-cfx]')){D().close();confDraw();return}if(q('[data-cfs]'))return suite();
+  const k=q('[data-cfk]');if(k)return etape(k.dataset.cfk);
+  const no=q('[data-cfno]');if(no){no.disabled=true;avant=CF.filter(fait).map(c=>c.k);try{X.SHOPX.conf=(await call('confSkip',X.TOKEN,no.dataset.cfno)).conf;suite()}catch(x){avant=null;no.disabled=false;err(x)}}});
+const err=x=>{const p=document.getElementById('cf-e');if(p){p.textContent=String(x&&x.message||x).replace(/^Error: /,'');p.hidden=false}else terr(x)};
+document.addEventListener('submit',async e=>{if(e.target.id!=='cf-f')return;e.preventDefault();const b=e.target.querySelector('.cfgo');if(b.disabled)return;b.disabled=true;b.textContent='Un instant…';avant=CF.filter(fait).map(c=>c.k);
+  try{const r=await CF.find(c=>c.k===cur).go();if(r&&r.h){window.confDraw();const c=cur;info(r);cur=c}else suite()}catch(x){avant=null;b.disabled=false;b.textContent='Enregistrer et continuer';err(x)}});
+})();</script>
+<!-- couleur du logo (demande d'Anas, 28/12/2026) : Apparence, pour toute la page ; dans l'appli iPhone (window.atelioIcone), change aussi l'icône -->
+<style id="couleur-logo">
+html[data-logo=violet]{--lg:#8b5cff;--lgc:#6d3df0}html[data-logo=citron]{--lg:#b9f227;--lgc:#5f8500}html[data-logo=rose]{--lg:#ff3d7f;--lgc:#e01f63}html[data-logo=cuivre]{--lg:#e58a4e;--lgc:#b35c22}html[data-logo=powercount]{--lg:#fff;--lgc:var(--pt)}
+html[data-logo] #boot .ba,html[data-logo] .lmark svg,html[data-logo] .lmark svg *{fill:var(--lg)}html[data-logo] #boot .brg{fill:none;stroke:var(--lg)}html[data-logo] .lmark{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 40px -10px var(--lg)}
+html[data-logo] .hm-brand::before,html[data-logo] body:not(.app-stock) #apph::before{background:var(--lg)!important}
+html[data-logo][data-theme=light] .hm-brand::before,html[data-logo][data-theme=light] body:not(.app-stock) #apph::before{background:var(--lgc)!important}
+.icw h3{font-size:15px;margin:20px 0 10px}.icw .icg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:12px 8px}
+.icw button{display:grid;justify-items:center;align-content:start;gap:7px;min-height:0;padding:6px 2px;border:0;background:none;color:var(--pt);font:inherit;font-size:13.5px;font-weight:600}.icw button[hidden]{display:none}.icw small{display:block;font-weight:400;font-size:12.5px;color:var(--pm)}
+.icw .ici{display:block;box-sizing:border-box;width:62px;height:62px;padding:11px;border-radius:15px;background:#0b0b0d;box-shadow:0 0 0 1px rgba(128,128,128,.35)}.icw svg{display:block;width:100%;height:100%}
+.icw button[aria-pressed=true] .ici{box-shadow:0 0 0 3px var(--pn),0 0 0 6px var(--pt)}.icw p{margin:10px 0 0;font-size:13.5px;color:var(--pm)}.icw p:empty{display:none}
+</style>
+<script>(function(){
+var app=typeof window.atelioIcone==='string',H=document.documentElement;
+var L=[['','Jaune','#ffd60a',''],['violet','Violet','#8b5cff','IconeViolet'],['rose','Rose','#ff3d7f','IconeRose'],['citron','Citron','#b9f227','IconeCitron'],['cuivre','Cuivre','#e58a4e','IconeCuivre'],['powercount','PowerCount','#ffffff','IconePowerCount']];
+var A='<path fill-rule="evenodd" d="M118 44 A84 84 0 1 0 174 190 L174 212 L222 212 L222 44 L174 44 L174 66 A84 84 0 0 0 118 44 Z M118 86 A42 42 0 1 1 118 170 A42 42 0 1 1 118 86 Z"/><rect x="91" y="119" width="54" height="18" rx="9" transform="rotate(-45 118 128)"/>';
+function dbc(){try{return !!window.isDbc()}catch(e){return false}}
+document.querySelectorAll('.thm7').forEach(function(t){var d=document.createElement('div');d.className='icw';d.innerHTML='<h3>'+(app?'Logo et icône de l’appli':'Couleur du logo')+'</h3><div class="icg" role="group" aria-label="Couleur du logo">'+L.map(function(x){return '<button type="button" data-logoc="'+x[0]+'"><span class="ici"><svg viewBox="24 32 208 192" fill="'+x[2]+'" aria-hidden="true">'+A+'</svg></span><span>'+x[1]+(x[0]==='powercount'?'<small>Exclusif DBC</small>':'')+'</span></button>'}).join('')+'</div><p role="status"></p>';t.after(d)});
+function voir(m){var c=H.dataset.logo||'';document.querySelectorAll('[data-logoc]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.logoc===c);if(b.dataset.logoc==='powercount')b.hidden=!dbc()});if(m!==undefined)document.querySelectorAll('.icw p').forEach(function(p){p.textContent=m})}
+function mets(c){if(c)H.dataset.logo=c;else delete H.dataset.logo;try{localStorage.setItem('pr-logo',c)}catch(e){}voir('');
+ if(app){var n=L.find(function(x){return x[0]===c})[3];if(n!==window.atelioIcone)try{webkit.messageHandlers.icone.postMessage(n)}catch(x){atelioIconeFait(n,false)}}}
+window.atelioIconeFait=function(n,ok){if(ok)window.atelioIcone=n;voir(ok?'':'L’iPhone n’a pas pu changer l’icône. Réessayez.')};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-logoc]');if(b){if(b.dataset.logoc!=='powercount'||dbc())mets(b.dataset.logoc);return}
+ setTimeout(function(){var X=window.PR_C;if(H.dataset.logo==='powercount'&&X&&X.TOKEN&&X.SHOPX&&X.SHOPX.dbc===false)mets('');else voir()},60)});
+voir()})();</script>
 </body>
 </html>
