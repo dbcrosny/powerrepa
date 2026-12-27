@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261226140808"</script>
+<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261227154556"</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2264%22%20fill%3D%22%230b0b0d%22%2F%3E%3Cg%20transform%3D%22translate(28%2028)%20scale(.78)%22%20fill%3D%22%23ffd60a%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M118%2044%20A84%2084%200%201%200%20174%20190%20L174%20212%20L222%20212%20L222%2044%20L174%2044%20L174%2066%20A84%2084%200%200%200%20118%2044%20Z%20M118%2086%20A42%2042%200%201%201%20118%20170%20A42%2042%200%201%201%20118%2086%20Z%22%2F%3E%3Crect%20x%3D%2291%22%20y%3D%22119%22%20width%3D%2254%22%20height%3D%2218%22%20rx%3D%229%22%20transform%3D%22rotate(-45%20118%20128)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <script>try{(function(){var s=localStorage.getItem('pr-theme2')||'light',B={"neon":"dark","minuit":"dark","graphite":"dark","noel":"dark","papier":"light","ocean":"dark","rubis":"dark","soleil":"dark","sakura":"light","menthe":"light","anas":"dark"},h=document.documentElement;h.dataset.theme=B[s]||s;if(B[s])h.dataset.skin=s})()}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
@@ -3051,7 +3051,7 @@ $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0
 })();
 </script>
 <div id="appfx" class="appfx" hidden aria-hidden="true"></div>
-<div id="gmenu" class="appmenu gmenu" role="menu" hidden aria-label="Menu"><button type="button" role="menuitem" class="appit" data-gm="stats">📊 Stats</button><button type="button" role="menuitem" class="appit" data-gm="pstock">🧩 Stock de pièces</button><button type="button" role="menuitem" class="appit" data-gm="set">⚙️ Réglages</button></div>
+<div id="gmenu" class="appmenu gmenu" role="menu" hidden aria-label="Menu"><button type="button" role="menuitem" class="appit" data-gm="stats">📊 Stats</button><button type="button" role="menuitem" class="appit" data-gm="pstock">🧩 Stock de pièces</button><button type="button" role="menuitem" class="appit" data-prixv="1" hidden>🏷️ Prix de vente</button><button type="button" role="menuitem" class="appit" data-gm="set">⚙️ Réglages</button></div>
 <div id="home" hidden role="main" aria-label="Accueil Atélio">
   <div class="hm-in">
     <div class="hm-top"><div class="hm-brand">Atélio<span class="sig">by Anas</span></div><button type="button" class="gear hm-burger" id="hm-menu" aria-label="Menu" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button></div>
@@ -3059,6 +3059,7 @@ $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0
     <div id="hm-adm" hidden><div class="hm-admh"><button type="button" class="hm-back" id="hm-back">‹ Accueil</button><h2 id="hm-admt"></h2></div><div id="hm-admb" class="hm-admb"></div></div>
     <div id="hm-main">
     <div class="hm-hi"><h2 id="hm-hello">Bonjour</h2><p id="hm-shop"></p></div>
+    <button type="button" class="pv-row" data-prixv="1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 3H20a1 1 0 0 1 1 1v7.4a2 2 0 0 1-.6 1.4l-7.6 7.6a2 2 0 0 1-2.8 0L3.6 14a2 2 0 0 1 0-2.8l7.6-7.6a2 2 0 0 1 1.4-.6Z"/><path d="M16.5 7.5h.01"/></svg><span><b>Prix de vente</b><small>Tous les téléphones, par stockage et par état</small></span><span class="pv-go" aria-hidden="true">›</span></button>
     <div class="hm-grid" id="hm-grid"></div>
     <div id="hm-plus"></div>
     </div>
@@ -3788,5 +3789,25 @@ const txt=n=>{let m;while(n&&(m=R.exec(n.data))){const p=n.parentElement;if(!p||
 const walk=n=>{if(n.nodeType===3)return txt(n);if(n.nodeType!==1||!R.test(n.textContent))return;const w=document.createTreeWalker(n,4),L=[];while(w.nextNode())if(R.test(w.currentNode.data))L.push(w.currentNode);L.forEach(txt)};
 const go=()=>{walk(document.body);new MutationObserver(M=>M.forEach(m=>m.type==='characterData'?txt(m.target):m.addedNodes.forEach(walk))).observe(document.body,{childList:true,subtree:true,characterData:true})};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go,{once:true});else go()})();</script>
+<!-- v159 : prix de vente de dbcstore.fr (fichier prix-vente.json, à côté de la page) -->
+<style id="prix-vente-v159">
+.pv-row{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 14px;padding:13px 18px;border-radius:20px;background:var(--pc);border:1px solid var(--pl);color:var(--pt);text-align:left;font:inherit;cursor:pointer}.pv-row[hidden],.gmenu [data-prixv][hidden]{display:none!important}
+.pv-row svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--py);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.pv-row>span:not(.pv-go){flex:1;min-width:0}.pv-row b{display:block;font-size:15.5px}.pv-row small{display:block;font-size:12.5px;color:var(--pm)}.pv-go{font-size:22px;color:var(--pm)}
+#dprix{width:min(760px,96vw)}#dprix .pv-h{position:sticky;top:0;z-index:2;background:var(--pn);padding:18px 18px 12px;border-bottom:1px solid var(--pl);overflow:visible}
+.pv-t{display:flex;align-items:center;justify-content:space-between;gap:12px}.pv-t h3{margin:0;font-size:20px}#pv-x{flex:none}#dprix #pv-q{display:block;width:100%;min-height:46px;margin-top:12px;padding:0 14px;font-size:16px;border-radius:12px}
+.pv-d{margin:8px 0 0;font-size:12.5px;color:var(--pm)}.pv-l{padding:4px 18px 22px;min-height:40vh}#dprix .pv-l h4{margin:22px 0 6px;font-size:16.5px;color:var(--pt)}
+.pv-l table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}.pv-l th,.pv-l td{padding:8px 4px;text-align:right;font-size:14.5px;border-top:1px solid var(--pl);white-space:nowrap}.pv-l th{border:0;font-size:12px;font-weight:600;color:var(--pm);padding-top:0}.pv-l th:first-child{width:25%}.pv-l th:first-child,.pv-l td:first-child{text-align:left;padding-left:0}.pv-l td:first-child{color:var(--pm)}.pv-l td{font-weight:650}
+@media(max-width:420px){.pv-l th,.pv-l td{font-size:13.5px;padding:8px 2px}.pv-l th{font-size:11px}}
+</style>
+<dialog id="dprix" aria-labelledby="pv-ti"><div class="pv-h"><div class="pv-t"><h3 id="pv-ti">Prix de vente</h3><button type="button" id="pv-x">Fermer</button></div><input type="search" id="pv-q" placeholder="Chercher : 13 pro, s22, pixel 8…" aria-label="Chercher un modèle" autocomplete="off"><p class="pv-d" id="pv-d"></p></div><div class="pv-l" id="pv-l"></div></dialog>
+<script>(()=>{'use strict';const $=i=>document.getElementById(i),D=$('dprix');let P=null;
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),n=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,''),eu=x=>x>0?x.toLocaleString('fr-FR')+' €':'–';
+function draw(){if(!P)return;const q=n($('pv-q').value),L=P.m.filter(m=>!q||n(m[0]).includes(q)||n(m[0].replace('Samsung Galaxy','Samsung')).includes(q));
+ const h=Math.floor((Date.now()-P.quand)/864e5);$('pv-d').textContent='Prix de dbcstore.fr, lus le '+new Date(P.quand).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+(h>=7?' : à vérifier sur le site':'')+' · '+L.length+' modèle'+(L.length>1?'s':'');
+ $('pv-l').innerHTML=L.map(m=>'<h4>'+E(m[0])+'</h4><table><thead><tr><th></th><th>Parfait</th><th>Très bon</th><th>Correct</th><th>Imparfait</th></tr></thead><tbody>'+m[1].map(r=>'<tr><td>'+E(r[0])+'</td>'+r.slice(1).map(x=>'<td>'+eu(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>').join('')||'<p class="pv-d" style="padding-top:20px">Aucun modèle à ce nom sur dbcstore.fr.</p>'}
+async function open(){const g=$('gmenu');if(g)g.hidden=true;const b=$('t-gear');if(b)b.setAttribute('aria-expanded','false');D.showModal();D.scrollTop=0;if(P)return draw();$('pv-d').textContent='Lecture des prix…';
+ try{const r=await fetch('prix-vente.json?h='+Math.floor(Date.now()/36e5));if(!r.ok)throw 0;P=await r.json();draw()}catch(e){$('pv-d').textContent='Les prix ne se chargent pas : vérifiez la connexion, puis rouvrez cette page.'}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-prixv]'))open();else if(e.target===D||e.target.closest('#pv-x'))D.close()});$('pv-q').addEventListener('input',()=>{D.scrollTop=0;draw()});
+/* seulement pour les boutiques DBC (et la démo) */const vis=()=>{const ok=/DBC/i.test(($('hm-shop')||{}).textContent||'')||/[?&]demo=1/.test(location.search);document.querySelectorAll('[data-prixv]').forEach(x=>x.hidden=!ok)};vis();if($('hm-shop'))new MutationObserver(vis).observe($('hm-shop'),{childList:true,characterData:true,subtree:true})})();</script>
 </body>
 </html>
