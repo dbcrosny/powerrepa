@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261228235649"</script>
+<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261229004259"</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2264%22%20fill%3D%22%230b0b0d%22%2F%3E%3Cg%20transform%3D%22translate(28%2028)%20scale(.78)%22%20fill%3D%22%23ffd60a%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M118%2044%20A84%2084%200%201%200%20174%20190%20L174%20212%20L222%20212%20L222%2044%20L174%2044%20L174%2066%20A84%2084%200%200%200%20118%2044%20Z%20M118%2086%20A42%2042%200%201%201%20118%20170%20A42%2042%200%201%201%20118%2086%20Z%22%2F%3E%3Crect%20x%3D%2291%22%20y%3D%22119%22%20width%3D%2254%22%20height%3D%2218%22%20rx%3D%229%22%20transform%3D%22rotate(-45%20118%20128)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <script>try{(function(){var s=localStorage.getItem('pr-theme2')||'light',B={"neon":"dark","minuit":"dark","graphite":"dark","noel":"dark","papier":"light","ocean":"dark","rubis":"dark","soleil":"dark","sakura":"light","menthe":"light","anas":"dark"},h=document.documentElement;h.dataset.theme=B[s]||s;if(B[s])h.dataset.skin=s})()}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
@@ -438,6 +438,7 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
     <label>Imprimante<select id="dy-printer"><option value="">Cliquez sur « Rechercher la DYMO »</option></select></label>
     <label>Format des étiquettes<select id="dy-size"><option value="89x36">89 × 36 mm (adresse, 99012)</option><option value="54x25">54 × 25 mm (multi-usage, 11352)</option><option value="57x32">57 × 32 mm (multi-usage, 11354)</option></select></label>
     <label>Imprimer automatiquement à l'enregistrement<select id="dy-auto"><option value="1">Oui</option><option value="0">Non, demander</option></select></label>
+    <label id="dy-ipw" hidden>Adresse de la DYMO (seulement si elle n’est pas trouvée)<input id="dy-ip" inputmode="decimal" autocomplete="off" maxlength="15" placeholder="192.168.1.253"></label>
     <label class="chk" id="dy-stwrap"><input type="checkbox" id="dy-station"> Cet ordinateur imprime les étiquettes envoyées par les téléphones</label>
     <p class="phnote" id="dy-relay" style="margin:0"></p>
     <div class="ka"><button id="dy-check">Rechercher la DYMO</button><button class="yel" id="dy-test">Imprimer une étiquette test</button></div>
@@ -1606,7 +1607,7 @@ const SUIVI_BASE='https://dbcrosny.github.io/powerrepa/';
 const suiviUrl=r=>SUIVI_BASE+'?b='+encodeURIComponent(SHOPID||'demo')+'&suivi='+encodeURIComponent(r.id)+'&t='+trkOf(r);
 function dyLabelClient(r){const shop=(SHOPX&&SHOPX.nom)||'Votre boutique',tel=(SHOPX&&SHOPX.tel)||'';
   return `<?xml version="1.0" encoding="utf-8"?><DieCutLabel Version="8.0" Units="twips"><PaperOrientation>Landscape</PaperOrientation><Id>LargeAddress</Id><PaperName>30321 Large Address</PaperName><DrawCommands><RoundRectangle X="0" Y="0" Width="2025" Height="5020" Rx="270" Ry="270"/></DrawCommands>`+
-  `<ObjectInfo><BarcodeObject><Name>QR</Name><ForeColor Alpha="255" Red="0" Green="0" Blue="0"/><BackColor Alpha="0" Red="255" Green="255" Blue="255"/><LinkedObjectName></LinkedObjectName><Rotation>Rotation0</Rotation><IsMirrored>False</IsMirrored><IsVariable>False</IsVariable><Text>${dyX(suiviUrl(r))}</Text><Type>QRCode</Type><Size>Large</Size><TextPosition>None</TextPosition><TextFont Family="Arial" Size="8" Bold="False" Italic="False" Underline="False" Strikeout="False"/><CheckSumFont Family="Arial" Size="8" Bold="False" Italic="False" Underline="False" Strikeout="False"/><TextEmbedding>None</TextEmbedding><ECLevel>0</ECLevel><HorizontalAlignment>Center</HorizontalAlignment><QuietZonesPadding Left="0" Top="0" Right="0" Bottom="0"/></BarcodeObject><Bounds X="150" Y="140" Width="1750" Height="1750"/></ObjectInfo>`+
+  `<ObjectInfo><BarcodeObject><Name>QR</Name><ForeColor Alpha="255" Red="0" Green="0" Blue="0"/><BackColor Alpha="0" Red="255" Green="255" Blue="255"/><LinkedObjectName></LinkedObjectName><Rotation>Rotation0</Rotation><IsMirrored>False</IsMirrored><IsVariable>False</IsVariable><Text>${dyX(suiviUrl(r))}</Text><Type>QRCode</Type><Size>Large</Size><TextPosition>None</TextPosition><TextFont Family="Arial" Size="8" Bold="False" Italic="False" Underline="False" Strikeout="False"/><CheckSumFont Family="Arial" Size="8" Bold="False" Italic="False" Underline="False" Strikeout="False"/><TextEmbedding>None</TextEmbedding><ECLevel>0</ECLevel><HorizontalAlignment>Center</HorizontalAlignment><QuietZonesPadding Left="0" Top="0" Right="0" Bottom="0"/></BarcodeObject><Bounds X="330" Y="200" Width="1620" Height="1620"/></ObjectInfo>`+
   dyText('T1','Suivez votre réparation',2050,170,2850,420,14,true)+
   dyText('T2','Scannez ce code avec l’appareil photo',2050,610,2850,300,9,false)+
   dyText('NO',`Fiche #${r.id} · ${short(r.model)}`,2050,980,2850,330,11,true)+
@@ -1619,7 +1620,7 @@ function dyShow(){const sel=$('dy-printer');if(!sel)return;const L=DY.list;
   $('dy-stat').textContent=p?`✓ Connectée : ${p.name} (${p.wifi?'en Wi-Fi':'par câble'})`:DY.base?'DYMO Connect est là, mais aucune DYMO trouvée. Vérifiez qu’elle est allumée et sur le même Wi-Fi.':'DYMO Connect non détecté sur cet ordinateur.'}
 async function dySearch(){$('dy-stat').textContent='Recherche de la DYMO (câble et Wi-Fi)…';
   try{if(await DY.find())await DY.printers();else DY.list=[]}catch(e){DY.list=[]}dyShow();return DY.list.length>0}
-document.addEventListener('change',e=>{if(e.target.id==='dy-printer'){DY.sel=e.target.value;try{localStorage.setItem('pr-dymo',DY.sel)}catch(x){}dyShow()}});
+document.addEventListener('change',e=>{if(e.target.id==='dy-printer'&&!DYD.ok){DY.sel=e.target.value;try{localStorage.setItem('pr-dymo',DY.sel)}catch(x){}dyShow()}});
 const PHONE=/iPhone|iPad|Android/i.test(navigator.userAgent);if(matchMedia('(max-width:700px)').matches)$('q').placeholder='Nom, tél., IMEI, n° fiche';
 const dyStation=()=>{try{return !PHONE&&localStorage.getItem('pr-dymo-station')==='1'}catch(e){return false}};
 /* Impression depuis un téléphone (v42) : l'étiquette part au serveur, l'ordinateur « poste d'impression » de la boutique l'imprime. */
@@ -1631,7 +1632,49 @@ async function dyRelay(r,xml){
     if(String(st).startsWith('err:'))throw new Error('L’ordinateur n’a pas pu imprimer : '+String(st).slice(4));}
   return 'Envoyée. L’ordinateur de la boutique va l’imprimer dans quelques secondes.'}
 async function dyLocal(r,xml){if(!DY.base||!DY.sel){if(!await dySearch())return false}await DY.print(xml||dyLabel(r));return true}
+/* v185 : impression directe iPhone → DYMO en Wi-Fi, sans ordinateur. Seulement dans l’appli iPhone (window.atelioDymo) : la page dessine
+   l’étiquette (dyDots), l’appli l’envoie à l’imprimante (Dymo.swift). Sinon, chemin habituel par l’ordinateur de la boutique. */
+const DYD={list:[],get ok(){return !!(window.atelioDymo&&window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.dymo)},
+  get sel(){try{return JSON.parse(localStorage.getItem('pr-dymo-wifi')||'null')}catch(e){return null}},
+  set sel(v){try{v?localStorage.setItem('pr-dymo-wifi',JSON.stringify(v)):localStorage.removeItem('pr-dymo-wifi')}catch(e){}},
+  async ask(m){try{return await webkit.messageHandlers.dymo.postMessage(m)}catch(e){const t=String((e&&e.message)||e),k=/^([01])\|([\s\S]*)$/.exec(t),x=new Error(k?k[2]:t);x.rien=!!k&&k[1]==='0';throw x}},
+  async find(){this.list=await this.ask({a:'cherche'});if(!this.sel&&this.list.length===1)this.sel={nom:this.list[0]};return this.list},
+  async print(xml){const d=dyDots(xml);let b='';for(let i=0;i<d.o.length;i+=8192)b+=String.fromCharCode.apply(null,d.o.subarray(i,i+8192));
+    return this.ask({a:'imprime',...this.sel,lignes:d.l,points:d.p,image:btoa(b)})}};
+/* Dessine une étiquette 89 × 36 mm (le même texte XML que pour DYMO Connect) en points noirs, 300 par pouce.
+   Zone imprimable du pilote DYMO : 950 lignes × 392 points, à 67 lignes du bord d’entrée et 18 points du bord. */
+function dyCanvas(xml){const k=300/1440,c=document.createElement('canvas');c.width=1046;c.height=422;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,1046,422);g.fillStyle='#000';
+  const doc=new DOMParser().parseFromString(xml,'text/xml'),q=(e,n)=>e.getElementsByTagName(n)[0];if(doc.getElementsByTagName('parsererror').length)throw new Error('Étiquette illisible');
+  for(const o of doc.getElementsByTagName('ObjectInfo')){const B=q(o,'Bounds'),n=a=>+B.getAttribute(a)*k;let x=n('X'),y=n('Y'),w=n('Width'),h=n('Height');const R=Math.min(x+w,1012);x=Math.max(x,69);w=R-x;
+    const bar=q(o,'BarcodeObject');
+    if(bar){const M=QRG.make(q(bar,'Text').textContent),N=M.length,u=Math.max(1,Math.floor(Math.min(w,h)/(N+2))),ox=Math.round(x+(w-N*u)/2),oy=Math.round(y+(h-N*u)/2);for(let a=0;a<N;a++)for(let b=0;b<N;b++)if(M[a][b])g.fillRect(ox+b*u,oy+a*u,u,u);continue}
+    const t=q(o,'String'),f=q(o,'Font');if(!t||!f)continue;let z=+f.getAttribute('Size')*300/72;const bold=f.getAttribute('Bold')==='True'?'bold ':'';const T=t.textContent.replace(/\s+/g,' ').trim();
+    const font=()=>{g.font=bold+z+'px Arial, Helvetica, sans-serif'};z=Math.min(z,h);font();while(z>12&&g.measureText(T).width>w){z-=1;font()}
+    g.textBaseline='middle';g.textAlign='left';g.save();g.beginPath();g.rect(x,y-4,w,h+8);g.clip();g.fillText(T,x,y+h/2);g.restore()}
+  return c}
+function dyDots(xml){const c=dyCanvas(xml),px=c.getContext('2d').getImageData(0,0,1046,422).data,l=950,p=392,bl=p/8,o=new Uint8Array(l*bl);
+  for(let i=0;i<l;i++)for(let j=0;j<p;j++){const X=i+67,Y=421-(j+18);if(px[(Y*1046+X)*4]<140)o[i*bl+(j>>3)]|=128>>(j&7)}
+  return {l,p,o}}
+const dyMsg=()=>DYD.ok?'Envoi à la DYMO en Wi-Fi…':PHONE?'Envoi à l’ordinateur de la boutique…':'Envoi à la DYMO…';window.PR_dyMsg=dyMsg;
+async function dyDirect(r,xml){/* renvoie un message si imprimée ; null = passer par l’ordinateur de la boutique */
+  const pc=async()=>{try{return !!(await call('printStatus',TOKEN)).on}catch(e){return false}};
+  if(!DYD.sel){let L=[];try{L=await DYD.find()}catch(e){if(await pc())return null;throw e}
+    if(!DYD.sel){if(L.length>1)throw new Error('Plusieurs DYMO trouvées : choisissez la vôtre dans Réglages › Imprimante d’étiquettes.');if(await pc())return null;throw new Error('Aucune DYMO trouvée sur ce Wi-Fi. Vérifiez qu’elle est allumée et que cet iPhone est sur le même Wi-Fi.')}}
+  try{await DYD.print(xml||dyLabel(r));return '✓ Envoyée à la DYMO en Wi-Fi'}
+  catch(e){if(e.rien&&await pc())return null;throw e}}
+function dyWifiShow(txt){const s=DYD.sel,L=[...DYD.list];if(s&&s.nom&&!L.includes(s.nom))L.unshift(s.nom);
+  $('dy-printer').innerHTML=(L.length||(s&&s.ip))?(s?'':'<option value="">Choisir la DYMO…</option>')+L.map(n=>`<option value="${esc(n)}"${s&&s.nom===n?' selected':''}>${esc(n)}</option>`).join('')+(s&&s.ip?`<option value="ip" selected>DYMO à l’adresse ${esc(s.ip)}</option>`:''):'<option value="">Touchez « Rechercher la DYMO »</option>';
+  $('dy-ip').value=(s&&s.ip)||'';$('dy-dot').classList.toggle('on',!!s);
+  $('dy-stat').textContent=txt||(s?'DYMO choisie : '+(s.ip||s.nom)+' (Wi-Fi, sans ordinateur)':'Aucune DYMO choisie');
+  $('dy-relay').textContent='Cet iPhone imprime directement sur la DYMO, sans ordinateur. Il doit être sur le même Wi-Fi qu’elle. Si elle ne répond pas, l’étiquette passe par l’ordinateur d’impression de la boutique, s’il est allumé.'}
+async function dyWifiFind(){$('dy-stat').textContent='Recherche de la DYMO sur le Wi-Fi…';try{const L=await DYD.find();dyWifiShow(L.length?(DYD.sel?'':L.length+' DYMO trouvées : choisissez la vôtre'):'Aucune DYMO trouvée. Vérifiez qu’elle est allumée et sur le même Wi-Fi que cet iPhone.')}catch(e){dyWifiShow('⚠ '+e.message)}}
+document.addEventListener('change',e=>{if(!DYD.ok)return;const t=e.target;
+  if(t.id==='dy-printer'&&t.value&&t.value!=='ip'){DYD.sel={nom:t.value};dyWifiShow()}
+  if(t.id==='dy-ip'){const v=t.value.trim().replace(/,/g,'.');if(!v){if(DYD.sel&&DYD.sel.ip)DYD.sel=null;return dyWifiShow()}
+    if(!/^(10|192\.168|172\.(1[6-9]|2\d|3[01])|169\.254)(\.\d{1,3}){1,3}$/.test(v)||v.split('.').length!==4||v.split('.').some(x=>+x>255)){$('dy-stat').textContent='⚠ Adresse invalide (exemple : 192.168.1.253)';return}
+    DYD.sel={ip:v};dyWifiShow()}});
 async function dyPrintCard(r,xml){
+  if(DYD.ok&&!DEMO){const m=await dyDirect(r,xml);if(m)return m}
   if(!PHONE&&await dyLocal(r,xml))return DEMO?'Démo : envoyée à '+DY.sel+' (rien n’est imprimé)':'✓ Envoyée à '+DY.sel;
   return dyRelay(r,xml)}
 /* v145 : étiquette « pièce réservée » d’Atélio Résa, même chemin que les autres (DYMO de l’ordinateur, ou ordinateur de la boutique depuis un téléphone) */
@@ -1639,6 +1682,7 @@ function dyLabelResa(x){return `<?xml version="1.0" encoding="utf-8"?><DieCutLab
   dyText('T1','RÉSERVÉ',330,120,4570,420,20,true)+dyText('NOM',x.nom||'',330,560,4570,330,12,true)+dyText('APP',x.app,330,900,4570,330,11,false)+dyText('RDV',x.rdv,330,1260,4570,300,9,false)+dyText('ACO',x.aco,330,1580,4570,300,9,false)+'</DieCutLabel>'}
 window.PR_resaPrint=x=>dyPrintCard({id:x.id},dyLabelResa(x));window.PR_phone=PHONE;
 async function dyRelayStat(){const p=$('dy-relay');if(!p)return;
+  if(DYD.ok){$('dy-stwrap').hidden=true;['dy-size','dy-auto'].forEach(i=>{const l=$(i)&&$(i).closest('label');if(l)l.hidden=true});$('dy-ipw').hidden=false;const tu=$('dy-ipw').closest('section').querySelector('.tuto');if(tu)tu.hidden=true;dyWifiShow();return}
   $('dy-station').checked=dyStation();$('dy-stwrap').hidden=PHONE;['dy-printer','dy-size','dy-auto'].forEach(i=>{const l=$(i)&&$(i).closest('label');if(l)l.hidden=PHONE});$('dy-check').hidden=PHONE;
   if(DEMO){p.textContent=PHONE?'Sur téléphone, les étiquettes partent vers l’ordinateur d’impression de la boutique. (Démo)':dyStation()?'✓ Cet ordinateur imprime les étiquettes des téléphones. Laissez-le allumé avec Atélio Repa Client ouvert.':'';if(PHONE){$('dy-stat').textContent='Impression par l’ordinateur de la boutique';$('dy-dot').classList.add('on')}return}
   try{const st=await call('printStatus',TOKEN);
@@ -1746,13 +1790,13 @@ const HADM={sec:[],back:[]};
 const hSec=k=>{const id={th:'th-t',pin:'pin-t',shop:'shop-t'}[k];if(id){const h=document.getElementById(id);return h&&h.closest('section')}return document.getElementById(k)};
 function hAdmItems(){const g=ME_POSTE==='gerant'||DEMO,L=[['compte','👤','Mon compte']];
   if(g)L.push(['infos','🏢','Infos de la boutique'],['equipe','👥','Équipe et codes d’accès'],['prix','🏷️','Prix de réparation'],['fourn','🔌','Fournisseurs']);
-  if(g&&(SUP||DEMO))L.push(['newshop','➕','Créer une boutique']);if(g&&SUP)L.push(['promo','🎟️','Codes promo'],['envoi','✉️','Envoi des mails']);
+  if(g&&(SUP||DEMO))L.push(['newshop','➕','Créer une boutique']);if(g&&SUP)L.push(['bouts','🏬','Boutiques inscrites'],['promo','🎟️','Codes promo'],['envoi','✉️','Envoi des mails']);
   L.push(['look','🎨','Apparence'],['out','⎋','Se déconnecter']);return L}
 function hGm(on){const m=$('hm-gm'),b=$('hm-menu');if(!m)return;if(on){m.innerHTML=hAdmItems().map(x=>`<button type="button" role="menuitem" class="appit${x[0]==='out'?' hm-red':''}" data-hadm="${x[0]}"><span class="appic">${x[1]}</span><span><b>${x[2]}</b></span></button>`).join('')}m.hidden=!on;b.setAttribute('aria-expanded',on?'true':'false')}
 function hAdmBack(){document.querySelectorAll('.hf-page,.hf-lock').forEach(n=>{n.classList.remove('hf-page','hf-show','hf-closed','hf-lock');delete n.dataset.hfk;const p=n.querySelector('.hf-plus');if(p)p.remove()});const sh=$('sup-t');if(sh)sh.textContent='Fournisseurs de pièces';const hb=$('hm-admb');if(hb)hb.classList.remove('hf-on','hf-in');if($('hm-back'))$('hm-back').textContent='‹ Accueil';HF.sub=null;HADM.back.forEach(([n,par,nx])=>{if(nx&&nx.parentNode===par)par.insertBefore(n,nx);else par.appendChild(n)});HADM.back=[];$('hm-admb').innerHTML=''}
 function hAdmClose(){hAdmBack();$('hm-adm').hidden=true;$('hm-main').hidden=false;scrollTo(0,0)}
 function hAdm(k){hGm(false);if(k==='out'){$('home').hidden=true;document.body.classList.remove('at-home');try{sessionStorage.removeItem('pr-home')}catch(e){}$('b-out').click();return}
-  hAdmBack();const T={compte:'Mon compte',infos:'Infos de la boutique',equipe:'Équipe et codes d’accès',fourn:'Fournisseurs',newshop:'Créer une boutique',look:'Apparence',promo:'Codes promo',plus:'Atélio +',resa:'Atélio Résa',prix:'Prix de réparation'}[k];
+  hAdmBack();const T={compte:'Mon compte',infos:'Infos de la boutique',equipe:'Équipe et codes d’accès',fourn:'Fournisseurs',newshop:'Créer une boutique',look:'Apparence',promo:'Codes promo',envoi:'Envoi des mails',bouts:'Boutiques inscrites',plus:'Atélio +',resa:'Atélio Résa',prix:'Prix de réparation'}[k];
   const KEYS={infos:['shop'],equipe:['pin'],fourn:['fours-box','lcd-box','uto-box','sup-box','pc-box'],newshop:['newshop-box'],look:['th']}[k]||[];
   const box=$('hm-admb');$('hm-admt').textContent=T;box.classList.toggle('hm-one',KEYS.length===1);
   if(k==='compte'){box.innerHTML=`<section class="box"><div class="hm-kv"><span>Prénom</span><b>${esc(ME_NAME||(DEMO?'Démo':''))}</b></div><div class="hm-kv"><span>Identifiant</span><b>${esc(ME_U||(DEMO?'demo.boutique':''))}</b></div><div class="hm-kv"><span>Poste</span><b>${esc(DEMO?'Gérant':posteTxt(ME_POSTE))}</b></div><div class="hm-kv"><span>Boutique</span><b>${esc(SHOP||'')}</b></div>${SHOPX.promo?`<div class="hm-kv"><span>Code promo</span><b>${esc(promoTxt(SHOPX.promo.pct))}</b></div>`:''}${DEMO?'':'<button type="button" class="hm-red hm-wide" data-hadm="out">⎋ Se déconnecter</button>'}</section><p class="phnote">Pour changer votre code, demandez au gérant (Équipe et codes d’accès).</p>`}
@@ -1760,12 +1804,22 @@ function hAdm(k){hGm(false);if(k==='out'){$('home').hidden=true;document.body.cl
   for(const key of KEYS){const n=hSec(key);if(!n)continue;HADM.back.push([n,n.parentNode,n.nextSibling]);box.appendChild(n);if(key==='newshop-box'||key==='sup-box'||key==='pc-box'||key==='lcd-box'||key==='fours-box'){if(DEMO||ME_POSTE==='gerant')n.hidden=key==='newshop-box'?!(SUP||DEMO):(key==='pc-box'?!(SUP||DEMO):false)}}
   if(k==='fourn'&&typeof supDraw==='function'){try{supDraw(DEMO?{id:'demo-boutique',nom:'Boutique démo'}:{id:SHOPID,nom:SHOP})}catch(e){}}
   if(k==='envoi'){box.innerHTML='<p class="phnote">Chargement…</p>';call('mailInfo',TOKEN).then(envoiDraw).catch(terr)}
+  if(k==='bouts'){box.innerHTML='<p class="phnote">Chargement…</p>';call('boutsList',TOKEN).then(boutsDraw).catch(terr)}
   if(k==='promo'){box.innerHTML='<p class="phnote">Chargement…</p>';call('promoList',TOKEN).then(promoDraw).catch(terr)}
   if(k==='plus')box.innerHTML=plusPage();
   if(k==='resa')box.innerHTML=resaPage();
   if(k==='prix')PR_pxUi.page(box);
   if(k==='fourn')hfBuild();
   $('hm-main').hidden=true;$('hm-adm').hidden=false;scrollTo(0,0);$('home').scrollTop=0}
+/* v184 (Anas) : boutiques inscrites, retirées ou remises par le super gérant seulement */
+const boutJ=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+function boutsDraw(o){const box=$('hm-admb');if($('hm-admt').textContent!=='Boutiques inscrites')return;const a=o.on.filter(x=>!x.main);
+  box.innerHTML=`<section class="box promo"><h2>${o.on.length} boutique${o.on.length>1?'s':''}</h2>${o.on.map(x=>`<div class="pmrow"><span><b>${esc(x.nom)}</b><small>${x.dbc?'Réseau DBC · ':''}${x.n<0?'fiches pas lues':x.n+' fiche'+(x.n>1?'s':'')}${x.last?' · dernière le '+esc(boutJ(x.last)):''}</small><small>${x.emps.map(e=>esc(e.u||e.nom)).join(', ')}</small>${x.mail?`<small>${esc(x.mail)}</small>`:''}</span>${x.main?'<small>Toujours gardée</small>':`<button type="button" class="lnk" data-boff="${esc(x.id)}">Retirer</button>`}</div>`).join('')}
+  ${a.length>1?`<button type="button" class="hm-red hm-wide" data-boff="*">Tout retirer sauf DBC Rosny 2</button>`:''}<p class="phnote">Une boutique retirée ne peut plus se connecter et ses liens clients s’arrêtent. Ses fiches et ses photos sont gardées : vous pouvez la remettre.</p></section>
+  ${o.off.length?`<section class="box promo"><h2>Retirées</h2>${o.off.map(x=>`<div class="pmrow"><span><b>${esc(x.nom)}</b><small>${x.at?'Retirée le '+esc(boutJ(x.at)):''}</small></span><button type="button" class="lnk" data-bon="${esc(x.id)}">Remettre</button></div>`).join('')}</section>`:''}`;box.dataset.bids=JSON.stringify(a.map(x=>x.id))}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-boff],[data-bon]');if(!b||b.disabled)return;const off='boff' in b.dataset,t=b.textContent;
+  if(off&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Confirmer ?';setTimeout(()=>{if(b.isConnected&&!b.disabled){b.dataset.sure='';b.textContent=t}},5000);return}
+  b.disabled=true;b.textContent='Un instant…';try{boutsDraw(await call(off?'boutsOff':'boutsOn',TOKEN,off?(b.dataset.boff==='*'?JSON.parse($('hm-admb').dataset.bids):[b.dataset.boff]):b.dataset.bon));setSync(off?'✓ Retiré':'✓ Boutique remise')}catch(x){b.disabled=false;b.dataset.sure='';b.textContent=t;terr(x)}});
 /* v167 (Anas) : codes promo, créés par le super gérant seulement */
 const promoTxt=p=>p===100?'Gratuit':p===50?'Moitié prix':'−'+p+' %';
 function envoiDraw(o){const box=$('hm-admb');if($('hm-admt').textContent!=='Envoi des mails')return;
@@ -1852,7 +1906,7 @@ document.addEventListener('click',e=>{
   if(b.id==='t-gear'){gmToggle();return}
   if(b.id==='lcd-check'){if(DEMO){$('lcd-stat').textContent='Démo : rien n’est enregistré.';return}$('lcd-stat').textContent='Test…';const k=$('lcd-key').value.trim();
     const lsh=TEAMSHOP||SHOPID;(k?call('setLcdKey',TOKEN,k,lsh):call('lcdTest',TOKEN,lsh)).then(x=>{$('lcd-key').value='';$('lcd-stat').textContent=x.set?`✓ Connecté · compte ${x.compte}`:'Pas encore de clé';if(lsh===SHOPID){SHOPX.lcd=!!x.set;mailWarn()}for(const q in LCD)delete LCD[q];if(k)setSync('✓ Clé LCD-Phone enregistrée');render()}).catch(e=>{$('lcd-stat').textContent='⚠ '+String(e.message||e).replace(/^Error: /,'')});return}
-  if(b.id==='dy-check'){dySearch();return}
+  if(b.id==='dy-check'){if(DYD.ok)dyWifiFind();else dySearch();return}
   if(b.id==='dy-test'){$('dy-stat').textContent='Impression de l’étiquette test…';dyPrintCard({id:'TEST',sav:false,name:'Étiquette test',tel:'01 23 45 67 89',model:'iPhone 15',sym:'Test Atélio Repa Client',hist:['aujourd’hui'],due:new Date().toISOString().slice(0,10),price:0}).then(m=>{$('dy-stat').textContent=m}).catch(e=>{$('dy-stat').textContent='⚠ '+(e.message||e)});return}
   if(b.id==='b-new'){$('fm').reset();$('l-symo').hidden=true;$('n-imei').closest('label').hidden=false;lastPc='';$('pc-res').textContent='';pend=[];$('n-phs').innerHTML='';$('n-tech').value=suggest($('n-sym').value);syncPart();syncQ();route();quote();return $('dnew').showModal()}
   if(b.id==='n-close')return $('dnew').close();
@@ -1865,10 +1919,10 @@ document.addEventListener('click',e=>{
   if(d.cancelcard)return openCancel(get(+d.cancelcard));
   if(d.label)return openLabel(get(d.label));
   if(b.id==='l-close')return $('dlab').close();
-  if(b.id==='l-print'){const r=get($('dlab').dataset.id);$('l-ok').hidden=false;$('l-ok').textContent=PHONE?'Envoi à l’ordinateur de la boutique…':'Envoi à la DYMO…';dyPrintCard(r).then(m=>{$('l-ok').textContent=m;stamp(r,'Étiquette DYMO imprimée');save()}).catch(e=>{$('l-ok').textContent='⚠ '+(e.message||e)});return}
+  if(b.id==='l-print'){const r=get($('dlab').dataset.id);$('l-ok').hidden=false;$('l-ok').textContent=dyMsg();dyPrintCard(r).then(m=>{$('l-ok').textContent=m;stamp(r,'Étiquette DYMO imprimée');save()}).catch(e=>{$('l-ok').textContent='⚠ '+(e.message||e)});return}
   if(b.id==='l-qr'){const r=get($('dlab').dataset.id);trkOf(r);save();return qrShow(r)}
   if(b.id==='qr-close'){return $('dqr').close()}
-  if(b.id==='l-printc'){const r=get($('dlab').dataset.id);$('l-ok').hidden=false;$('l-ok').textContent=PHONE?'Envoi à l’ordinateur de la boutique…':'Envoi à la DYMO…';trkOf(r);save();dyPrintCard(r,dyLabelClient(r)).then(m=>{$('l-ok').textContent=m;stamp(r,'Étiquette client imprimée (QR de suivi)');save()}).catch(e=>{$('l-ok').textContent='⚠ '+(e.message||e)});return}
+  if(b.id==='l-printc'){const r=get($('dlab').dataset.id);$('l-ok').hidden=false;$('l-ok').textContent=dyMsg();trkOf(r);save();dyPrintCard(r,dyLabelClient(r)).then(m=>{$('l-ok').textContent=m;stamp(r,'Étiquette client imprimée (QR de suivi)');save()}).catch(e=>{$('l-ok').textContent='⚠ '+(e.message||e)});return}
   if(b.id==='l-next'){const id=+$('dlab').dataset.id;$('dlab').close();return openCard(id)}
   if(d.act==='done'&&!b.dataset.ok){b.dataset.ok='1';const t=b.textContent;b.textContent='Confirmer : le client a récupéré son téléphone';b.classList.add('conf');setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent=t;b.classList.remove('conf')}},5000);return}
   if(d.act){if(d.act==='diagdone')return openDiag(get(d.id));if(d.act==='npc')return openNpc(get(d.id));if(d.act==='delai')return openDelai(get(d.id));if(d.act==='finish'&&needCost(get(d.id))){if($('dlg').open)$('dlg').close();return openCost(get(d.id))}{const rr=get(d.id),c0=colOf(rr);act(rr,d.act);if($('dlg').open){if(colOf(rr)!==c0)$('dlg').close();else openCard(+d.id)}}return}
@@ -3871,7 +3925,7 @@ function labShow(x){let d=document.getElementById('drlab');if(!d){d=document.cre
   const i=labInfo(x);d.innerHTML='<div class="rl-l"><b class="rl-t">RÉSERVÉ</b><b>'+e(i.nom)+'</b><span>'+e(i.app)+'</span><span>'+e(i.rdv)+'</span><span>'+e(i.aco)+'</span></div><p class="rl-m" id="rl-m" role="status" hidden></p><button type="button" class="rs-yes" id="rl-p">🏷️ Imprimer l’étiquette</button>'+(window.PR_phone?'':'<button type="button" class="rs-nope" id="rl-n">🖨 Autre imprimante</button>')+'<button type="button" class="rs-nope" id="rl-c">Fermer</button>';
   const m=d.querySelector('#rl-m'),p=d.querySelector('#rl-p'),n=d.querySelector('#rl-n');
   d.querySelector('#rl-c').onclick=()=>d.close();if(n)n.onclick=()=>lab(x);
-  p.onclick=()=>{p.disabled=true;m.hidden=false;m.textContent=window.PR_phone?'Envoi à l’ordinateur de la boutique…':'Envoi à la DYMO…';window.PR_resaPrint(i).then(t=>{m.textContent=t}).catch(z=>{m.textContent='⚠ '+(z.message||z)}).finally(()=>{p.disabled=false})};
+  p.onclick=()=>{p.disabled=true;m.hidden=false;m.textContent=window.PR_dyMsg();window.PR_resaPrint(i).then(t=>{m.textContent=t}).catch(z=>{m.textContent='⚠ '+(z.message||z)}).finally(()=>{p.disabled=false})};
   if(!d.open)d.showModal()}
 function lab(x){const w=window.open('','resa-etiquette','width=420,height=320');if(!w)return;w.document.write('<!doctype html><meta charset="utf-8"><title>Pièce réservée</title><style>body{font:14px -apple-system,Arial,sans-serif;margin:0;padding:14px}.l{border:2px solid #000;border-radius:8px;padding:10px 12px;width:320px}.t{font-size:20px;font-weight:800}.b{font-size:16px;font-weight:700;margin:4px 0}small{color:#444}@media print{button{display:none}}</style><div class="l"><div class="t">RÉSERVÉ</div><div class="b">'+e(x.nom)+'</div><div>'+e(x.model)+(x.qual?' · Écran '+e(x.qual.n):'')+'</div><div>RDV : '+e(x.quand)+'</div><div>'+e(labInfo(x).aco)+'</div><small>Atélio Résa · '+e(x.id)+'</small></div><p><button onclick="print()">Imprimer</button></p>');w.document.close()}
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-rsconf],[data-rsfiche],[data-rsdec],[data-rsclient],[data-rsshop],[data-rsok],[data-rsno],[data-rsacc],[data-rsre],[data-rspr],[data-rsprb],[data-rslab]');if(!t)return;
