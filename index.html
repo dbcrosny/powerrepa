@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261228030122"</script>
+<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261228030708"</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2264%22%20fill%3D%22%230b0b0d%22%2F%3E%3Cg%20transform%3D%22translate(28%2028)%20scale(.78)%22%20fill%3D%22%23ffd60a%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M118%2044%20A84%2084%200%201%200%20174%20190%20L174%20212%20L222%20212%20L222%2044%20L174%2044%20L174%2066%20A84%2084%200%200%200%20118%2044%20Z%20M118%2086%20A42%2042%200%201%201%20118%20170%20A42%2042%200%201%201%20118%2086%20Z%22%2F%3E%3Crect%20x%3D%2291%22%20y%3D%22119%22%20width%3D%2254%22%20height%3D%2218%22%20rx%3D%229%22%20transform%3D%22rotate(-45%20118%20128)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <script>try{(function(){var s=localStorage.getItem('pr-theme2')||'light',B={"neon":"dark","minuit":"dark","graphite":"dark","noel":"dark","papier":"light","ocean":"dark","rubis":"dark","soleil":"dark","sakura":"light","menthe":"light","anas":"dark"},h=document.documentElement;h.dataset.theme=B[s]||s;if(B[s])h.dataset.skin=s})()}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
@@ -4048,7 +4048,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tu]');if(!
 document.querySelectorAll('[data-tulcd]').forEach(n=>n.innerHTML=PR_tuLcd(false))})();
 </script>
 <style id="jeu-v175">
-.hm-brand{user-select:none;-webkit-user-select:none;touch-action:manipulation}
+/* v177 (Anas) : deux touchers rapides ne zooment plus la page (écarter deux doigts zoome toujours) ; logo plus grand */
+html{touch-action:manipulation}
+.hm-top .hm-brand{font-size:32px;line-height:1.15;padding:6px 10px 6px 0;cursor:pointer;white-space:nowrap;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.hm-top .hm-brand::before{width:1.15em;height:1.15em;margin-right:.26em;vertical-align:-.2em}.hm-top .hm-brand .sig{font-size:14px}
+#apph::before{width:1.3em;height:1.3em;vertical-align:-.27em}
+@media(min-width:701px){.hm-top .hm-brand{font-size:42px}.hm-top .hm-brand .sig{font-size:16px}}@media(max-width:359px){.hm-top .hm-brand{font-size:28px}#apph::before{width:1em;height:1em;vertical-align:-.14em}}
 #djeu{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0b0b0d;color:#f5f5f7;overflow:auto}
 #djeu::backdrop{background:#0b0b0d}.jx{box-sizing:border-box;max-width:440px;min-height:100%;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 20px calc(env(safe-area-inset-bottom) + 20px);display:flex;flex-direction:column}
 .jt{display:flex;align-items:center;justify-content:space-between;gap:12px}.jt b{font-size:18px}.jt small{color:#a1a1a8;font-size:13px;font-weight:400;margin-left:6px}#djeu button{min-height:46px;border-radius:14px;border:0;font:600 16px/1.2 inherit;font-family:inherit;color:#f5f5f7;background:#232327;padding:0 18px;cursor:pointer}#djeu button:focus-visible{outline:2px solid #ffd60a;outline-offset:3px}
@@ -4063,7 +4067,8 @@ document.querySelectorAll('[data-tulcd]').forEach(n=>n.innerHTML=PR_tuLcd(false)
 <script>
 /* v175 (idée d’Anas) : mini-jeu caché. 5 touchers de suite sur le logo de l’accueil. La vis du « a » tourne : toucher quand elle est en face des deux encoches, de plus en plus vite. */
 (()=>{const $=i=>document.getElementById(i),D=$('djeu'),X=window.PR_C,esc=X.esc;let n=0,t0=0,G=null,part=null,best=0;
-document.addEventListener('click',e=>{if(!e.target.closest('.hm-brand'))return;const t=Date.now();n=t-t0<700?n+1:1;t0=t;if(n>=5){n=0;ouvre()}});
+/* iPhone : des touchers rapides ne donnent presque aucun « clic » (vérifié sur simulateur, 1 sur 5) ; on compte donc le doigt levé, et preventDefault évite le zoom et le clic en double */
+{const L=document.querySelector('.hm-top .hm-brand'),un=()=>{const t=Date.now();n=t-t0<1100?n+1:1;t0=t;if(n>=5){n=0;ouvre()}};L.addEventListener('touchend',e=>{if(!e.cancelable)return;e.preventDefault();un()},{passive:false});L.addEventListener('click',un)}
 const pose=(A,T)=>{$('jeu-v').setAttribute('transform','rotate('+A+' 118 128)');$('jeu-c').setAttribute('transform','rotate('+T+' 118 128)')},dit=m=>$('jeu-m').textContent=m,seul=()=>X.DEMO||!X.TOKEN;
 function ouvre(){pose(-45,20);$('jeu-s').textContent='0';dit('Touchez l’écran quand la vis est en face des deux encoches.');$('jeu-l').innerHTML='';D.classList.remove('joue');if(!D.open)D.showModal();D.scrollTop=0;D.querySelector('[data-jgo]').textContent='Jouer';if(seul())return;X.call('jeuTop',X.TOKEN).then(liste).catch(()=>{})}
 function liste(x){if(!x)return;if(x.moi)best=Math.max(best,x.moi.s);const L=x.top.slice();if(x.moi&&!L.some(y=>y.moi))L.push(x.moi);
