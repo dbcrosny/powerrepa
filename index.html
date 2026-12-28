@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261228032631"</script>
+<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261228224333"</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2264%22%20fill%3D%22%230b0b0d%22%2F%3E%3Cg%20transform%3D%22translate(28%2028)%20scale(.78)%22%20fill%3D%22%23ffd60a%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M118%2044%20A84%2084%200%201%200%20174%20190%20L174%20212%20L222%20212%20L222%2044%20L174%2044%20L174%2066%20A84%2084%200%200%200%20118%2044%20Z%20M118%2086%20A42%2042%200%201%201%20118%20170%20A42%2042%200%201%201%20118%2086%20Z%22%2F%3E%3Crect%20x%3D%2291%22%20y%3D%22119%22%20width%3D%2254%22%20height%3D%2218%22%20rx%3D%229%22%20transform%3D%22rotate(-45%20118%20128)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <script>try{(function(){var s=localStorage.getItem('pr-theme2')||'light',B={"neon":"dark","minuit":"dark","graphite":"dark","noel":"dark","papier":"light","ocean":"dark","rubis":"dark","soleil":"dark","sakura":"light","menthe":"light","anas":"dark"},h=document.documentElement;h.dataset.theme=B[s]||s;if(B[s])h.dataset.skin=s})()}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
@@ -344,6 +344,7 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
 <main id="v-stock" style="display:none">
   <button type="button" class="confw" data-cfg="stock" hidden></button><div class="in">
   <div class="stseg" role="tablist" aria-label="Atélio Repa Stock"><button type="button" role="tab" data-sttab="tel" aria-selected="true">📱 Téléphones</button><button type="button" role="tab" data-sttab="pcs" aria-selected="false">🧩 Pièces</button><button type="button" role="tab" data-sttab="cmd" aria-selected="false">🛒 Commandes</button><button type="button" role="tab" data-sttab="inv" aria-selected="false">📋 Inventaire</button></div>
+  <button type="button" class="tacgo yel" id="tac-go"><b>Scan rapide</b><small>Le téléphone, puis la boîte de la pièce. Elle sort du stock toute seule.</small></button>
   <div id="st-tel">
   <section class="stbox"><h3>Scanner le téléphone réparé</h3>
     <div class="codebox"><span class="scrow"><input id="st-imei" inputmode="numeric" autocomplete="off" placeholder="IMEI (15 chiffres)" aria-label="IMEI du téléphone"><button type="button" class="scanb" data-scan="st-imei" aria-label="Scanner l’IMEI avec la caméra">📷 Scanner</button></span></div>
@@ -1807,7 +1808,7 @@ document.addEventListener('click',e=>{const t=e.target;
   if($('hm-gm')&&!$('hm-gm').hidden&&!t.closest('#hm-gm'))hGm(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('hm-gm')&&!$('hm-gm').hidden)hGm(false)});
 /* v149 : état lisible par les scripts de fin de page (mise à jour, retour à l’Accueil), qui ne voient pas ces variables */
-window.PR_busy=()=>!!(pendSave.size||SP.add||SP.busy||STK.busy||STK.photo||STK.code);window.PR_in=()=>!!(TOKEN||DEMO);window.PR_mailer=()=>({demo:DEMO,tok:TOKEN,nom:SHOP});
+window.PR_busy=()=>!!(pendSave.size||SP.add||SP.busy||STK.busy||STK.photo||STK.code||TAC.on);window.PR_in=()=>!!(TOKEN||DEMO);window.PR_mailer=()=>({demo:DEMO,tok:TOKEN,nom:SHOP});
 /* v157 : toute l’équipe qui répare répond aux rendez-vous (pas le poste Commandes) */
 window.isDbc=isDbc;window.resaOk=()=>(isDbc()||ME_POSTE==='gerant'||!!(SHOPX.resa&&SHOPX.resa.on))&&!!(DEMO||SUP||ME_POSTE==='gerant'||(TOKEN&&ME_POSTE&&ME_POSTE!=='commandes'&&(SPOSTES.find(p=>p.id===ME_POSTE)||{}).kind!=='commandes'));
 const RV={items:null,at:0,err:'',busy:false,tok:null};
@@ -2089,6 +2090,7 @@ function stDemoShow(imei){const p=STK.demo[imei];if(p)return {known:true,p:JSON.
   return {known:false,pcSet:true,p:{imei,model:'Apple iPhone 13 128GB',lcdm:'iPhone 13',couleur:'Minuit',achat:220,src:'pc',pc:{boutique:'DBC Rosny2',grade:'très bon'},parts:[],h:[],cout:0,revient:220}}}
 function stCalc(p){p.cout=Math.round(p.parts.reduce((a,x)=>a+(+x.prix||0),0)*100)/100;p.revient=p.achat==null?null:Math.round((p.achat+p.cout)*100)/100;return p}
 const stApi=async(fn,...a)=>{if(!DEMO)return call(fn,TOKEN,...a);
+  if(fn==='stockTac'||fn==='partsRendre')return tacDemo(fn,a);
   if(fn==='stockList')return {items:Object.values(STK.demo).sort((a,b)=>b.maj-a.maj),pcSet:true};
   if(fn==='stockShow')return stDemoShow(a[0]);
   if(fn==='stockAddPart'){const [imei,base,part]=a;let p=STK.demo[imei]||Object.assign({},base,{imei,parts:[],h:[]});
@@ -2275,6 +2277,92 @@ document.addEventListener('click',async e=>{const t=e.target;
     try{const np=await stApi('stockDelPart',STK.cur.imei,d.dataset.stdel);STK.cur=np;stKeep(np);stCard();setSync('✓ Pièce retirée');stDraw()}catch(x){setSync('⚠ '+String(x.message||x).replace(/^Error: /,''),true)}return}
   if(t.closest('#st-fix')){$('st-fixbox').innerHTML=`<div class="stfix"><input id="st-fixv" inputmode="decimal" value="${STK.cur.achat==null?'':STK.cur.achat}"><button type="button" class="yel" id="st-fixok">Enregistrer</button></div>`;return}
   if(t.closest('#st-fixok')){try{const np=await stApi('stockSetAchat',STK.cur.imei,String($('st-fixv').value).replace(',','.'));STK.cur=np;stKeep(np);stCard();setSync('✓ Prix d’achat corrigé');stDraw()}catch(x){setSync('⚠ '+String(x.message||x).replace(/^Error: /,''),true)}}});
+/* ===== Scan rapide (v180, idée d’Anas : « tac le téléphone, tac la boîte ») =====
+   La caméra reste ouverte : un IMEI = on passe à ce téléphone, un autre code = la boîte d’une pièce, qui sort du stock tout de suite (stockTac).
+   Un même code ne compte pas deux fois tant qu’il reste devant la caméra. Marche aussi avec une douchette ou au clavier (#tac-in + Entrée).
+   « Sans téléphone » : la pièce sort du stock avec une raison. Tout peut être annulé dans la liste. */
+const TAC={on:false,imei:'',why:'',tels:{},done:{},last:{},list:[],ask:null,cool:0,n:0,st:null,run:false,t0:0,ocr:0,snd:null,file:Promise.resolve()};
+const TACW=[['tel','Téléphone à nous'],['casse','Pièce cassée ou défectueuse'],['autre','Autre']];
+const tacNom=p=>p&&p.model?String(p.model).replace(/^Apple\s+/i,''):'';
+function tacBip(ok){try{const A=TAC.snd=TAC.snd||new (window.AudioContext||window.webkitAudioContext)(),o=A.createOscillator(),g=A.createGain();o.frequency.value=ok?1250:320;g.gain.setValueAtTime(.12,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+(ok?.12:.3));o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+.32)}catch(e){}try{navigator.vibrate&&navigator.vibrate(ok?60:[60,60,60])}catch(e){}}
+function tacSay(a,b,c){const x=$('tac-say');x.className='tac-say'+(c?' '+c:'');x.innerHTML='<b>'+esc(a)+'</b><span>'+esc(b||'')+'</span>'}
+function tacGuide(){const p=TAC.tels[TAC.imei];if(TAC.why)tacSay('Scannez la boîte','Sans téléphone · '+TACW.find(w=>w[0]===TAC.why)[1]);else if(!TAC.imei)tacSay('Scannez le téléphone','Son code-barres IMEI, ou l’écran *#06#');else tacSay('Scannez la boîte',(tacNom(p)||'Téléphone')+' ···'+TAC.imei.slice(-4))}
+function tacDraw(){$('tac-mode').setAttribute('aria-pressed',String(!!TAC.why));$('tac-mode').textContent=TAC.why?'Avec un téléphone':'Sans téléphone';
+  $('tac-why').hidden=!TAC.why;$('tac-why').innerHTML=TACW.map(w=>`<button type="button" data-tacw="${w[0]}" aria-pressed="${w[0]===TAC.why}">${w[1]}</button>`).join('');
+  $('tac-in').placeholder=TAC.why||TAC.imei?'Numéro de la boîte':'IMEI du téléphone';
+  $('tac-list').innerHTML=TAC.list.map((l,i)=>`<li class="${l.ann?'ann':''}"><span><b>${esc(l.nom)}</b><small>${esc(l.ou)}${l.ann?' · annulé':l.reste==null?' · pas dans votre stock de pièces':l.reste<0?' · stock à '+l.reste+', à recompter':' · reste '+l.reste}</small></span>${l.ann?'':`<button type="button" data-tacx="${i}">Annuler</button>`}</li>`).join('')}
+function tacAskDraw(){const k=TAC.ask,b=$('tac-ask');b.hidden=!k;if(!k){b.innerHTML='';return}
+  const pas='<button type="button" data-tacno>Laisser tomber</button>';
+  if(k.r.need==='modele')b.innerHTML=`<b>Bonne pièce ?</b><p>${esc(k.r.nom)} est prévue pour ${esc(k.r.modeles.join(', '))}, pas pour ${esc(tacNom(TAC.tels[k.d.imei])||'ce téléphone')}.</p><div><button type="button" class="yel" data-tacyes>Oui, je la pose</button>${pas}</div>`;
+  else if(k.r.need==='prix')b.innerHTML=`<b>Quel est son prix ?</b><p>${esc(k.r.nom)} n’a pas encore de prix d’achat. Demandé une seule fois.</p><label>Prix HT<input id="tac-px" inputmode="decimal" placeholder="ex. 8,50"></label><div><button type="button" class="yel" data-tacyes>Enregistrer</button>${pas}</div>`;
+  else{b.innerHTML=`<b>Boîte pas encore connue</b><p>Code ${esc(k.r.code)}. Dites quelle pièce c’est : Atélio la reconnaîtra ensuite.</p><input type="search" id="tac-q" placeholder="Chercher dans vos pièces" aria-label="Chercher dans vos pièces"><div id="tac-res"></div><div>${k.d.imei?'<button type="button" data-tacman>Pas dans mon stock</button>':''}${pas}</div>`;tacRes()}}
+function tacRes(){const r=$('tac-res');if(!r)return;if(!SP.loaded){r.innerHTML='<p>Lecture de vos pièces…</p>';return}
+  const q=lnormS($('tac-q').value).split(/\s+/).filter(Boolean),m=lnormS(tacNom(TAC.tels[TAC.ask.d.imei])).replace(/\s*\d+\s*(gb|go|tb|to).*/,'');
+  const L=SP.items.filter(p=>q.every(w=>lnormS([p.nom,p.ref,p.four].join(' ')).includes(w)));if(m)L.sort((a,b)=>lnormS(b.nom).includes(m)-lnormS(a.nom).includes(m));
+  r.innerHTML=L.slice(0,6).map(p=>`<button type="button" data-tacp="${esc(p.id)}"><b>${esc(p.nom)}</b><small>${[p.four,p.ref&&'réf. '+p.ref,'stock '+p.qte].filter(Boolean).map(esc).join(' · ')}</small></button>`).join('')||'<p>Aucune pièce trouvée dans votre stock.</p>'}
+const tacErr=e=>{tacBip(false);tacSay('Pas enregistré',spErr(e),'bad');if(String(e).includes('SESSION'))relog()};
+const tacQ=fn=>{TAC.n++;$('dtac').classList.add('busy');TAC.file=TAC.file.then(fn).catch(tacErr).finally(()=>{if(!--TAC.n)$('dtac').classList.remove('busy')})};
+function tacTel(imei){if(TAC.imei===imei&&!TAC.why)return;TAC.imei=imei;TAC.why='';TAC.cool=Date.now()+1200;tacBip(true);tacDraw();tacGuide();if(TAC.tels[imei])return;
+  tacQ(async()=>{try{const x=await stApi('stockShow',imei);TAC.tels[imei]=x.p}catch(e){if(TAC.imei===imei)TAC.imei='';tacDraw();throw e}if(TAC.imei===imei&&!TAC.ask&&TAC.n<2)tacGuide()})}
+function tacBoite(code,plus){const d=Object.assign({code,imei:TAC.why?'':TAC.imei,why:TAC.why},plus),k=d.imei+'|'+spN(code);
+  if(!plus){if(d.imei&&TAC.done[k]){tacSay('Déjà notée',TAC.done[k]+' est déjà sur ce téléphone','bad');return}
+    const l=TAC.lastOk;if(!d.imei&&l&&!l.imei&&Date.now()-l.at<6000&&l.code!==spN(code)&&l.cs.includes(spN(code)))return}
+  TAC.cool=Date.now()+1500;tacSay('Un instant…',code);
+  tacQ(async()=>{if(!plus&&d.imei&&TAC.done[k])return;/* autre code-barres de la même boîte */
+    if(d.imei){const p=TAC.tels[d.imei];if(!p)return;d.base={model:p.model,lcdm:p.lcdm,couleur:p.couleur,achat:p.achat,src:p.src,pc:p.pc||null}}
+    const r=await stApi('stockTac',d);
+    if(r.need){tacBip(false);TAC.ask={r,d};tacAskDraw();tacSay(r.need==='inconnue'?'Quelle pièce ?':r.need==='prix'?'Il manque le prix':'À vérifier','Rien n’est encore enregistré','bad');if(r.need==='inconnue'&&!SP.loaded)spApi('partsList').then(x=>{SP.items=x.items||[];SP.loaded=true;tacRes()}).catch(tacErr);const i=$('tac-px');if(i)i.focus();return}
+    const cs=[code,r.piece&&r.piece.ref,r.piece&&r.piece.ean].filter(Boolean).map(spN);
+    if(d.imei){TAC.tels[d.imei]=r.p;stKeep(r.p);cs.forEach(c=>TAC.done[d.imei+'|'+c]=r.nom)}TAC.lastOk={imei:d.imei,at:Date.now(),code:spN(code),cs};
+    if(r.piece&&SP.loaded)spKeep([r.piece]);
+    TAC.list.unshift({nom:r.nom,ou:d.imei?(tacNom(r.p)||'Téléphone')+' ···'+d.imei.slice(-4):TACW.find(w=>w[0]===d.why)[1],reste:r.reste,imei:d.imei,xid:r.xid,pid:r.pid,hid:r.hid,cs});
+    tacBip(true);tacDraw();stDraw();tacSay('✓ '+r.nom,(r.reste==null?'Notée sur le téléphone, mais pas dans votre stock de pièces':r.reste<0?'Stock à '+r.reste+' : à recompter':'Il en reste '+r.reste)+(d.imei?' · autre boîte ou téléphone suivant':' · boîte suivante'),'ok')})}
+function tacCode(v){if(TAC.ask)return;v=String(v||'').replace(/\s+/g,'');if(!v)return;const i=PR_scan.imeis(v)[0];if(i&&v.replace(/\D/g,'').length===15)return tacTel(i);
+  if(/^\d{15}$/.test(v)){tacBip(false);return tacSay('IMEI pas valable','Vérifiez les 15 chiffres','bad')}
+  if(!TAC.imei&&!TAC.why)return tacSay('Le téléphone d’abord','Ou touchez « Sans téléphone »','bad');
+  if(!/^[A-Za-z0-9._\/-]{3,64}$/.test(v)){tacBip(false);return tacSay('Code illisible','Essayez l’autre code-barres de la boîte','bad')}
+  tacBoite(v)}
+// une image de la caméra : liste de codes. Un IMEI passe avant ; les autres codes de la même étiquette sont alors ignorés.
+function tacVu(L){const now=Date.now(),neuf=L.filter(c=>!(TAC.last[c]&&now-TAC.last[c]<2500));L.forEach(c=>TAC.last[c]=now);if(TAC.ask||!neuf.length)return;
+  const im=neuf.find(c=>PR_scan.imeis(c)[0]);if(im)return tacCode(im);if(L.some(c=>PR_scan.imeis(c)[0])||now<TAC.cool)return;
+  const B=neuf.filter(c=>!/^R\d+$/.test(c)&&!/^\d{15}$/.test(c));if(!B.length)return;tacCode(B.find(c=>spFind(c))||B[0])}
+async function tacLoop(){if(!TAC.run)return;const v=$('tac-v');if(v.readyState>=2&&v.videoWidth){try{const d=await PR_scan.det(),c=await d.detect(v),L=PR_scan.codes(c.map(x=>x.rawValue));if(L.length){TAC.t0=Date.now();tacVu(L)}}catch(e){}
+    if(!TAC.imei&&!TAC.why&&!TAC.ocr&&Date.now()-TAC.t0>3500){TAC.ocr=1;PR_scan.ocr(v).then(t=>{const i=PR_scan.imeis(t)[0];if(i&&TAC.run&&!TAC.imei&&!TAC.why)tacTel(i)}).catch(()=>{}).finally(()=>{setTimeout(()=>TAC.ocr=0,900)})}}
+  setTimeout(tacLoop,180)}
+function tacStop(){TAC.on=false;TAC.run=false;if(TAC.st){TAC.st.getTracks().forEach(t=>t.stop());TAC.st=null}$('tac-v').srcObject=null}
+const tacFocus=()=>{if(matchMedia('(pointer:fine)').matches&&!TAC.ask)$('tac-in').focus()};
+async function tacOpen(){Object.assign(TAC,{on:true,imei:'',why:'',tels:{},done:{},last:{},list:[],ask:null,cool:0,lastOk:null,t0:Date.now(),ocr:0});$('dtac').showModal();tacDraw();tacAskDraw();tacGuide();tacBip(true);tacFocus();
+  if(!SP.loaded)spApi('partsList').then(x=>{SP.items=x.items||[];SP.loaded=true;tacRes()}).catch(()=>{});
+  const no=t=>{$('tac-cam').textContent=t;$('tac-cam').hidden=false};$('tac-cam').hidden=true;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return no('Pas de caméra ici : tapez les numéros ou utilisez une douchette.');
+  try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});if(!TAC.on){st.getTracks().forEach(t=>t.stop());return}
+    TAC.st=st;const tr=st.getVideoTracks()[0];try{const cp=tr.getCapabilities&&tr.getCapabilities();if(cp&&cp.focusMode&&cp.focusMode.includes('continuous'))await tr.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
+    const v=$('tac-v');v.srcObject=st;await v.play().catch(()=>{});TAC.run=true;TAC.t0=Date.now();tacLoop()}
+  catch(e){no('Caméra refusée ou occupée : autorisez-la, tapez les numéros ou utilisez une douchette.')}}
+document.addEventListener('close',e=>{if(e.target.id==='dtac'){tacStop();SP.loaded=false;stDraw()}},true);
+document.addEventListener('submit',e=>{if(e.target.id!=='tac-f')return;e.preventDefault();const i=$('tac-in'),v=i.value;i.value='';tacCode(v)});
+document.addEventListener('input',e=>{if(e.target.id==='tac-q')tacRes()});
+document.addEventListener('keydown',e=>{if(e.target.id==='tac-px'&&e.key==='Enter'){e.preventDefault();$('tac-ask').querySelector('[data-tacyes]').click()}});
+document.addEventListener('click',async e=>{const t=e.target;if(t.closest('#tac-go'))return tacOpen();if(!t.closest('#dtac'))return;
+  if(t.closest('#tac-x'))return $('dtac').close();
+  const fin=()=>{TAC.ask=null;tacAskDraw();tacFocus()};
+  if(t.closest('#tac-mode')){TAC.why=TAC.why?'':'tel';TAC.imei='';if(TAC.ask)fin();tacDraw();tacGuide();tacFocus();return}
+  const w=t.closest('[data-tacw]');if(w){TAC.why=w.dataset.tacw;tacDraw();tacGuide();tacFocus();return}
+  if(t.closest('[data-tacno]')){fin();tacGuide();return}
+  const k=TAC.ask;
+  if(t.closest('[data-tacman]')&&k){const im=k.d.imei;$('dtac').close();STK.mode='man';$('st-imei').value=im;stOpen(im);return}
+  const p=t.closest('[data-tacp]');if(p&&k){const d=Object.assign({},k.d,{pid:p.dataset.tacp});fin();tacBoite(d.code,d);return}
+  if(t.closest('[data-tacyes]')&&k){const d=Object.assign({},k.d);if(k.r.need==='prix'){const v=parseFloat(String($('tac-px').value).replace(',','.'));if(!(v>=0)){$('tac-px').focus();return}d.prix=v}else d.force=true;fin();tacBoite(d.code,d);return}
+  const x=t.closest('[data-tacx]');if(x){const l=TAC.list[+x.dataset.tacx];if(!l||l.busy)return;l.busy=1;x.disabled=true;x.textContent='Un instant…';
+    try{if(l.imei){const np=await stApi('stockDelPart',l.imei,l.xid);TAC.tels[l.imei]=np;const i=STK.items.findIndex(z=>z.imei===np.imei);if(i>=0&&!np.parts.length&&!(np.cmd||[]).length)STK.items.splice(i,1);else stKeep(np);l.cs.forEach(c=>delete TAC.done[l.imei+'|'+c])}else await stApi('partsRendre',l.pid,l.hid);
+      l.ann=1;tacSay('Annulé',l.nom+(l.reste==null?'':' est de retour dans le stock'));stDraw()}catch(er){tacErr(er)}finally{l.busy=0;tacDraw()}}});
+async function tacDemo(fn,a){const D=spDemo();
+  if(fn==='partsRendre'){const p=D.find(x=>x.id===a[0]);p.qte++;return JSON.parse(JSON.stringify(p))}
+  const d=a[0],c=spN(d.code),p=d.pid?D.find(x=>x.id===d.pid):D.find(x=>spN(x.ref)===c||spN(x.ean)===c);if(!p)return {need:'inconnue',code:d.code};if(d.pid)p.ean=d.code;
+  const m=/iPhone (\w+)/.exec(p.nom),lm=lnormS((d.base||{}).lcdm||(d.base||{}).model||'').replace('apple ','').replace(/\s*\d+\s*gb.*/,'');
+  if(d.imei&&!d.force&&m&&lm&&!lnormS(p.nom).includes(lm))return {need:'modele',code:d.code,nom:p.nom,modeles:[m[0]]};
+  p.qte--;p.h.push({at:Date.now(),by:ME_NAME||'Démo',t:'Scan rapide : − 1'});const pc=JSON.parse(JSON.stringify(p));if(!d.imei)return {ok:true,nom:p.nom,reste:p.qte,pid:p.id,hid:'d',piece:pc};
+  const t=await stApi('stockAddPart',d.imei,d.base,{f:stF(p.nom),nom:p.nom,prix:p.prix,ref:p.ref,four:p.four,src:'main'});return {ok:true,nom:p.nom,p:t,xid:t.parts[t.parts.length-1].id,reste:p.qte,piece:pc}}
 /* ===== Atélio Repa Stock · pièces détachées et inventaire (v73, demande d’Anas le 23/12/2026) =====
    Onglet Pièces : stock de pièces de la boutique, rempli par une facture (photo ou PDF lue par Google, lignes à corriger),
    une commande LCD Phone reçue (Rosny), le scan d’une boîte ou à la main. Une pièce posée sur un téléphone sort du stock.
@@ -2304,7 +2392,7 @@ const spApi=async(fn,...a)=>{if(!DEMO)return call(fn,TOKEN,...a);const D=spDemo(
   if(fn==='invoiceRead')return {four:'Utopya',texte:'',lignes:[{ref:'UT-4471',nom:'Vitre arrière iPhone 12 Noir',qte:5,prix:8.5},{ref:'UT-5102',nom:'Ecran iPad 9 Vitre tactile',qte:2,prix:11.9},{ref:'',nom:'Nappe Face ID iPhone X',qte:1,prix:9}]};
   if(fn==='lcdCode')return stDemoCode(a[0])};
 function partsHome(){const pi=$('parts-in'),vp=$('v-parts');if(pi&&vp&&pi.parentNode!==vp)vp.appendChild(pi)}
-function stTab(t){{const n=$('st-pcs'),iv=$('st-inv');if(n&&iv&&n.parentNode!==iv.parentNode)iv.parentNode.insertBefore(n,iv)}{const pi=$('parts-in'),h=$('st-cmd-v');if(t==='cmd'&&pi&&h){h.appendChild(pi);S.pcan=false;S.pdone=false;S.ptab='todo';renderParts()}else partsHome()}STK.tab=t;sideBar();if(t==='set')stSetDraw();if(t==='stats')stStats();['tel','pcs','inv','stats','set'].forEach(k=>{const v=$('st-'+k);if(v)v.hidden=k!==t});$('st-cmd-v').hidden=t!=='cmd';document.querySelectorAll('[data-sttab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sttab===t)));
+function stTab(t){{const n=$('st-pcs'),iv=$('st-inv');if(n&&iv&&n.parentNode!==iv.parentNode)iv.parentNode.insertBefore(n,iv)}{const pi=$('parts-in'),h=$('st-cmd-v');if(t==='cmd'&&pi&&h){h.appendChild(pi);S.pcan=false;S.pdone=false;S.ptab='todo';renderParts()}else partsHome()}STK.tab=t;sideBar();if(t==='set')stSetDraw();if(t==='stats')stStats();['tel','pcs','inv','stats','set'].forEach(k=>{const v=$('st-'+k);if(v)v.hidden=k!==t});$('st-cmd-v').hidden=t!=='cmd';$('tac-go').hidden=t!=='tel';document.querySelectorAll('[data-sttab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sttab===t)));
   if(t!=='tel'&&t!=='cmd'){if(!SP.loaded&&!SP.loading)spLoad();else spDraw()}if(t==='inv')invDraw()}
 function stSetDraw(){const mgr=ME_POSTE==='gerant'||DEMO;$('sts-me').innerHTML=`<span>${esc(ME_NAME||'Démo')}<small>${esc(ROLE||'')} · ${esc(SHOP||'')}${ME_U?' · identifiant '+esc(ME_U):''}</small></span><b></b>`;
   setTheme(curTheme());$('sts-mgr').hidden=!mgr;
@@ -3131,7 +3219,7 @@ window.PR_lcdUrl=m=>{m=String(m||'').replace(/^Apple\s+/i,'').replace(/\s*\(?\d+
 const $=i=>document.getElementById(i);
 const luhn=s=>{let t=0;for(let i=0;i<15;i++){let d=+s[14-i];if(i%2){d*=2;if(d>9)d-=9}t+=d}return t%10===0};
 const imeis=txt=>{const out=[];String(txt||'').split(/\n/).forEach(l=>{(l.replace(/[\s\u00a0\-\/.:]/g,'').match(/\d+/g)||[]).forEach(n=>{if(n.length===15&&luhn(n)&&!/^0+$/.test(n)&&!out.includes(n))out.push(n)})});return out};
-window.PR_imeis=imeis;
+window.PR_imeis=imeis;window.PR_scan={det:()=>getDet(),imeis,codes:l=>codes(l),ocr:v=>ocr(v,v.videoWidth,v.videoHeight)};
 let T=null,ST=null,RUN=false,DET=null,OCR=null,OCRB=false,lastO=0,DONE=false,MODE='imei';/* v71 : MODE code = numéro de la boîte d’une pièce (code-barres seulement) */
 const codes=list=>{const o=[];list.forEach(v=>{v=String(v||'').replace(/\s+/g,'');if(/^[A-Za-z0-9._\/-]{3,64}$/.test(v)&&!o.includes(v))o.push(v)});return o.slice(0,4)};
 const say=(t,c)=>{const e=$('sc-s');e.textContent=t;e.className='scs'+(c?' '+c:'')};
@@ -3169,6 +3257,34 @@ $('sc-ch').addEventListener('click',e=>{const b=e.target.closest('[data-imv]');i
 $('sc-f').addEventListener('change',e=>fromFile(e.target.files&&e.target.files[0]));
 })();
 </script>
+<dialog id="dtac" aria-labelledby="tac-t"><div class="tac">
+<div class="tac-h"><h2 id="tac-t" tabindex="-1" autofocus>Scan rapide</h2><button type="button" id="tac-x">Terminer</button></div>
+<div class="tac-cam"><video id="tac-v" playsinline muted autoplay></video><i></i><p id="tac-cam" hidden></p></div>
+<div class="tac-say" id="tac-say" role="status" aria-live="polite"></div>
+<div class="tac-ask" id="tac-ask" hidden></div>
+<form id="tac-f"><input id="tac-in" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" aria-label="Taper le numéro"><button type="submit">OK</button></form>
+<button type="button" class="tac-mode" id="tac-mode" aria-pressed="false">Sans téléphone</button>
+<div class="tac-why" id="tac-why" role="group" aria-label="Pourquoi la pièce sort du stock" hidden></div>
+<ul id="tac-list"></ul>
+</div></dialog>
+<style id="scan-rapide-v180">
+html body .tacgo{display:grid;gap:3px;width:100%;padding:18px 20px;margin:0 0 14px;border:0;border-radius:18px;text-align:left;cursor:pointer}html body .tacgo[hidden]{display:none}html body .tacgo b{font-size:20px;letter-spacing:-.02em}html body .tacgo small{font-size:14px;line-height:1.4;color:inherit;opacity:.8}
+#dtac{padding:0;border:0;border-radius:22px;background:#0b0b0d;color:#fff;width:min(520px,96vw);max-width:96vw;max-height:94dvh;overflow:auto}#dtac::backdrop{background:rgba(0,0,0,.8)}
+.tac{display:grid;gap:12px;padding:16px}.tac-h{display:flex;align-items:center;justify-content:space-between;gap:12px}.tac-h h2{margin:0;font-size:20px;color:#fff;outline:0}
+html body #dtac button{border:0;border-radius:12px;min-height:44px;padding:10px 16px;background:#26262a;color:#fff;font:inherit;font-weight:600;cursor:pointer;box-shadow:none}html body #dtac button.yel{background:#3ee0ff;color:#06181c}html body #dtac button:disabled{opacity:.5}
+.tac-cam{position:relative;border-radius:16px;overflow:hidden;background:#17171a;aspect-ratio:16/10}.tac-cam video{width:100%;height:100%;object-fit:cover;display:block}.tac-cam i{position:absolute;inset:28% 8%;border:2px solid rgba(255,255,255,.75);border-radius:14px}
+.tac-cam p{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center;padding:20px;background:#17171a;color:#d1d1d6;font-size:15px;line-height:1.45}.tac-cam p[hidden]{display:none}
+.tac-say{display:grid;gap:3px;padding:14px 16px;border-radius:14px;background:#1b1b1f;min-height:52px;align-content:center}.tac-say b{font-size:20px;line-height:1.25;letter-spacing:-.01em}.tac-say span{font-size:14px;color:#c7c7cc}.tac-say.ok{background:#0f3a20}.tac-say.ok b{color:#6ee795}.tac-say.bad{background:#40270a}.tac-say.bad b{color:#ffc069}
+#dtac.busy .tac-cam i{border-color:#3ee0ff}
+.tac-ask{display:grid;gap:10px;padding:14px;border-radius:14px;border:1px solid #48484d}.tac-ask[hidden],.tac-why[hidden]{display:none}.tac-ask p{margin:0;font-size:14px;line-height:1.45;color:#d1d1d6}.tac-ask>div{display:flex;flex-wrap:wrap;gap:8px}.tac-ask label{display:grid;gap:6px;font-size:14px;color:#d1d1d6}
+html body #dtac #tac-res button{width:100%;display:grid;gap:2px;text-align:left}#tac-res small{font-weight:400;color:#c7c7cc;font-size:13px}
+html body #dtac input{width:100%;min-width:0;min-height:46px;padding:10px 14px;border:1px solid #48484d;border-radius:12px;background:#17171a;color:#fff;font:inherit;font-size:16px}#tac-f{display:grid;grid-template-columns:1fr auto;gap:8px;margin:0!important;padding:0!important;background:none!important;border:0!important}
+.tac-cam:has(#tac-cam:not([hidden])){aspect-ratio:auto;min-height:96px}
+.tac-why{display:flex;flex-wrap:wrap;gap:8px}html body #dtac .tac-why button[aria-pressed=true]{background:#fff;color:#0b0b0d}
+#tac-list{list-style:none;margin:0;padding:0;display:grid}#tac-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #2c2c30}#tac-list span{display:grid;gap:2px;min-width:0}#tac-list b{font-size:15px;font-weight:600}#tac-list small{font-size:13px;color:#c7c7cc}#tac-list .ann{opacity:.6}#tac-list .ann b{text-decoration:line-through}
+@media(max-width:700px){#dtac{width:100vw;max-width:100vw}}
+#dtac :focus-visible{outline:2px solid #3ee0ff;outline-offset:2px}
+</style>
 <div id="appfx" class="appfx" hidden aria-hidden="true"></div>
 <div id="gmenu" class="appmenu gmenu" role="menu" hidden aria-label="Menu"><button type="button" role="menuitem" class="appit" data-gm="stats">📊 Stats</button><button type="button" role="menuitem" class="appit" data-gm="pstock">🧩 Stock de pièces</button><button type="button" role="menuitem" class="appit" data-gm="set">⚙️ Réglages</button></div>
 <div id="home" hidden role="main" aria-label="Accueil Atélio">
