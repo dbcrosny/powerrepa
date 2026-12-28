@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Anas">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Réparation de téléphone"><meta property="og:description" content="Horaires, adresse et rendez-vous en ligne">
+<title>Réparation de téléphone</title>
+<!-- Atélio · créé par Anas · site automatique d'une boutique (site.html?b=…), pour celles qui n'en ont pas. Tout vient de siteInfo (lecture seule). -->
+<style>
+:root{--bg:#f6f5f1;--tx:#151517;--mu:#66656b;--ln:#dddbd3;--bt:#151517;--btx:#fff;--ok:#157a3a}
+@media(prefers-color-scheme:dark){:root{--bg:#101012;--tx:#f3f3f5;--mu:#a0a0a9;--ln:#2b2b30;--bt:#fff;--btx:#111;--ok:#4cd07a}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:max(44px,env(safe-area-inset-top)) 22px 130px}
+h1{font-size:clamp(36px,10.5vw,60px);line-height:1.02;letter-spacing:-.035em;margin:0 0 14px;overflow-wrap:anywhere;text-wrap:balance}
+.txt{font-size:19px;color:var(--mu);margin:0 0 16px;overflow-wrap:anywhere}
+.etat{font-weight:600;margin:0}.etat.o{color:var(--ok)}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;margin:26px 0 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+a{color:inherit}nav a{min-height:52px;display:flex;align-items:center;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
+h2{font-size:21px;letter-spacing:-.015em;margin:40px 0 8px}
+ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--ln)}li:last-child{border:0}li span{color:var(--mu);text-align:right}li.auj{font-weight:650}li.auj span{color:inherit}
+p{margin:0 0 10px}.mu{color:var(--mu)}
+.foot{position:fixed;left:0;right:0;bottom:0;padding:12px 22px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 28%)}
+.btn{display:flex;align-items:center;justify-content:center;max-width:596px;min-height:56px;margin:0 auto;border-radius:14px;background:var(--bt);color:var(--btx);font-size:18px;font-weight:650;text-decoration:none}
+a:focus-visible{outline:3px solid #ffb300;outline-offset:3px}
+.sig{margin:44px 0 0;font-size:13px;color:var(--mu)}
+</style>
+</head>
+<body>
+<main id="m"><p class="mu" role="status">Un instant…</p></main>
+<div class="foot" id="f" hidden><a class="btn" id="go"></a></div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec',B=new URLSearchParams(location.search).get('b')||'',$=i=>document.getElementById(i);
+const e=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),hm=m=>Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):''),J=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const SIG='<p class="sig">Site créé avec Atélio · by Anas</p>',KEY='atelio-site-'+B;
+/* jour et heure de la boutique (Paris), même si le téléphone du visiteur est ailleurs */
+function mnt(){const o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>o[x.type]=x.value);return {j:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m:o.hour*60+ +o.minute}}
+function etat(h){const n=mnt(),a=h[n.j];if(a&&n.m>=a[0]&&n.m<a[1])return {o:1,t:'Ouvert jusqu’à '+hm(a[1])};if(a&&n.m<a[0])return {t:'Fermé, ouvre à '+hm(a[0])};for(let i=1;i<8;i++){const k=(n.j+i)%7;if(h[k])return {t:'Fermé, ouvre '+(i===1?'demain':J[k].toLowerCase())+' à '+hm(h[k][0])}}return {t:'Fermé'}}
+function vue(x){const s=etat(x.h),n=mnt().j,tel=String(x.tel||'').replace(/[^\d+]/g,'');document.title=x.nom+' · Réparation de téléphone';
+ $('m').innerHTML='<h1>'+e(x.nom)+'</h1><p class="txt">'+e(x.txt||'Réparation de téléphones, tablettes et consoles.')+'</p><p class="etat'+(s.o?' o':'')+'">'+s.t+'</p>'
+ +'<nav>'+(tel?'<a href="tel:'+tel+'">Appeler</a>':'')+(x.adresse?'<a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.nom+' '+x.adresse)+'" target="_blank" rel="noopener">Itinéraire</a>':'')+(/^https:\/\//.test(x.avis||'')?'<a href="'+e(x.avis)+'" target="_blank" rel="noopener">Avis Google</a>':'')+'</nav>'
+ +(x.on?'<h2>Avant de venir</h2><p>Indiquez votre appareil et la panne, puis choisissez un créneau. La boutique vous répond par mail.</p>':'')+(x.diag!=null?'<p class="mu">'+(x.diag>0?'Diagnostic '+String(x.diag).replace('.',',')+' €, déduit si vous faites la réparation.':'Diagnostic offert.')+'</p>':'')
+ +'<h2>Horaires</h2><ul>'+[1,2,3,4,5,6,0].map(i=>'<li'+(i===n?' class="auj" aria-current="date"':'')+'>'+J[i]+'<span>'+(x.h[i]?hm(x.h[i][0])+' à '+hm(x.h[i][1]):'Fermé')+'</span></li>').join('')+'</ul>'
+ +(x.adresse||x.tel?'<h2>Nous trouver</h2><p>'+e(x.adresse)+(x.tel?(x.adresse?'<br>':'')+e(x.tel):'')+'</p>':'')+SIG;
+ const g=$('go');if(x.on){g.href='rdv.html?b='+encodeURIComponent(B);g.textContent='Prendre rendez-vous'}else if(tel){g.href='tel:'+tel;g.textContent='Appeler la boutique'}$('f').hidden=!(x.on||tel)}
+(async()=>{let vu=null;try{vu=JSON.parse(localStorage.getItem(KEY));if(vu)vue(vu)}catch(z){}
+ try{const r=await(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'siteInfo',args:[B],v:49})})).json();if(r.err){try{localStorage.removeItem(KEY)}catch(z){}$('f').hidden=true;$('m').innerHTML='<h1>Page indisponible</h1><p class="txt">'+e(r.err)+'</p>'+SIG;return}vue(r.ok);try{localStorage.setItem(KEY,JSON.stringify(r.ok))}catch(z){}}
+ catch(z){if(!vu)$('m').innerHTML='<h1>Pas de connexion</h1><p class="txt">Vérifiez Internet puis rechargez la page.</p>'+SIG}})();
+</script>
+</body>
+</html>
