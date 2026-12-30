@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261229005529"</script>
+<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261230154913"</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2264%22%20fill%3D%22%230b0b0d%22%2F%3E%3Cg%20transform%3D%22translate(28%2028)%20scale(.78)%22%20fill%3D%22%23ffd60a%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M118%2044%20A84%2084%200%201%200%20174%20190%20L174%20212%20L222%20212%20L222%2044%20L174%2044%20L174%2066%20A84%2084%200%200%200%20118%2044%20Z%20M118%2086%20A42%2042%200%201%201%20118%20170%20A42%2042%200%201%201%20118%2086%20Z%22%2F%3E%3Crect%20x%3D%2291%22%20y%3D%22119%22%20width%3D%2254%22%20height%3D%2218%22%20rx%3D%229%22%20transform%3D%22rotate(-45%20118%20128)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <script>try{(function(){var s=localStorage.getItem('pr-theme2')||'light',B={"neon":"dark","minuit":"dark","graphite":"dark","noel":"dark","papier":"light","ocean":"dark","rubis":"dark","soleil":"dark","sakura":"light","menthe":"light","anas":"dark"},h=document.documentElement;h.dataset.theme=B[s]||s;if(B[s])h.dataset.skin=s})()}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
@@ -320,6 +320,7 @@ a.callr{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:8px;
   <div class="ptop"><span id="p-total"></span><span class="chip" id="p-who">Tableau pièces</span></div>
   <div class="ptabs" id="ptabs"></div>
   <div class="pills"><button class="c" id="p-can" aria-pressed="false">Annulées</button><button class="f" id="p-fact" aria-pressed="false">Rendues au client</button></div>
+  <button type="button" class="cmpb" data-cmp="0">Comparer les prix des fournisseurs</button>
   <div id="lcdcv"></div>
   <div id="pstk"></div>
   <div id="plist"></div>
@@ -567,6 +568,20 @@ label input,label select,label textarea{min-height:44px;border:1px solid var(--p
 .qrbig{padding:26px 24px 22px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}.qrbig h3{font-size:22px;margin:0 0 4px;color:#1d1d1f}.qrbig p{margin:0 0 14px;color:#6e6e73;font-size:15px}.qrbig svg{width:min(330px,78vw);height:auto;display:block;margin:0 auto 12px}.qrbig .qn{font-weight:700;font-size:16px;color:#1d1d1f;margin:0 0 16px}.qrbig button{width:100%;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;background:#1d1d1f;color:#fff;cursor:pointer}
 .lcap{text-align:center;color:var(--pm);font-size:12.5px;font-weight:600;margin:12px 0 6px}.lcap a{color:var(--py)}
 .lab.labc{grid-template-columns:auto minmax(0,1fr);align-items:center}.lab.labc svg{grid-row:auto;grid-column:1;width:110px;height:110px}.lab.labc .s{color:#333;margin:2px 0}
+</style>
+<dialog id="dcmp" aria-label="Comparer les prix des fournisseurs"><div class="cmpw" id="cmp-in"></div></dialog>
+<style id="comparateur-v187">
+.cmpb{width:100%;min-height:46px;margin:0 0 8px;border:1px solid var(--ln)!important;border-radius:13px!important;background:none!important;color:var(--pt)!important;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.cmpw{display:grid;gap:14px;padding:22px}.cmph{display:flex;align-items:center;justify-content:space-between;gap:12px}.cmph h2{margin:0;font-size:24px;letter-spacing:-.03em}
+.cmpw button,.cmpw a{min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ln);border-radius:12px;background:none;color:var(--pt);font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}
+.cmpw .yel{background:var(--py);color:#17130a;border-color:transparent}
+.cmpt,.cmpv,.cmpn,.cmpm{margin:0;line-height:1.45}.cmpv{font-size:17px}.cmpn{font-size:14px;color:var(--pm)}.cmpm{font-size:15px;font-weight:600}
+.cmpf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.cmpw label{display:grid;gap:6px;font-size:14px;color:var(--pm)}
+.cmpw input,.cmpw select{width:100%;min-height:46px;box-sizing:border-box;padding:0 12px;border:1px solid var(--ln);border-radius:12px;background:var(--soft);color:var(--pt);font:inherit;font-size:16px}
+.cmpl{list-style:none;margin:0;padding:0}.cmpl li{padding:14px 0;border-top:1px solid var(--ln);display:grid;gap:10px}
+.cmpr{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.cmpr b{font-size:17px}.cmpr span small{display:block;margin-top:2px;font-size:14px;color:var(--pm);line-height:1.35}
+.cmpr strong{flex:none;font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}.cmpr strong small{font-size:13px;font-weight:500;color:var(--pm)}.cmpl .top strong{color:var(--ok,#30d158)}html[data-theme=light] .cmpl .top strong{color:#137a35}
+.cmpa{display:flex;flex-wrap:wrap;gap:8px}.cmpe{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
 </style>
 <dialog id="dqr" aria-label="QR code de suivi"><div class="qrbig" id="qr-in"></div></dialog>
 <dialog id="dlab" aria-labelledby="l-title"><div class="dh" style="--c:var(--py)"><div><h3 id="l-title">Étiquette DYMO</h3><p>89 × 36 mm · LabelWriter · aperçu</p></div><button id="l-close">Fermer</button></div><div class="db" id="lcontent"></div></dialog>
@@ -1047,6 +1062,87 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-lcda
     r.lcdc={at:Date.now(),vid:sel.value,nom:it?it.nom+(it.att?' · '+it.att:''):sel.value,url:x.checkout};
     stamp(r,`Ajouté au panier LCD Phone : ${r.lcdc.nom}${it?' ('+it.prix.toFixed(2)+' € HT)':''}`);save();render();setSync('✓ Pièce ajoutée au panier LCD Phone. Validez la commande sur lcd-phone.com.')}
   catch(x){b.disabled=false;b.textContent='🛒 Ajouter au panier LCD Phone';setSync('⚠ '+String(x.message||x).replace(/^Error: /,''),true)}});
+/* v187 (Anas, 30/12/2026) : comparateur de prix des fournisseurs (page Pièces = onglet Commandes de Repa Stock).
+   LCD Phone : prix lu en direct (seul fournisseur avec une connexion). Les autres : dernier prix noté par l’équipe ou vraiment payé, avec sa date.
+   Jamais de prix estimé. Prix noté depuis une fiche = r.cmp (toute la boutique le voit) ; sans fiche = gardé sur cet appareil. */
+let CMP=null;
+const cmpQ=(f,q)=>f==='Écran'?(q||'eco'):'';
+const cmpN=s=>lnormS(String(s||'').replace(/^Apple\s+/i,'').replace(/\+/g,' plus ')).replace(/samsung|galaxy/g,' ').replace(/[^a-z0-9]+/g,' ').trim();
+const cmpFour=n=>/^autre( fournisseur)?$/i.test(String(n||'').trim())?'':String(n||'').trim();
+/* le nom de la pièce parle-t-il bien de ce modèle ? (« iPhone 13 » n’est pas « iPhone 13 Pro ») */
+function cmpMod(nom,m){const a=' '+cmpN(nom)+' ',b=cmpN(m);if(!b)return false;for(let i=a.indexOf(' '+b+' ');i>=0;i=a.indexOf(' '+b+' ',i+1))if(!/^(pro|max|plus|mini|ultra|lite|fe|air|e|5g|4g)\b/.test(a.slice(i+b.length+2)))return true;return false}
+function cmpType(nom){const t=lnormS(nom);if(/adhesif|outil|protection|verre trempe/.test(t))return '';if(/vitre arriere|face arriere/.test(t))return 'Vitre arrière';if(/batterie/.test(t))return 'Batterie';if(/connecteur|nappe de charge/.test(t))return 'Connecteur de charge';if(/camera (avant|frontale)|face id/.test(t))return 'Caméra avant';if(/camera/.test(t))return 'Caméra';if(/haut.?parleur/.test(t))return 'Haut-parleur';if(/chassis/.test(t))return 'Châssis complet';if(/ecran/.test(t))return 'Écran';return ''}
+const cmpQual=nom=>{const t=lnormS(nom);return /original|origine|service.?pack/.test(t)?'orig':/oled/.test(t)?'perf':/ltps|in.?cell|\bcof\b|\blcd\b|\bjk\b|\brj\b|\beco\b/.test(t)?'eco':''};
+const cmpKey=(m,f,q)=>cmpN(m)+'|'+f+'|'+cmpQ(f,q);
+function cmpLoc(v){const k='pr-cmp-'+(DEMO?'demo':SHOPID||'');let o={};try{o=JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){}if(v)try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}return o}
+/* tous les prix connus hors lecture en direct : {n, p, at, src} */
+function cmpVus(m,f,q){const Q=cmpQ(f,q),K=cmpKey(m,f,q),L=[],add=(n,p,at,src,nom)=>{n=cmpFour(n);p=+p;if(n&&p>0)L.push({n,p,at:+at||0,src,nom:nom||''})};
+  const notes=o=>{for(const n in o||{})add(n,o[n].p,o[n].at,'note')};
+  (S.items||[]).forEach(r=>{if(r.cmp)Object.keys(r.cmp).forEach(k=>{if(k===K)notes(r.cmp[k])});
+    const k=r.lcdPick;if(k&&k.perso&&k.prix>0&&r.ps!=='cancelled'&&r.model&&cmpN(r.model)===cmpN(m)&&r.fault===f&&(f!=='Écran'||(r.q||'')===Q)&&!(k.cmp&&r.ps==='todo'))add(k.four,k.prix,k.at||(r.fin&&r.fin.at),'paye',k.nom)});
+  notes(cmpLoc()[K]);
+  const piece=(x,t,four,at)=>{if((t||cmpType(x.nom))!==f||(f==='Écran'&&(x.q||cmpQual(x.nom))!==Q))return;add(four,x.prix,at,'paye',x.nom)};
+  (SP.items||[]).forEach(x=>{if(cmpMod(x.nom,m))piece(x,'',x.four,((x.h||[]).filter(e=>/€ HT/.test(e.t||'')).pop()||{}).at||x.at)});
+  (STK.items||[]).forEach(p=>{const pm=p.lcdm||String(p.model||'').replace(/\s*\(?\d+\s*(GB|Go|TB|To)\)?.*$/i,'');if(cmpN(pm)===cmpN(m))(p.parts||[]).forEach(x=>piece(x,x.f,fourPart(x),x.at))});
+  return L.sort((a,b)=>b.at-a.at)}
+function cmpLcd(m,f,q){const x=LCD[lcdK(m,f)];if(!x||!x.items||!x.items.length)return null;
+  let L=lcdChoices(m,f,q);if(f==='Écran')L=L.filter(i=>(QTIERS[q||'eco']||[]).some(re=>re.test(lnorm(i)))&&((q||'eco')!=='eco'||!/oled/.test(lnorm(i))));return L[0]||null}
+/* une ligne par fournisseur, de la moins chère à la plus chère ; rupture puis « pas de prix » à la fin */
+function cmpRows(m,f,q){const V=cmpVus(m,f,q),live=!!(DEMO||SHOPX.lcd||isDbc()),names=fourNames().map(cmpFour).filter(Boolean);
+  if(fourOk())V.forEach(v=>{if(!names.some(n=>n.toLowerCase()===v.n.toLowerCase()))names.push(v.n)});
+  return names.map(n=>{const v=V.find(x=>x.n.toLowerCase()===n.toLowerCase());
+    if(n==='LCD Phone'&&live){const x=LCD[lcdK(m,f)];if(x&&x.loading)return {n,wait:1};const i=cmpLcd(m,f,q);if(i)return {n,p:i.prix,src:'direct',nom:i.nom+(i.att?' · '+i.att:''),i,rupt:i.stock!=='in_stock'};
+      return Object.assign({n,info:x&&x.err?x.err:'aucune pièce trouvée'},v?{p:v.p,at:v.at,src:v.src,nom:v.nom}:{})}
+    return v?{n,p:v.p,at:v.at,src:v.src,nom:v.nom}:{n}})
+    .sort((a,b)=>(a.p==null)-(b.p==null)||!!a.rupt-!!b.rupt||(a.p||0)-(b.p||0))}
+const cmpJours=at=>Math.floor((Date.now()-at)/864e5);
+function cmpSrc(x){if(x.src==='direct')return x.rupt?'En rupture':'En stock · prix du compte, lu en direct';if(x.p==null)return x.info||'Prix pas encore noté';
+  const d=x.at?new Date(x.at).toLocaleDateString('fr-FR'):'';return (x.src==='note'?'Noté':'Déjà payé')+(d?' le '+d:', date inconnue')+(!x.at||cmpJours(x.at)>30?' · à vérifier':'')}
+function cmpUrl(n,m){if(n==='LCD Phone')return window.PR_lcdUrl?PR_lcdUrl(m):'https://lcd-phone.com/fr/';if(n==='Utopya')return 'https://www.utopya.fr/';
+  const f=((SHOPX&&SHOPX.fours)||[]).find(x=>x.nom===n);if(!f||!f.site)return '';const u=/^https?:\/\//i.test(f.site)?f.site:'https://'+f.site;return /^https?:\/\/[^\s"'<>]+$/i.test(u)?u:''}
+function cmpBtn(r){return isMicro(r.fault)||r.fault==='Sans pièce'||r.fault==='Autre'||!r.fault||!r.model?'':`<button type="button" class="cmpb" data-cmp="${r.id}">Comparer les prix</button>`}
+function cmpOpen(r){CMP={id:r?r.id:null,m:r?r.model:'',f:r?r.fault:'Écran',q:r&&r.q||'eco',ed:null,msg:''};
+  if(DEMO){stDemoFill();if(!STK.items.length)STK.items=Object.values(STK.demo);if(!SP.items.length)SP.items=spDemo()}
+  else if(!SP.loaded&&!SP.loading)spApi('partsList').then(x=>{SP.items=x.items||[];SP.loaded=true;cmpDraw()}).catch(()=>{});
+  stockCmds();cmpDraw();const d=$('dcmp');if(!d.open)d.showModal()}
+function cmpLire(){const c=CMP;if(!c||!c.m)return;const k=lcdK(c.m,c.f);if(LCD[k]||!(DEMO||SHOPX.lcd||isDbc()))return;if(DEMO){LCD[k]=demoLcd(c.m,c.f);return}
+  LCD[k]={loading:1,items:[]};call('lcdPrices',TOKEN,c.m,c.f).then(x=>{LCD[k]=x}).catch(e=>{LCD[k]={err:String(e.message||e).replace(/^Error: /,''),items:[]}}).finally(()=>{cmpDraw();render()})}
+function cmpDraw(){const c=CMP,box=$('cmp-in');if(!c||!box)return;const foc=document.activeElement&&document.activeElement.id==='cmp-p'?$('cmp-p').value:null;cmpLire();
+  const r=c.id!=null?get(c.id):null,R=c.m?cmpRows(c.m,c.f,c.q):[],P=R.filter(x=>x.p!=null&&!x.rupt),b=P[0],s=P[1],dans=!!(r&&r.lcdc);
+  const F=PARTS.filter(([,v])=>!isMicro(v)&&v!=='Sans pièce'&&v!=='Autre');
+  let h=`<div class="cmph"><h2>Comparer les prix</h2><button type="button" data-cmpx aria-label="Fermer">Fermer</button></div>`;
+  h+=r?`<p class="cmpt"><b>${esc(c.f)}${c.f==='Écran'?' '+esc((QUAL.find(x=>x[0]===c.q)||['',''])[1]):''}</b> ${esc(short(c.m))} · fiche #${r.id}</p>`
+    :`<div class="cmpf"><label>Appareil<input id="cmp-m" list="cmp-ml" autocomplete="off" placeholder="iPhone 13, A55…" value="${esc(c.m)}"><datalist id="cmp-ml"></datalist></label><label>Pièce<select id="cmp-f">${F.map(([l,v])=>`<option value="${esc(v)}"${v===c.f?' selected':''}>${esc(l)}</option>`).join('')}</select></label>${c.f==='Écran'?`<label>Qualité<select id="cmp-q">${QUAL.map(([v,l])=>`<option value="${v}"${v===c.q?' selected':''}>${esc(l)}</option>`).join('')}</select></label>`:''}</div>`;
+  if(!c.m)h+='<p class="cmpv">Tapez un appareil pour voir les prix.</p>';
+  else{
+    if(b&&s){const e=Math.round((s.p-b.p)*100)/100;h+=`<p class="cmpv">${e>0?`<b>${esc(b.n)}</b> est le moins cher : ${eur(e)} de moins que ${esc(s.n)}.`:`<b>${esc(b.n)}</b> et <b>${esc(s.n)}</b> sont au même prix.`}</p>`}
+    else h+=`<p class="cmpv">${b?'Un seul prix connu. Notez les autres pour comparer.':R.some(x=>x.wait)?'Lecture des prix…':'Aucun prix connu pour le moment.'}</p>`;
+    h+='<ul class="cmpl">'+R.map((x,i)=>{const u=cmpUrl(x.n,c.m),man=x.src!=='direct'&&!x.wait;
+      return `<li${x===b&&s&&s.p>b.p?' class="top"':''}><div class="cmpr"><span><b>${esc(x.n)}</b><small>${x.wait?'Lecture du prix…':esc(cmpSrc(x))}</small>${x.nom?`<small>${esc(x.nom)}</small>`:''}</span><strong>${x.p!=null?eur(x.p)+'<small> HT</small>':'—'}</strong></div>`
+      +(c.ed===x.n?`<div class="cmpe"><label>Prix HT vu chez ${esc(x.n)}<input id="cmp-p" inputmode="decimal" autocomplete="off" placeholder="ex. 42,50" value="${esc(foc!=null?foc:'')}"></label><button type="button" class="yel" data-cmpsave="${esc(x.n)}">Enregistrer</button></div>`
+       :`<div class="cmpa">${r&&r.ps==='todo'&&x.p!=null&&!x.rupt&&!dans?`<button type="button" data-cmpgo="${esc(x.n)}">Choisir</button>`:''}${u?`<a href="${esc(u)}" target="_blank" rel="noopener"${x.n==='Utopya'?` data-utocopy="${esc(c.f+' '+short(c.m))}"`:''}>Ouvrir le site</a>`:''}${man?`<button type="button" data-cmped="${esc(x.n)}">${x.p!=null?'Changer le prix':'Noter le prix'}</button>`:''}</div>`)+'</li>'}).join('')+'</ul>';
+    if(dans)h+='<p class="cmpn">Cette pièce est déjà dans le panier LCD Phone. Pour l’acheter ailleurs, retirez-la d’abord du panier sur leur site.</p>';
+    h+='<p class="cmpn">Prix hors taxes, sans la livraison. Seul LCD Phone envoie ses prix à Atélio ; pour les autres, c’est le dernier prix noté ou payé.</p>'}
+  if(c.msg)h+=`<p class="cmpm" role="status">${esc(c.msg)}</p>`;
+  box.innerHTML=h;if(c.ed&&$('cmp-p')){$('cmp-p').focus()}}
+function cmpSave(n){const c=CMP,v=parseFloat(String($('cmp-p').value).replace(/[\s€]/g,'').replace(',','.'));if(!(v>0&&v<5000)){c.msg='Écrivez un prix, par exemple 42,50.';return cmpDraw()}
+  const p=Math.round(v*100)/100,K=cmpKey(c.m,c.f,c.q),r=c.id!=null?get(c.id):null,o={p,at:Date.now(),by:ME_NAME||''};
+  if(r){r.cmp=r.cmp||{};r.cmp[K]=r.cmp[K]||{};r.cmp[K][n]=o;stamp(r,`Prix noté chez ${n} : ${eur(p)} HT (${c.f})`);save();render()}
+  else{const L=cmpLoc();L[K]=L[K]||{};L[K][n]=o;cmpLoc(L)}
+  c.ed=null;c.msg='Prix enregistré'+(DEMO?' (démo)':r?'':' sur cet appareil')+'.';if(document.activeElement)document.activeElement.blur();cmpDraw()}
+function cmpGo(n){const c=CMP,r=c.id!=null?get(c.id):null;if(!r||r.lcdc||r.ps!=='todo')return;const x=cmpRows(c.m,c.f,c.q).find(y=>y.n===n);if(!x||x.p==null)return;
+  if(x.src==='direct')r.lcdPick={vid:x.i.vid,nom:x.nom,prix:x.p,ref:x.i.sku||'',mpn:x.i.mpn||''};
+  else r.lcdPick={vid:'',perso:1,here:1,cmp:1,at:Date.now(),nom:x.nom||(c.f+' '+short(c.m)),prix:x.p,four:n,ref:'',mpn:''};
+  r.four=n;stamp(r,`Fournisseur choisi : ${n} (${eur(x.p)} HT)`);save();$('dcmp').close();render();setSync('✓ '+n+' choisi'+(x.src==='direct'?' : il reste à ajouter la pièce au panier':' : la pièce est à commander sur leur site'))}
+document.addEventListener('click',e=>{const t=e.target,q=s=>t.closest(s);let b;
+  if(b=q('[data-cmp]')){e.preventDefault();return cmpOpen(b.dataset.cmp==='0'?null:get(b.dataset.cmp))}
+  if(!CMP||!$('dcmp').open)return;if(q('[data-cmpx]')||t===$('dcmp'))return $('dcmp').close();
+  if(b=q('[data-cmped]')){CMP.ed=b.dataset.cmped;CMP.msg='';return cmpDraw()}
+  if(b=q('[data-cmpsave]'))return cmpSave(b.dataset.cmpsave);if(b=q('[data-cmpgo]'))return cmpGo(b.dataset.cmpgo)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='cmp-p'){e.preventDefault();cmpSave(CMP.ed)}});
+document.addEventListener('input',e=>{if(e.target.id==='cmp-m'&&window.PR_findModel)$('cmp-ml').innerHTML=PR_findModel(e.target.value).slice(0,12).map(m=>'<option value="'+esc(m.n)+'">').join('')});
+document.addEventListener('change',e=>{const i=e.target.id;if(!CMP||!/^cmp-[mfq]$/.test(i))return;const v=e.target.value.trim();CMP.ed=null;CMP.msg='';
+  if(i==='cmp-m'){const f=v&&window.PR_findModel?PR_findModel(v)[0]:null;CMP.m=f?f.n:v}else CMP[i==='cmp-f'?'f':'q']=v;cmpDraw()});
 const supTxt=x=>x.st==='rupture'?'pas dispo':x.d===0?"en stock · coursier, reçu aujourd'hui":`livré en ${x.d} j`;
 const short=m=>m.replace('Samsung Galaxy ','');
 
@@ -1231,9 +1327,9 @@ function renderParts(){
   $('plist').innerHTML=rows.length?rows.map(r=>{const rest=r.price-r.dep,b=best(r),sup=suppliers(r.model,r.fault,r.id);
     const pay=r.dep>0?`<span class="pay ok">Payé ${r.dep.toFixed(2)}€<br>Reste ${rest.toFixed(2)}€</span>`:'<span class="pay no">Non payé</span>';
     let acts='';
-    if(r.ps==='todo'&&r.lcdPick&&r.lcdPick.perso)acts=`<p class="lcdok">✍️ À commander chez <b>${esc(r.lcdPick.four)}</b> : ${esc(r.lcdPick.nom)}${r.lcdPick.prix!=null?' · '+eur(r.lcdPick.prix)+' HT':''}</p><label class="persoj">Reçue dans combien de jours ? <input id="pj-${r.id}" type="number" min="0" max="60" value="3" inputmode="numeric"></label>
+    if(r.ps==='todo'&&r.lcdPick&&r.lcdPick.perso)acts=`${cmpBtn(r)}<p class="lcdok">✍️ À commander chez <b>${esc(r.lcdPick.four)}</b> : ${esc(r.lcdPick.nom)}${r.lcdPick.prix!=null?' · '+eur(r.lcdPick.prix)+' HT':''}</p><label class="persoj">Reçue dans combien de jours ? <input id="pj-${r.id}" type="number" min="0" max="60" value="3" inputmode="numeric"></label>
       <div class="acts" style="grid-template-columns:minmax(0,1fr) auto auto"><button class="yel" data-ord="${r.id}">Marquer comme commandé</button><button data-rec="${r.id}">Pièce reçue</button><button class="can" data-can="${r.id}">Annulé</button></div>`;
-    else if(r.ps==='todo')acts=`${cartHtml(r)}${isDbc()||SHOPX.lcd?`<a class="lcdgo" href="${esc(window.PR_lcdUrl?PR_lcdUrl(r.model):'https://lcd-phone.com/fr/')}" target="_blank" rel="noopener">🛒 Voir chez LCD Phone · ${esc(short(r.model))}</a>`:''}<a class="lcdgo" ${utoOk()?'':'hidden style="display:none" '}href="https://www.utopya.fr/" target="_blank" rel="noopener" data-utocopy="${esc((r.fault||'')+' '+short(r.model))}">Ouvrir Utopya · nom de la pièce copié</a><select class="supsel" id="sup-${r.id}" aria-label="Fournisseur">${sup.map(x=>`<option value="${esc(x.n)}" ${x.st==='rupture'?'disabled':''} ${b&&b.n===x.n?'selected':''}>${esc(x.n)} · ${supPx(x)} · ${supTxt(x)}</option>`).join('')}</select>
+    else if(r.ps==='todo')acts=`${cmpBtn(r)}${cartHtml(r)}${isDbc()||SHOPX.lcd?`<a class="lcdgo" href="${esc(window.PR_lcdUrl?PR_lcdUrl(r.model):'https://lcd-phone.com/fr/')}" target="_blank" rel="noopener">🛒 Voir chez LCD Phone · ${esc(short(r.model))}</a>`:''}<a class="lcdgo" ${utoOk()?'':'hidden style="display:none" '}href="https://www.utopya.fr/" target="_blank" rel="noopener" data-utocopy="${esc((r.fault||'')+' '+short(r.model))}">Ouvrir Utopya · nom de la pièce copié</a><select class="supsel" id="sup-${r.id}" aria-label="Fournisseur">${sup.map(x=>`<option value="${esc(x.n)}" ${x.st==='rupture'?'disabled':''} ${b&&b.n===x.n?'selected':''}>${esc(x.n)} · ${supPx(x)} · ${supTxt(x)}</option>`).join('')}</select>
       <div class="acts" style="grid-template-columns:minmax(0,1fr) auto auto"><button class="yel" data-ord="${r.id}">Marquer comme commandé</button><button data-rec="${r.id}">Pièce reçue</button><button class="can" data-can="${r.id}">Annulé</button></div>`;
     if(r.ps==='ordered')acts=`<div class="acts"><button class="yel" data-rec="${r.id}">Marquer comme reçu</button><button class="can" data-can="${r.id}">Annulé</button></div>`;
     if(r.ps==='received'&&r.step<6)acts=`<div class="acts"><button class="yel" data-open="${r.id}">Ouvrir la réparation (${esc(STEPS[r.step])})</button><span></span></div>`;
