@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="author" content="Anas">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261230154913"</script>
+<title>Atélio</title><script>window.PR_API="https://script.google.com/macros/s/AKfycbyfybpDDh9f8axomOocYX2B2U4dFd0AUTQPztNr2qA6NyA3IVnNInBuS2uNRnF7k2Y74Q/exec";window.PR_BUILD="20261230173503"</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20width%3D%22256%22%20height%3D%22256%22%20rx%3D%2264%22%20fill%3D%22%230b0b0d%22%2F%3E%3Cg%20transform%3D%22translate(28%2028)%20scale(.78)%22%20fill%3D%22%23ffd60a%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M118%2044%20A84%2084%200%201%200%20174%20190%20L174%20212%20L222%20212%20L222%2044%20L174%2044%20L174%2066%20A84%2084%200%200%200%20118%2044%20Z%20M118%2086%20A42%2042%200%201%201%20118%20170%20A42%2042%200%201%201%20118%2086%20Z%22%2F%3E%3Crect%20x%3D%2291%22%20y%3D%22119%22%20width%3D%2254%22%20height%3D%2218%22%20rx%3D%229%22%20transform%3D%22rotate(-45%20118%20128)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <script>try{(function(){var s=localStorage.getItem('pr-theme2')||'light',B={"neon":"dark","minuit":"dark","graphite":"dark","noel":"dark","papier":"light","ocean":"dark","rubis":"dark","soleil":"dark","sakura":"light","menthe":"light","anas":"dark"},h=document.documentElement;h.dataset.theme=B[s]||s;if(B[s])h.dataset.skin=s})()}catch(e){}</script>
 <meta name="claude:search" content="Prototype d'un logiciel de suivi des réparations de téléphones, sombre et sobre. Un tableau en colonnes (à diagnostiquer, attente pièce, à réparer, prêt) montre chaque téléphone avec ses jours restants et la prochaine action, la carte à faire en premier étant mise en avant. Les réparateurs d'un même poste partagent le même tableau, le gérant voit la charge de l'équipe, et la personne chargée des commandes a un tableau des pièces à commander, commandées et reçues. Les SAV de téléphones vendus par la boutique passent en priorité. Chaque étape envoie un mail de suivi au client, et une étiquette DYMO avec QR code s'imprime au dépôt. Ressemble à un tableau Kanban ou Trello d'atelier.">
@@ -1933,6 +1933,25 @@ document.addEventListener('click',async e=>{const go=e.target.closest('#pm-go'),
   b.disabled=true;try{const p=go&&$('pm-p').value;promoDraw(go?await call('promoAdd',TOKEN,$('pm-c').value,p==='x'?$('pm-x').value:p,$('pm-m').value,$('pm-n').value):await call('promoDel',TOKEN,d.dataset.pmdel));setSync(go?'✓ Code promo créé':'✓ Code promo supprimé')}catch(x){b.disabled=false;if(go){$('pm-e').textContent=String(x&&x.message||x).replace(/^Error: /,'');$('pm-e').hidden=false}else terr(x)}});
 /* v113 : Fournisseurs = liste « Fournisseurs de pièces » (LCD Phone, Utopya, carnet) ; toucher une ligne ouvre sa petite page ; la clé API s’ajoute avec « ＋ » (demande d’Anas) */
 const HF={sub:null};
+/* v188 (Anas) : fournisseurs avec une API, un emplacement chacun. Rangés dans le carnet (saveFours) ; plusieurs codes = un seul texte JSON encodé. Pas encore branchés. */
+const APIF=[
+ {n:'Mobilax',site:'https://www.mobilax.fr',go:'https://www.mobilax.fr',ch:[['key','Clé API']],aide:'Demandez l’accès API à votre commercial Mobilax.'},
+ {n:'MobileSentrix',site:'https://www.mobilesentrix.eu',go:'https://www.mobilesentrix.eu/api-consumer',ch:[['ck','Consumer key'],['cs','Consumer secret'],['at','Access token'],['as','Access token secret'],['ms','ms-token (facultatif)',1]],aide:'L’accès se demande à votre commercial MobileSentrix : il donne ces codes.'},
+ {n:'Mobileparts.shop',site:'https://www.mobileparts.shop',go:'https://www.mobileparts.shop',api:'https://services.2service.nl',ch:[['u','Identifiant API',0,1],['p','Mot de passe API']],aide:'Ces accès API se demandent à votre commercial 2Service. Ce n’est pas le mot de passe du site.'},
+ {n:'Foneday',site:'https://foneday.shop',go:'https://foneday.shop/fr/login',ch:[['key','Clé API (token)']],aide:'Cherchez l’API dans votre compte Foneday, sinon demandez-la à leur support.'}];
+const apifOf=n=>APIF.find(a=>a.n.toLowerCase()===String(n||'').toLowerCase());
+const apifMine=a=>((typeof SHOPX!=='undefined'&&SHOPX&&SHOPX.fours)||[]).find(f=>apifOf(f.nom)===a);
+function apifDraw(a){let n=$('apif-box');if(!n){n=document.createElement('section');n.className='box hf-page';n.id='apif-box';$('hm-admb').appendChild(n)}const f=apifMine(a),on=!!(f&&f.k);n.dataset.nom=a.n;
+ n.innerHTML=`<h2>${esc(a.n)}</h2><p class="stnote">${on?'✓ Accès enregistré. Le remplir à nouveau remplace l’ancien.':esc(a.aide)}</p><p class="stnote">Atélio garde ces codes sur son serveur et ne les affiche plus jamais. Les prix et le stock arriveront quand Atélio sera branché sur ${esc(a.n)}.</p>
+ <a class="lnk" href="${esc(a.go)}" target="_blank" rel="noopener">Ouvrir ${esc(a.n)} ›</a>`+a.ch.map(c=>`<label>${esc(c[1])}<input data-apif="${c[0]}" type="${c[3]?'text':'password'}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200"></label>`).join('')+
+ `<div class="ka"><button type="button" class="yel" id="apif-save">Enregistrer</button>${on?'<button type="button" class="lnk" id="apif-del">Effacer l’accès</button>':''}</div>`}
+async function apifSave(del){const n=$('apif-box'),a=apifOf(n.dataset.nom);if(!a||!FOURSH||FOURSH.busy)return;if(FOURSH.id!==SHOPID&&!DEMO)return setSync('⚠ Choisissez d’abord votre boutique dans Réglages.',true);const f=FOURSH.list.find(x=>apifOf(x.nom)===a);
+ if(del){if(!f)return;FOURSH.busy=1;try{await fSave(FOURSH.list.map(x=>x===f?Object.assign({},x,{delKey:true}):x),'✓ Accès '+a.n+' effacé')}finally{FOURSH.busy=0}apifDraw(a);return}
+ const v={};for(const c of a.ch){const i=n.querySelector('[data-apif="'+c[0]+'"]'),x=i.value.trim();if(!x&&!c[2]){setSync('⚠ Remplissez « '+c[1]+' ».',true);i.focus();return}if(x)v[c[0]]=x}
+ const key=a.ch.length===1?v[a.ch[0][0]]:encodeURIComponent(JSON.stringify(v));if(key.length>500)return setSync('⚠ Codes trop longs : vérifiez ce que vous avez collé.',true);if(!/^[\x21-\x7e]{6,500}$/.test(key))return setSync('⚠ Clé invalide : sans espace, 6 caractères au moins.',true);
+ const L=f?FOURSH.list.map(x=>x===f?Object.assign({},x,{key},a.api?{api:a.api}:{}):x):[...FOURSH.list,Object.assign({nom:a.n,site:a.site,key},a.api?{api:a.api}:{})];
+ const had=FOURSH.list;FOURSH.busy=1;try{await fSave(L,'✓ Accès '+a.n+' enregistré')}finally{FOURSH.busy=0}if(FOURSH.list!==had)apifDraw(a)}
+document.addEventListener('click',e=>{const t=e.target;if(t.closest('#apif-save'))return apifSave();const d=t.closest('#apif-del');if(d){if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Effacer ?';return}apifSave(true)}});
 function hfBuild(){const box=$('hm-admb');HF.sub=null;const X=(typeof SHOPX!=='undefined'&&SHOPX)||{};
   const st=(on,txt)=>`<span class="hf-st ${on?'on':''}">${txt}</span>`;
   const row=(k,ic,cls,nom,s)=>`<button type="button" class="hf-row" data-hf="${k}"><span class="hf-ic ${cls}">${ic}</span><span class="hf-tx"><b>${nom}</b>${s}</span><span class="hf-go" aria-hidden="true">›</span></button>`;
@@ -1940,15 +1959,16 @@ function hfBuild(){const box=$('hm-admb');HF.sub=null;const X=(typeof SHOPX!=='u
   let h=`<div id="hf-list"><h3 class="hf-h">Fournisseurs de pièces</h3><div class="hf-rows">`+
    (!fourOk()?'':row('lcd-box','L','lcd','LCD Phone',DEMO?st(0,'Démo'):st(X.lcd,X.lcd?'✓ Connecté':'Clé API à ajouter'))+
    (utoOk()?row('uto-box','U','uto','Utopya',st(0,'Commande sur leur site')):''))+
-   fl.map(f=>row('fours-box',esc(String(f.nom||'?').charAt(0).toUpperCase()),'own',esc(f.nom||''),st(f.k,f.k?'✓ Clé API enregistrée':'Mon fournisseur'))).join('')+
+   (utoOk()?APIF.map(a=>{const f=apifMine(a),on=!!(f&&f.k);return row('apif:'+a.n,esc(a.n==='Mobileparts.shop'?'MP':a.n==='MobileSentrix'?'MS':a.n.charAt(0)),'own',esc(a.n),st(on,on?'✓ Accès enregistré':'Accès API à ajouter'))}).join(''):'')+
+   fl.filter(f=>!(utoOk()&&apifOf(f.nom))).map(f=>row('fours-box',esc(String(f.nom||'?').charAt(0).toUpperCase()),'own',esc(f.nom||''),st(f.k,f.k?'✓ Clé API enregistrée':'Mon fournisseur'))).join('')+
    ((SUP||DEMO)&&$('pc-box')&&!$('pc-box').hidden?row('pc-box','P','pc','PowerCount',st(0,'Vérification des SAV')):'')+
    `</div><button type="button" class="hf-add" data-hf="fours-box" data-hfadd="1"><span>＋</span> Ajouter un fournisseur</button></div>`;
   box.insertAdjacentHTML('afterbegin',h);
   ['lcd-box','uto-box','fours-box','pc-box'].forEach(id=>{const n=$(id);if(n&&n.parentNode===box){n.classList.add('hf-page');if(id==='lcd-box')n.classList.add('hf-closed')}});
   const sb=$('sup-box');if(sb&&sb.parentNode===box){sb.classList.add('hf-lock');const h2=sb.querySelector('h2');if(h2)h2.textContent='Fournisseurs à débloquer'}
   box.classList.add('hf-on');box.classList.remove('hf-in')}
-function hfOpen(k,add){const box=$('hm-admb'),n=$(k);if(!n)return;HF.sub=k;box.classList.add('hf-in');box.querySelectorAll('.hf-page').forEach(p=>p.classList.toggle('hf-show',p===n));
-  const nm={'lcd-box':'LCD Phone','uto-box':'Utopya','fours-box':add?'Ajouter un fournisseur':'Mes fournisseurs','pc-box':'PowerCount'}[k]||'Fournisseurs';$('hm-admt').textContent=nm;$('hm-back').textContent='‹ Fournisseurs';
+function hfOpen(k,add){const af=/^apif:/.test(k)&&apifOf(k.slice(5));if(af){apifDraw(af);k='apif-box'}const box=$('hm-admb'),n=$(k);if(!n)return;HF.sub=k;box.classList.add('hf-in');box.querySelectorAll('.hf-page').forEach(p=>p.classList.toggle('hf-show',p===n));
+  const nm={'lcd-box':'LCD Phone','uto-box':'Utopya','fours-box':add?'Ajouter un fournisseur':'Mes fournisseurs','pc-box':'PowerCount','apif-box':af?af.n:''}[k]||'Fournisseurs';$('hm-admt').textContent=nm;$('hm-back').textContent='‹ Fournisseurs';
   if(n.classList.contains('hf-closed')||n.dataset.hfk){n.classList.add('hf-closed');if(!n.querySelector('.hf-plus')){const on=k==='lcd-box'?(typeof SHOPX!=='undefined'&&SHOPX&&SHOPX.lcd):(typeof SHOPX!=='undefined'&&SHOPX&&SHOPX.uto);const b=document.createElement('button');b.type='button';b.className='hf-plus';b.innerHTML='<span>＋</span> '+(on?'Changer la clé API':'Ajouter la clé API');const lab=n.querySelector('label');n.insertBefore(b,lab);n.dataset.hfk=1}}
   if(add){const d=n.querySelector('#fours-list details');if(d){d.open=true;setTimeout(()=>{const i=d.querySelector('input');if(i)i.focus()},50)}}
   scrollTo(0,0);$('home').scrollTop=0}
